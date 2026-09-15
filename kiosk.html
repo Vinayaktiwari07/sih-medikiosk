@@ -1,0 +1,2833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediKiosk by Team ByteForce — Ayushman Bharat Digital Health Mission (SIH 2026)</title>
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind Configuration matching ABDM / AYUSH Design System -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#f0f7ff',
+              100: '#e0effe',
+              200: '#bae0fd',
+              500: '#0052a3',
+              600: '#002B5B', // ABDM Deep Navy
+              700: '#001f44',
+              800: '#00142d',
+            },
+            saffron: {
+              light: '#ffe8cc',
+              DEFAULT: '#FF9933', // Ayushman Saffron
+              dark: '#cc7a29',
+              deep: '#995200'
+            },
+            ayush: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              500: '#16a34a',
+              600: '#138808', // Indian Flag Green
+              700: '#15803d',
+              800: '#166534',
+            },
+            surface: '#f8fafc',
+            emergency: '#dc2626'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* High-contrast accessible design & smooth animations */
+    body { font-family: system-ui, -apple-system, sans-serif; background-color: #f8fafc; }
+    
+    .tricolor-strip { display: flex; height: 6px; width: 100%; position: fixed; top: 0; left: 0; z-index: 100; }
+    .tricolor-saffron { flex: 1; background-color: #FF9933; }
+    .tricolor-white { flex: 1; background-color: #FFFFFF; }
+    .tricolor-green { flex: 1; background-color: #138808; }
+    
+    .ab-gradient-bg { background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 50%, #f4fbf7 100%); }
+    .card-gradient { background: linear-gradient(135deg, #002B5B 0%, #0c4a80 55%, #0077b6 100%); }
+    .ayush-gradient { background: linear-gradient(135deg, #064e3b 0%, #047857 50%, #059669 100%); }
+    .banner-gradient { background: linear-gradient(90deg, #002B5B 0%, #0b5394 50%, #002B5B 100%); }
+    
+    .kiosk-btn {
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      touch-action: manipulation;
+      user-select: none;
+    }
+    .kiosk-btn:active {
+      transform: scale(0.97);
+    }
+    
+    .govt-card {
+      background-color: white; border: 1.5px solid #e2e8f0; border-radius: 1rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04); transition: all 0.2s ease; cursor: pointer;
+    }
+    .govt-card:hover {
+      border-color: #002B5B; box-shadow: 0 10px 15px -3px rgba(0, 43, 91, 0.08), 0 4px 6px -2px rgba(0, 43, 91, 0.04);
+      transform: translateY(-2px);
+    }
+    .govt-card.selected {
+      border-color: #002B5B; background-color: #f0f7ff; ring: 2px solid #002B5B;
+    }
+
+    .ayush-card {
+      background-color: white; border: 1.5px solid #dcfce7; border-radius: 1rem;
+      transition: all 0.2s ease; cursor: pointer;
+    }
+    .ayush-card:hover, .ayush-card.selected {
+      border-color: #138808; background-color: #f0fdf4;
+      box-shadow: 0 10px 15px -3px rgba(19, 136, 8, 0.12);
+      transform: translateY(-2px);
+    }
+    
+    .view-section { display: none; animation: fadeIn 0.35s ease-out forwards; }
+    .view-section.active { display: block; }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Soundwave pulse animation */
+    @keyframes wave {
+      0%, 100% { height: 8px; }
+      50% { height: 28px; }
+    }
+    .wave-bar {
+      display: inline-block; width: 4px; background-color: #FF9933; border-radius: 2px;
+      animation: wave 1.2s infinite ease-in-out;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+    .wave-bar:nth-child(5) { animation-delay: 0.6s; }
+
+    /* Red flag pulsating alert */
+    @keyframes pulse-red {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.6); }
+      70% { box-shadow: 0 0 0 14px rgba(220, 38, 38, 0); }
+    }
+    .alert-pulse { animation: pulse-red 1.8s infinite; }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+  </style>
+</head>
+<body class="flex min-h-screen flex-col bg-surface ab-gradient-bg text-slate-800 antialiased selection:bg-orange-100 selection:text-orange-900">
+
+  <!-- Tricolor Top Bar -->
+  <div class="tricolor-strip" aria-hidden="true">
+    <div class="tricolor-saffron"></div>
+    <div class="tricolor-white"></div>
+    <div class="tricolor-green"></div>
+  </div>
+  
+  <!-- Global Header with Team ByteForce Branding -->
+  <header class="border-b border-slate-200 bg-white/95 backdrop-blur px-4 sm:px-6 py-3 shadow-sm sticky top-1 z-40">
+    <div class="mx-auto flex max-w-6xl items-center justify-between">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="navigate('view-landing')">
+        <!-- Official ABDM Emblem Replica -->
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-600 text-white shadow-md">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07L19.07 4.93" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xl font-black tracking-tight text-primary-600">MediKiosk</span>
+            <span class="rounded bg-gradient-to-r from-blue-600 to-indigo-700 px-2 py-0.5 text-[11px] font-black text-white shadow-xs">By Team ByteForce</span>
+          </div>
+          <span class="block text-xs font-semibold text-slate-500" id="header-subtitle">Ayushman Bharat Digital Health Mission · SIH 2026</span>
+        </div>
+      </div>
+
+      <!-- Quick Toggles / System Status -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Speaker / Audio Guide Status -->
+        <button onclick="speakCurrentViewGuide()" id="global-speaker-btn" class="kiosk-btn flex items-center gap-1.5 rounded-lg border border-orange-300 bg-orange-50 px-2.5 py-1.5 text-xs font-bold text-saffron-deep hover:bg-orange-100" title="Click to hear audio guidance in active language">
+          <svg class="h-4 w-4 text-saffron" fill="currentColor" viewBox="0 0 24 24"><path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-2.5 9.77l-4.5-4h-3v6h3l4.5 4v-6zm5.5-3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+          <span id="speaker-btn-text">🔊 Listen (सुनें)</span>
+        </button>
+
+        <!-- Red Flag Alert Indicator (Hidden by default) -->
+        <div id="header-emergency-pill" class="hidden items-center gap-1.5 rounded-full bg-red-600 px-3 py-1 text-xs font-bold text-white alert-pulse">
+          <svg class="h-4 w-4 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          <span id="red-flag-pill-text">TRIAGE RED: PRIORITY OPD</span>
+        </div>
+
+        <!-- Doctor Review Portal Button -->
+        <button onclick="navigate('view-physician-summary')" class="kiosk-btn inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2 text-xs font-bold text-white shadow hover:bg-slate-800">
+          <svg class="h-4 w-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span id="doctor-portal-btn-text">Doctor EMR</span>
+        </button>
+
+        <!-- Judge Demo Quick Jump Modal Trigger -->
+        <button onclick="openJudgeDemoModal()" class="kiosk-btn rounded-lg bg-blue-50 border border-blue-200 px-2.5 py-2 text-xs font-bold text-primary-700 hover:bg-blue-100 flex items-center gap-1" title="Interactive Judge Demo Presets">
+          <span>⚡ Demo Presets</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Global Progress Bar & Current Language Banner -->
+  <div id="progress-bar-container" style="display: none;">
+    <div class="flex items-center justify-between px-6 py-1 text-xs font-medium text-white banner-gradient">
+      <span id="banner-gov-text">आयुष्मान भारत — राष्ट्रीय स्वास्थ्य प्राधिकरण (NHA) & आयुष मंत्रालय</span>
+      <div class="flex items-center gap-3">
+        <span id="current-lang-pill" class="bg-white/20 px-2 py-0.5 rounded text-[11px] font-bold">Language: English</span>
+        <span id="current-mode-pill" class="bg-emerald-500/40 px-2 py-0.5 rounded text-[11px] font-bold">Mode: Dual Integrated</span>
+      </div>
+    </div>
+    <nav class="border-b border-slate-200 bg-white px-4 py-3 shadow-sm">
+      <div class="mx-auto flex max-w-5xl items-center justify-between overflow-x-auto text-[11px] sm:text-xs">
+        <!-- Step 1 -->
+        <div class="flex items-center cursor-pointer" onclick="navigate('view-language', 1)">
+          <div class="flex flex-col items-center">
+            <div class="flex h-7 w-7 items-center justify-center rounded-full font-bold bg-primary-600 text-white shadow-sm" id="step-1">1</div>
+            <span class="mt-1 font-bold text-primary-600 whitespace-nowrap" id="text-step-1">Language</span>
+          </div>
+          <div class="mx-1.5 h-0.5 w-4 sm:w-8 bg-slate-200" id="line-1"></div>
+        </div>
+        <!-- Step 2 -->
+        <div class="flex items-center cursor-pointer" onclick="navigate('view-consent', 2)">
+          <div class="flex flex-col items-center">
+            <div class="flex h-7 w-7 items-center justify-center rounded-full font-bold border border-slate-300 bg-white text-slate-400" id="step-2">2</div>
+            <span class="mt-1 text-slate-400 font-medium whitespace-nowrap" id="text-step-2">Consent</span>
+          </div>
+          <div class="mx-1.5 h-0.5 w-4 sm:w-8 bg-slate-200" id="line-2"></div>
+        </div>
+        <!-- Step 3 -->
+        <div class="flex items-center cursor-pointer" onclick="navigate('view-identification', 3)">
+          <div class="flex flex-col items-center">
+            <div class="flex h-7 w-7 items-center justify-center rounded-full font-bold border border-slate-300 bg-white text-slate-400" id="step-3">3</div>
+            <span class="mt-1 text-slate-400 font-medium whitespace-nowrap" id="text-step-3">ABHA Auth</span>
+          </div>
+          <div class="mx-1.5 h-0.5 w-4 sm:w-8 bg-slate-200" id="line-3"></div>
+        </div>
+        <!-- Step 4 -->
+        <div class="flex items-center cursor-pointer" onclick="navigate('view-department', 4)">
+          <div class="flex flex-col items-center">
+            <div class="flex h-7 w-7 items-center justify-center rounded-full font-bold border border-slate-300 bg-white text-slate-400" id="step-4">4</div>
+            <span class="mt-1 text-slate-400 font-medium whitespace-nowrap" id="text-step-4">Department</span>
+          </div>
+          <div class="mx-1.5 h-0.5 w-4 sm:w-8 bg-slate-200" id="line-4"></div>
+        </div>
+        <!-- Step 5 -->
+        <div class="flex items-center cursor-pointer" onclick="navigate('view-interview', 5)">
+          <div class="flex flex-col items-center">
+            <div class="flex h-7 w-7 items-center justify-center rounded-full font-bold border border-slate-300 bg-white text-slate-400" id="step-5">5</div>
+            <span class="mt-1 text-slate-400 font-medium whitespace-nowrap" id="text-step-5">Interview</span>
+          </div>
+          <div class="mx-1.5 h-0.5 w-4 sm:w-8 bg-slate-200" id="line-5"></div>
+        </div>
+        <!-- Step 6 -->
+        <div class="flex items-center cursor-pointer" onclick="navigate('view-ocr-scanner', 6)">
+          <div class="flex flex-col items-center">
+            <div class="flex h-7 w-7 items-center justify-center rounded-full font-bold border border-slate-300 bg-white text-slate-400" id="step-6">6</div>
+            <span class="mt-1 text-slate-400 font-medium whitespace-nowrap" id="text-step-6">Doc OCR</span>
+          </div>
+          <div class="mx-1.5 h-0.5 w-4 sm:w-8 bg-slate-200" id="line-6"></div>
+        </div>
+        <!-- Step 7 -->
+        <div class="flex items-center cursor-pointer" onclick="navigate('view-kiosk-ticket', 7)">
+          <div class="flex flex-col items-center">
+            <div class="flex h-7 w-7 items-center justify-center rounded-full font-bold border border-slate-300 bg-white text-slate-400" id="step-7">7</div>
+            <span class="mt-1 text-slate-400 font-medium whitespace-nowrap" id="text-step-7">Token Slip</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- MAIN VIEW CONTAINER -->
+  <main class="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 py-6 w-full max-w-6xl mx-auto">
+    
+    <!-- =========================================================================
+         VIEW 1: HIGH-IMPACT LANDING PAGE
+         ========================================================================= -->
+    <section id="view-landing" class="view-section active w-full text-center py-6 sm:py-10">
+      
+      <!-- SIH 2026 Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-50 to-orange-50 text-primary-600 text-sm font-bold mb-6 border border-primary-200 shadow-sm">
+        <span class="flex h-2 w-2 rounded-full bg-saffron animate-ping"></span>
+        <span id="landing-badge-text">SIH 2026 Problem Statement 26047 · Developed by Team ByteForce</span>
+      </div>
+      
+      <h1 class="text-3xl sm:text-5xl md:text-6xl font-black text-slate-900 mb-6 leading-tight tracking-tight" id="landing-title">
+        Patient-Self-Administered <br class="hidden sm:inline">
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 via-blue-700 to-ayush-600">AI Clinical Intake & Case-Taking</span>
+      </h1>
+      
+      <p class="text-base sm:text-lg text-slate-600 max-w-3xl mx-auto mb-8 font-normal leading-relaxed" id="landing-desc">
+        Autonomous voice-first anamnesis supporting <strong>SOCRATES allopathic inquiry</strong> and genuine <strong>Ayurvedic Dashavidha Pariksha</strong>, powered by Bhashini Indian-language ASR, multi-engine OCR confidence scoring, NAMASTE ↔ ICD-11 TM2 coding, and direct ABDM FHIR R4 push.
+      </p>
+      
+      <!-- Big Action CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+        <button onclick="navigate('view-language', 1)" class="kiosk-btn w-full sm:w-auto px-8 py-5 rounded-2xl bg-primary-600 text-white font-bold text-lg shadow-xl hover:bg-primary-700 hover:shadow-2xl flex items-center justify-center gap-3 border-2 border-primary-500">
+          <svg class="h-6 w-6 text-saffron" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z"/></svg>
+          <span id="landing-start-kiosk-btn">Walk-Up Patient Kiosk Flow →</span>
+        </button>
+
+        <button onclick="navigate('view-physician-summary')" class="kiosk-btn w-full sm:w-auto px-8 py-5 rounded-2xl bg-white text-primary-600 font-bold text-lg shadow-md hover:bg-primary-50 border-2 border-primary-600 flex items-center justify-center gap-3">
+          <svg class="h-6 w-6 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          <span id="landing-doctor-portal-btn">Doctor EMR & FHIR Sandbox</span>
+        </button>
+      </div>
+
+      <!-- Live Core Architecture Metrics -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mb-10 text-left">
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">ASR / Voice</span>
+            <span class="rounded bg-orange-100 px-1.5 py-0.5 text-[10px] font-bold text-orange-800">BHASHINI</span>
+          </div>
+          <div class="text-2xl font-black text-primary-600">IndicASR</div>
+          <div class="text-xs text-slate-500 font-medium">8 Native Indian Languages</div>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Ayurveda Depth</span>
+            <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800">AHMIS Ready</span>
+          </div>
+          <div class="text-2xl font-black text-ayush-600">10-Fold</div>
+          <div class="text-xs text-slate-500 font-medium">Dashavidha Pariksha & Prakriti/Agni</div>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Dual Coding</span>
+            <span class="rounded bg-blue-100 px-1.5 py-0.5 text-[10px] font-bold text-blue-800">WHO / MoA</span>
+          </div>
+          <div class="text-2xl font-black text-primary-600">ICD-11 TM2</div>
+          <div class="text-xs text-slate-500 font-medium">Mapped to NAMASTE AYUSH terms</div>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Built By</span>
+            <span class="rounded bg-indigo-100 px-1.5 py-0.5 text-[10px] font-bold text-indigo-800">SIH 2026</span>
+          </div>
+          <div class="text-2xl font-black text-indigo-600">ByteForce</div>
+          <div class="text-xs text-slate-500 font-medium">AI & Healthcare Innovation Team</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         VIEW 2: LANGUAGE SELECTION (BHASHINI MULTILINGUAL ASR + AUDIO PROMPT)
+         ========================================================================= -->
+    <section id="view-language" class="view-section w-full max-w-4xl mx-auto">
+      <div class="relative mb-6 w-full overflow-hidden rounded-2xl px-6 py-6 text-center text-white shadow-lg card-gradient">
+        <div class="relative z-10 flex flex-col items-center gap-2">
+          <span class="text-sm font-bold uppercase tracking-wider text-saffron-light">Bhashini Multilingual Speech Engine · Team ByteForce</span>
+          <h2 class="text-2xl sm:text-3xl font-black" id="lang-select-title">अपनी भाषा चुनें / Choose Your Language</h2>
+          <p class="text-xs sm:text-sm text-blue-100 opacity-90" id="lang-select-subtitle">Select your comfortable language. The screen and speaker will adapt automatically.</p>
+        </div>
+      </div>
+
+      <!-- Audio Guidance Banner -->
+      <div class="mb-6 flex items-center justify-between rounded-xl border border-blue-200 bg-blue-50/80 p-4">
+        <div class="flex items-center gap-3">
+          <button onclick="playTTSPrompt('कृपया अपनी भाषा चुनें। आप बोलकर या स्क्रीन को छूकर उत्तर दे सकते हैं।', 'hi-IN')" class="flex h-10 w-10 items-center justify-center rounded-full bg-primary-600 text-white shadow hover:bg-primary-700">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+          </button>
+          <div>
+            <div class="text-sm font-bold text-primary-700" id="lang-audio-guide-title">Audio Guide Active (Bhashini TTS)</div>
+            <div class="text-xs text-slate-500" id="lang-audio-guide-sub">Tap any language card to proceed</div>
+          </div>
+        </div>
+        <div class="hidden sm:flex items-center gap-1">
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+        </div>
+      </div>
+
+      <!-- Language Cards Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+        
+        <!-- Hindi -->
+        <button onclick="selectLanguage('hi', 'हिन्दी (Hindi)', 'hi-IN')" class="govt-card flex min-h-[9rem] flex-col items-center justify-center gap-2 p-5 text-center">
+          <span class="flex h-12 w-12 items-center justify-center rounded-2xl text-2xl font-bold text-white bg-gradient-to-br from-orange-500 to-amber-600 shadow-md">अ</span>
+          <span class="text-lg font-bold text-slate-900">हिन्दी</span>
+          <span class="text-xs text-slate-500 font-semibold">Hindi</span>
+        </button>
+
+        <!-- English -->
+        <button onclick="selectLanguage('en', 'English', 'en-IN')" class="govt-card flex min-h-[9rem] flex-col items-center justify-center gap-2 p-5 text-center">
+          <span class="flex h-12 w-12 items-center justify-center rounded-2xl text-2xl font-bold text-white bg-gradient-to-br from-blue-600 to-primary-700 shadow-md">En</span>
+          <span class="text-lg font-bold text-slate-900">English</span>
+          <span class="text-xs text-slate-500 font-semibold">Indian English</span>
+        </button>
+
+        <!-- Bengali -->
+        <button onclick="selectLanguage('bn', 'বাংলা (Bengali)', 'bn-IN')" class="govt-card flex min-h-[9rem] flex-col items-center justify-center gap-2 p-5 text-center">
+          <span class="flex h-12 w-12 items-center justify-center rounded-2xl text-2xl font-bold text-white bg-gradient-to-br from-emerald-600 to-teal-700 shadow-md">ব</span>
+          <span class="text-lg font-bold text-slate-900">বাংলা</span>
+          <span class="text-xs text-slate-500 font-semibold">Bengali</span>
+        </button>
+
+        <!-- Tamil -->
+        <button onclick="selectLanguage('ta', 'தமிழ் (Tamil)', 'ta-IN')" class="govt-card flex min-h-[9rem] flex-col items-center justify-center gap-2 p-5 text-center">
+          <span class="flex h-12 w-12 items-center justify-center rounded-2xl text-2xl font-bold text-white bg-gradient-to-br from-purple-600 to-indigo-700 shadow-md">த</span>
+          <span class="text-lg font-bold text-slate-900">தமிழ்</span>
+          <span class="text-xs text-slate-500 font-semibold">Tamil</span>
+        </button>
+
+        <!-- Marathi -->
+        <button onclick="selectLanguage('mr', 'मराठी (Marathi)', 'mr-IN')" class="govt-card flex min-h-[9rem] flex-col items-center justify-center gap-2 p-5 text-center">
+          <span class="flex h-12 w-12 items-center justify-center rounded-2xl text-2xl font-bold text-white bg-gradient-to-br from-rose-600 to-pink-700 shadow-md">म</span>
+          <span class="text-lg font-bold text-slate-900">मराठी</span>
+          <span class="text-xs text-slate-500 font-semibold">Marathi</span>
+        </button>
+
+        <!-- Telugu -->
+        <button onclick="selectLanguage('te', 'తెలుగు (Telugu)', 'te-IN')" class="govt-card flex min-h-[9rem] flex-col items-center justify-center gap-2 p-5 text-center">
+          <span class="flex h-12 w-12 items-center justify-center rounded-2xl text-2xl font-bold text-white bg-gradient-to-br from-cyan-600 to-blue-800 shadow-md">తె</span>
+          <span class="text-lg font-bold text-slate-900">తెలుగు</span>
+          <span class="text-xs text-slate-500 font-semibold">Telugu</span>
+        </button>
+
+        <!-- Gujarati -->
+        <button onclick="selectLanguage('gu', 'ગુજરાતી (Gujarati)', 'gu-IN')" class="govt-card flex min-h-[9rem] flex-col items-center justify-center gap-2 p-5 text-center">
+          <span class="flex h-12 w-12 items-center justify-center rounded-2xl text-2xl font-bold text-white bg-gradient-to-br from-amber-600 to-orange-700 shadow-md">ગુ</span>
+          <span class="text-lg font-bold text-slate-900">ગુજરાતી</span>
+          <span class="text-xs text-slate-500 font-semibold">Gujarati</span>
+        </button>
+
+        <!-- Kannada -->
+        <button onclick="selectLanguage('kn', 'ಕನ್ನಡ (Kannada)', 'kn-IN')" class="govt-card flex min-h-[9rem] flex-col items-center justify-center gap-2 p-5 text-center">
+          <span class="flex h-12 w-12 items-center justify-center rounded-2xl text-2xl font-bold text-white bg-gradient-to-br from-teal-600 to-emerald-800 shadow-md">ಕ</span>
+          <span class="text-lg font-bold text-slate-900">ಕನ್ನಡ</span>
+          <span class="text-xs text-slate-500 font-semibold">Kannada</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         VIEW 3: DPDP ACT 2023 COMPLIANT AUDIO-EXPLAINED & REVOCABLE CONSENT
+         ========================================================================= -->
+    <section id="view-consent" class="view-section w-full max-w-3xl mx-auto">
+      <div class="relative mb-6 rounded-2xl px-6 py-6 text-white shadow-lg card-gradient">
+        <div class="flex items-center gap-3">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-white/20">
+            <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-saffron-light" id="consent-top-tag">Digital Personal Data Protection (DPDP) Act 2023</span>
+            <h2 class="text-xl sm:text-2xl font-bold" id="consent-title">Patient Data Consent & Privacy Notice</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audio Narration Card -->
+      <div class="mb-6 rounded-xl border border-orange-200 bg-orange-50/80 p-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <button onclick="playConsentAudio()" class="flex h-11 w-11 items-center justify-center rounded-full bg-saffron text-white shadow hover:bg-saffron-dark">
+            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <div>
+            <div class="text-sm font-bold text-slate-900" id="consent-audio-title">🔊 Listen to Audio Consent</div>
+            <div class="text-xs text-slate-600" id="consent-audio-desc">Voice explanation enabled in your selected language for low-literacy patients</div>
+          </div>
+        </div>
+        <span class="text-xs font-bold text-saffron-deep bg-white px-2.5 py-1 rounded-full border border-orange-200">ABDM / DPDP</span>
+      </div>
+
+      <!-- Granular Consent Items -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm mb-6 space-y-4 text-left">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500" id="consent-granular-heading">Granular Purpose Authorization:</h3>
+        
+        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+          <input type="checkbox" id="consent-intake" checked class="mt-1 h-5 w-5 rounded text-primary-600 focus:ring-primary-500">
+          <div>
+            <div class="text-sm font-bold text-slate-900" id="consent-item-1-title">1. AI Clinical Intake & Anamnesis</div>
+            <div class="text-xs text-slate-500" id="consent-item-1-desc">Authorize voice conversation and SOCRATES/Dashavidha clinical case draft preparation for your consulting doctor.</div>
+          </div>
+        </label>
+
+        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+          <input type="checkbox" id="consent-ocr" checked class="mt-1 h-5 w-5 rounded text-primary-600 focus:ring-primary-500">
+          <div>
+            <div class="text-sm font-bold text-slate-900" id="consent-item-2-title">2. Medical Document Scanning & Entity Extraction</div>
+            <div class="text-xs text-slate-500" id="consent-item-2-desc">Allow OCR scanning of past prescriptions and lab reports to create chronological health timeline.</div>
+          </div>
+        </label>
+
+        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+          <input type="checkbox" id="consent-abdm" checked class="mt-1 h-5 w-5 rounded text-primary-600 focus:ring-primary-500">
+          <div>
+            <div class="text-sm font-bold text-slate-900" id="consent-item-3-title">3. ABDM Health Locker & AHMIS Linkage</div>
+            <div class="text-xs text-slate-500" id="consent-item-3-desc">Permit structured FHIR R4 record linkage with your 14-digit ABHA ID under National Health Authority standards.</div>
+          </div>
+        </label>
+
+        <div class="rounded-xl bg-slate-50 p-3 border border-slate-200 flex items-center justify-between text-xs text-slate-600">
+          <span id="consent-revoke-info">🔒 <strong>Revocability:</strong> You can revoke this consent anytime at the kiosk or doctor desk.</span>
+          <button onclick="handleConsentRevocation()" class="text-red-600 font-bold hover:underline" id="consent-revoke-btn">Revoke Now</button>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex gap-4">
+        <button onclick="navigate('view-language', 1)" class="kiosk-btn w-1/3 py-4 rounded-xl border-2 border-slate-300 font-bold text-slate-600 hover:bg-slate-100" id="consent-back-btn">
+          ← Back
+        </button>
+        <button onclick="acceptConsentAndProceed()" class="kiosk-btn flex-1 py-4 rounded-xl bg-primary-600 text-white font-bold text-lg shadow-lg hover:bg-primary-700" id="consent-agree-btn">
+          I Agree & Continue (स्वीकार करें) →
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         VIEW 4: ZERO-SMARTPHONE IDENTIFICATION & ABHA CREATION ON THE SPOT
+         ========================================================================= -->
+    <section id="view-identification" class="view-section w-full max-w-xl mx-auto">
+      <div class="relative mb-6 rounded-2xl px-6 py-6 text-center text-white shadow-lg card-gradient">
+        <div class="flex flex-col items-center gap-2">
+          <div class="flex h-12 w-12 items-center justify-center rounded-full bg-white/20">
+            <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"/></svg>
+          </div>
+          <h2 class="text-2xl font-bold" id="auth-title">ABHA & Patient Identification</h2>
+          <p class="text-xs text-blue-200" id="auth-subtitle">Zero-smartphone walk-up enrollment with instant Aadhaar OTP verification</p>
+        </div>
+      </div>
+
+      <!-- Quick Tab Selector -->
+      <div class="mb-6 flex rounded-xl border border-slate-200 bg-slate-100 p-1">
+        <button onclick="switchAuthTab('tab-aadhaar')" id="btn-tab-aadhaar" class="flex-1 rounded-lg py-2.5 text-xs font-bold text-white bg-primary-600 shadow">Aadhaar / Instant ABHA</button>
+        <button onclick="switchAuthTab('tab-abha')" id="btn-tab-abha" class="flex-1 rounded-lg py-2.5 text-xs font-bold text-slate-600 hover:text-primary-600">Existing ABHA ID</button>
+        <button onclick="switchAuthTab('tab-manual')" id="btn-tab-manual" class="flex-1 rounded-lg py-2.5 text-xs font-bold text-slate-600 hover:text-primary-600">Walk-Up Manual</button>
+      </div>
+
+      <!-- TAB 1: AADHAAR / INSTANT ABHA (RECOMMENDED FOR ZERO SMARTPHONE) -->
+      <div id="tab-aadhaar" class="auth-subview bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4 text-left">
+        <div class="flex items-center justify-between rounded-lg bg-emerald-50 p-3 border border-emerald-200">
+          <div class="text-xs text-emerald-800 font-semibold" id="auth-aadhaar-banner">⚡ On-The-Spot 14-Digit ABHA Generation (NHA Sandbox API)</div>
+          <button onclick="prefillDemoAadhaar()" class="text-xs font-bold text-primary-600 bg-white px-2 py-1 rounded shadow-sm border" id="auth-fill-demo-btn">Fill Demo</button>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1" id="auth-aadhaar-label">Aadhaar Number (12 Digits)</label>
+          <input type="text" id="input-aadhaar" placeholder="XXXX - XXXX - 9482" maxlength="14" class="w-full rounded-xl border border-slate-300 px-4 py-3 font-mono text-base focus:border-primary-600 focus:ring-2 focus:ring-primary-200 outline-none">
+        </div>
+
+        <div id="otp-group" class="hidden space-y-3">
+          <label class="block text-xs font-bold text-slate-700 uppercase" id="auth-otp-label">Enter 6-Digit Aadhaar OTP (Simulated: 782910)</label>
+          <div class="flex gap-2">
+            <input type="text" id="input-otp" value="782910" maxlength="6" class="w-full rounded-xl border border-emerald-400 bg-emerald-50/40 px-4 py-3 font-mono text-center tracking-widest font-bold text-lg outline-none">
+          </div>
+          <div class="text-xs text-slate-500" id="auth-otp-desc">Demographic data verified securely with UIDAI / NHA sandbox.</div>
+        </div>
+
+        <button onclick="handleAadhaarVerifyStep()" id="btn-aadhaar-action" class="kiosk-btn w-full py-4 rounded-xl bg-primary-600 text-white font-bold text-base shadow-md hover:bg-primary-700">
+          Send Aadhaar OTP & Generate ABHA →
+        </button>
+      </div>
+
+      <!-- TAB 2: EXISTING ABHA ID -->
+      <div id="tab-abha" class="auth-subview hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4 text-left">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1" id="auth-abha-label">ABHA Address / 14-Digit ABHA Number</label>
+          <input type="text" id="input-abha-id" placeholder="e.g., 91-4820-9182-3910 or ramesh.kumar@abdm" class="w-full rounded-xl border border-slate-300 px-4 py-3 font-mono text-sm focus:border-primary-600 outline-none">
+        </div>
+        <button onclick="prefillABHA('ramesh.kumar@abdm')" class="text-xs text-primary-600 font-bold hover:underline">Click to prefill: ramesh.kumar@abdm</button>
+        <button onclick="confirmExistingABHA()" class="kiosk-btn w-full py-4 rounded-xl bg-primary-600 text-white font-bold text-base shadow-md hover:bg-primary-700" id="auth-abha-submit-btn">
+          Fetch Linked Health Records & Continue →
+        </button>
+      </div>
+
+      <!-- TAB 3: MANUAL ZERO-TECH WALK-UP -->
+      <div id="tab-manual" class="auth-subview hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4 text-left">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1" id="manual-name-label">Patient Full Name</label>
+          <input type="text" id="manual-name" placeholder="e.g. Ramesh Kumar Verma" class="w-full rounded-xl border border-slate-300 px-4 py-3 font-medium outline-none">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1" id="manual-age-label">Age</label>
+            <input type="number" id="manual-age" placeholder="52" class="w-full rounded-xl border border-slate-300 px-4 py-3 font-medium outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1" id="manual-gender-label">Gender</label>
+            <select id="manual-gender" class="w-full rounded-xl border border-slate-300 px-4 py-3 bg-white font-medium outline-none">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1" id="manual-phone-label">Mobile Number</label>
+          <input type="tel" id="manual-phone" placeholder="9876543210" class="w-full rounded-xl border border-slate-300 px-4 py-3 font-mono outline-none">
+        </div>
+        <button onclick="saveManualPatientAndProceed()" class="kiosk-btn w-full py-4 rounded-xl bg-primary-600 text-white font-bold text-base shadow-md hover:bg-primary-700" id="manual-submit-btn">
+          Register & Continue to Clinical Dept →
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         VIEW 5: CLINICAL DEPARTMENT & AYUSH TOGGLE SELECTION
+         ========================================================================= -->
+    <section id="view-department" class="view-section w-full max-w-4xl mx-auto">
+      <div class="text-center mb-8">
+        <span class="rounded-full bg-blue-100 px-3 py-1 text-xs font-bold text-primary-700" id="dept-step-badge">Step 4 of 7 · Department Routing</span>
+        <h2 class="text-3xl font-black text-slate-900 mt-2" id="dept-main-title">Select Clinical OPD Department</h2>
+        <p class="text-sm text-slate-500 mt-1" id="dept-main-subtitle">Choose between Allopathy (Modern Medicine) or AYUSH (Ayurveda, Yoga, Siddha, Homeopathy)</p>
+      </div>
+
+      <!-- Mode Switcher Tabs -->
+      <div class="mb-8 flex justify-center">
+        <div class="inline-flex rounded-2xl border-2 border-slate-200 bg-white p-1.5 shadow-md">
+          <button onclick="setClinicalMode('ayush')" id="mode-btn-ayush" class="flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold bg-ayush-600 text-white shadow-sm transition">
+            <span id="mode-ayush-text">🌿 AYUSH / Ayurveda OPD (Dashavidha Pariksha)</span>
+          </button>
+          <button onclick="setClinicalMode('allopathy')" id="mode-btn-allopathy" class="flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold text-slate-600 hover:text-primary-600 transition">
+            <span id="mode-allopathy-text">🏥 Allopathy / Modern Medicine (SOCRATES)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Departments Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-5">
+        
+        <!-- Ayurveda (Default Featured) -->
+        <button onclick="selectDepartment('Kayachikitsa (Ayurveda General)', 'AYUSH', 'Dr. Arvind Sharma (AIIA)')" class="ayush-card selected flex min-h-[10rem] flex-col items-center justify-center gap-3 p-5 text-center relative overflow-hidden">
+          <div class="absolute top-2 right-2 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white" id="dept-rec-badge">Recommended</div>
+          <span class="text-5xl">🌿</span>
+          <div>
+            <div class="text-lg font-black text-slate-900" id="dept-card-1-title">Kayachikitsa (Ayurveda)</div>
+            <div class="text-xs text-ayush-700 font-bold" id="dept-card-1-sub">Prakriti & Dosha Evaluation</div>
+          </div>
+        </button>
+
+        <!-- General Medicine -->
+        <button onclick="selectDepartment('General Medicine', 'Allopathy', 'Dr. Sunita Patel (MBBS, MD)')" class="govt-card flex min-h-[10rem] flex-col items-center justify-center gap-3 p-5 text-center">
+          <span class="text-5xl">🩺</span>
+          <div>
+            <div class="text-lg font-black text-slate-900" id="dept-card-2-title">General Medicine</div>
+            <div class="text-xs text-slate-500 font-semibold" id="dept-card-2-sub">Acute & Chronic Illness</div>
+          </div>
+        </button>
+
+        <!-- Shalya Tantra (Ayurveda Surgery / Anorectal) -->
+        <button onclick="selectDepartment('Shalya Tantra (Ayurveda)', 'AYUSH', 'Dr. Rajesh Vaidya')" class="ayush-card flex min-h-[10rem] flex-col items-center justify-center gap-3 p-5 text-center">
+          <span class="text-5xl">🍃</span>
+          <div>
+            <div class="text-lg font-black text-slate-900" id="dept-card-3-title">Shalya & Panchakarma</div>
+            <div class="text-xs text-ayush-700 font-bold" id="dept-card-3-sub">Ksharsutra & Detox Therapy</div>
+          </div>
+        </button>
+
+        <!-- Cardiology -->
+        <button onclick="selectDepartment('Cardiology', 'Allopathy', 'Dr. Vikram Malhotra (DM Cardio)')" class="govt-card flex min-h-[10rem] flex-col items-center justify-center gap-3 p-5 text-center">
+          <span class="text-5xl">❤️</span>
+          <div>
+            <div class="text-lg font-black text-slate-900" id="dept-card-4-title">Cardiology</div>
+            <div class="text-xs text-slate-500 font-semibold" id="dept-card-4-sub">Chest, Heart & Blood Pressure</div>
+          </div>
+        </button>
+
+        <!-- Pediatrics / Kaumarbhritya -->
+        <button onclick="selectDepartment('Kaumarbhritya (Pediatrics)', 'AYUSH', 'Dr. Ananya Sen')" class="govt-card flex min-h-[10rem] flex-col items-center justify-center gap-3 p-5 text-center">
+          <span class="text-5xl">👶</span>
+          <div>
+            <div class="text-lg font-black text-slate-900" id="dept-card-5-title">Pediatrics / बाल रोग</div>
+            <div class="text-xs text-slate-500 font-semibold" id="dept-card-5-sub">Child Health & Nutrition</div>
+          </div>
+        </button>
+
+        <!-- Orthopedics -->
+        <button onclick="selectDepartment('Orthopedics', 'Allopathy', 'Dr. M. S. Gill (MS Ortho)')" class="govt-card flex min-h-[10rem] flex-col items-center justify-center gap-3 p-5 text-center">
+          <span class="text-5xl">🦴</span>
+          <div>
+            <div class="text-lg font-black text-slate-900" id="dept-card-6-title">Orthopedics / अस्थि रोग</div>
+            <div class="text-xs text-slate-500 font-semibold" id="dept-card-6-sub">Joints, Bones & Spine</div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         VIEW 6: ADAPTIVE AI CLINICAL INTERVIEW (SOCRATES + DASHAVIDHA PARIKSHA)
+         ========================================================================= -->
+    <section id="view-interview" class="view-section w-full max-w-4xl mx-auto">
+      
+      <!-- Interview Header with Mode Badge -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="flex items-center gap-3">
+          <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-600 to-blue-700 text-white shadow-md">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z"/></svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-lg font-black text-slate-900" id="interview-doctor-name">Dr. Arvind Sharma (AIIA)</h3>
+              <span id="interview-mode-tag" class="rounded bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-800">AYUSH Dashavidha Active</span>
+            </div>
+            <div class="text-xs text-slate-500">Patient: <strong id="interview-patient-name">Ramesh Kumar (52/M)</strong> · ABHA: <span class="font-mono" id="interview-abha-display">91-4820-9182-3910</span></div>
+          </div>
+        </div>
+
+        <!-- Red Flag Emergency Trigger Test Button -->
+        <button onclick="triggerEmergencyRedFlagDemo()" class="kiosk-btn rounded-xl border border-red-300 bg-red-50 px-3 py-2 text-xs font-bold text-red-700 hover:bg-red-100 flex items-center gap-1.5" title="Demonstrate deterministic rule-based emergency detection">
+          <span class="h-2 w-2 rounded-full bg-red-600 animate-ping"></span>
+          <span id="test-red-flag-btn-text">🚨 Test Red-Flag Trigger</span>
+        </button>
+      </div>
+
+      <!-- RED-FLAG EMERGENCY ALERT BANNER (DETERMINISTIC RULE ENGINE) -->
+      <div id="red-flag-banner" class="hidden mb-6 rounded-2xl border-2 border-red-600 bg-red-50 p-5 text-left alert-pulse">
+        <div class="flex items-start gap-3">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h4 class="text-base font-black text-red-900" id="red-flag-heading">EMERGENCY RED-FLAG DETECTED (Deterministic Rule #EF-04)</h4>
+              <span class="rounded bg-red-600 px-2 py-0.5 text-[10px] font-bold text-white uppercase">Critical Triage</span>
+            </div>
+            <p class="text-xs text-red-800 mt-1" id="red-flag-body">
+              Patient reported: <strong>"Severe Central Chest Pain + Dyspnea radiating to Left Arm"</strong>. Hard-coded safety override triggered independent of LLM. Hospital casualty team alerted.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat / Dialogue Interaction Screen -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden flex flex-col min-h-[460px]">
+        
+        <!-- Conversation Thread -->
+        <div id="chat-messages-container" class="flex-1 p-6 space-y-4 overflow-y-auto max-h-[360px] text-left">
+          
+          <!-- Bot Message 1 -->
+          <div class="flex items-start gap-3" id="initial-bot-message-wrapper">
+            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-600 text-white text-xs font-bold">AI</div>
+            <div class="rounded-2xl rounded-tl-none bg-slate-100 p-4 max-w-[85%]">
+              <div class="flex items-center justify-between gap-4 mb-1">
+                <span class="text-[11px] font-bold text-primary-700">MediKiosk Clinical Agent (Bhashini TTS)</span>
+                <button onclick="speakLastBotMessage()" class="text-slate-400 hover:text-primary-600">
+                  <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <p class="text-sm text-slate-800 font-medium leading-relaxed" id="initial-bot-question-text">
+                नमस्ते रमेश जी! आज आपको अस्पताल आने की मुख्य वजह क्या है? क्या परेशानी हो रही है?
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Tap-Equivalent Interactive Options (Never Force Voice-Only) -->
+        <div class="p-4 bg-slate-50 border-t border-slate-200">
+          <div class="text-xs font-bold text-slate-500 mb-2.5 flex items-center justify-between">
+            <span id="quick-tap-label">👆 Tap Quick Response (or speak below):</span>
+            <span class="text-primary-600 font-semibold text-[11px]">SOCRATES & Dashavidha Adaptive Branching</span>
+          </div>
+          
+          <!-- Dynamic Quick Buttons Container -->
+          <div id="quick-tap-buttons" class="flex flex-wrap gap-2">
+            <!-- Dynamically injected via active language -->
+          </div>
+        </div>
+
+        <!-- Voice / Text Multi-Modal Input Bar -->
+        <div class="p-4 bg-white border-t border-slate-200 flex items-center gap-3">
+          
+          <!-- Bhashini Microphone Record Button -->
+          <button id="mic-btn" onclick="toggleVoiceRecording()" class="kiosk-btn flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500 to-amber-600 text-white shadow-lg hover:from-orange-600 hover:to-amber-700" title="Click to Speak in Active Language">
+            <svg id="mic-icon" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z"/></svg>
+          </button>
+
+          <!-- Real-time Text Input -->
+          <div class="relative flex-1">
+            <input type="text" id="interview-text-input" placeholder="Type your answer or speak into mic..." class="w-full rounded-2xl border border-slate-300 px-4 py-3.5 text-sm focus:border-primary-600 focus:ring-2 focus:ring-primary-200 outline-none pr-12">
+            <button onclick="sendTypedReply()" class="absolute right-2 top-2 h-9 w-9 rounded-xl bg-primary-600 text-white flex items-center justify-center hover:bg-primary-700">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+          </div>
+
+          <!-- Proceed to Next Step -->
+          <button onclick="navigate('view-ocr-scanner', 6)" class="kiosk-btn px-5 py-3.5 rounded-2xl bg-emerald-600 text-white font-bold text-sm shadow hover:bg-emerald-700 whitespace-nowrap" id="interview-next-btn">
+            Scan Prior Docs →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         VIEW 7: MULTI-ENGINE MEDICAL DOCUMENT OCR WITH CONFIDENCE SCORING
+         ========================================================================= -->
+    <section id="view-ocr-scanner" class="view-section w-full max-w-5xl mx-auto">
+      <div class="text-center mb-6">
+        <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800" id="ocr-step-badge">Step 6 of 7 · Document Intelligence</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1" id="ocr-main-title">Medical Document OCR & Timeline Digitizer</h2>
+        <p class="text-xs sm:text-sm text-slate-500" id="ocr-main-subtitle">Hybrid routing: Printed text $\rightarrow$ PaddleOCR, Handwritten $\rightarrow$ Vision-LLM + Human-in-the-loop validation</p>
+      </div>
+
+      <!-- Presets to Simulate Real Documents -->
+      <div class="mb-6 flex flex-wrap items-center justify-center gap-2">
+        <span class="text-xs font-bold text-slate-600 mr-2" id="ocr-samples-label">📄 Load Sample Scans:</span>
+        <button onclick="loadSampleDoc('prescription')" class="kiosk-btn rounded-xl bg-white border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-700 hover:border-primary-600 hover:bg-blue-50 shadow-sm" id="sample-rx-btn">
+          💊 Handwritten OPD Prescription
+        </button>
+        <button onclick="loadSampleDoc('lab-report')" class="kiosk-btn rounded-xl bg-white border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-700 hover:border-primary-600 hover:bg-blue-50 shadow-sm" id="sample-lab-btn">
+          🧪 Blood Chemistry / Lipid Lab Report
+        </button>
+        <button onclick="loadSampleDoc('ayush-summary')" class="kiosk-btn rounded-xl bg-white border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-700 hover:border-primary-600 hover:bg-blue-50 shadow-sm" id="sample-ayush-btn">
+          🌿 Ayurvedic Discharge Summary
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+        
+        <!-- Left: Document Preview & Hybrid Routing Engine Stats -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider" id="ocr-scanner-heading">Document Scanner Feed</span>
+            <span id="doc-type-badge" class="rounded bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-primary-700">Handwritten Prescription</span>
+          </div>
+
+          <!-- Simulated Camera / Scan Box -->
+          <div class="relative flex-1 min-h-[260px] rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 flex flex-col items-center justify-center p-4 text-center overflow-hidden">
+            <div id="scan-laser" class="hidden absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-emerald-500 to-transparent animate-pulse"></div>
+            
+            <div id="doc-placeholder-icon">
+              <svg class="h-16 w-16 text-slate-400 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <div class="text-xs font-bold text-slate-600" id="doc-placeholder-text">Scan or Upload Prescription / Lab Slip</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">High-speed desk scanner or integrated kiosk camera</div>
+            </div>
+
+            <div id="doc-preview-content" class="hidden w-full text-left font-mono text-[11px] bg-amber-50/70 p-3 rounded-lg border border-amber-200 text-slate-800">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Hybrid OCR Routing Info -->
+          <div class="mt-4 rounded-xl bg-slate-50 p-3 border border-slate-200 text-xs space-y-1">
+            <div class="flex justify-between font-bold">
+              <span>Routing Pipeline:</span>
+              <span class="text-primary-600">Dual-Engine (Frontiers 2026 Spec)</span>
+            </div>
+            <div class="text-slate-500 text-[11px]">Printed blocks $\rightarrow$ PaddleOCR (98.4% Acc) · Handwritten notes $\rightarrow$ Vision-LLM (84.1% Acc)</div>
+          </div>
+        </div>
+
+        <!-- Right: Extracted Structured Clinical Entities with Confidence Scoring -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider" id="ocr-entities-heading">Extracted Clinical Entities</span>
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Honest Confidence Scoring</span>
+          </div>
+
+          <!-- Entity Extraction List -->
+          <div id="extracted-entities-list" class="space-y-3 flex-1 overflow-y-auto max-h-[300px]">
+            
+            <!-- Item 1: High Confidence -->
+            <div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-900">Tab. Pantocid 40mg (OD before breakfast)</span>
+                <span class="rounded bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">97% High Conf</span>
+              </div>
+              <div class="text-[11px] text-slate-500 mt-1">Class: Proton Pump Inhibitor · Indication: Hyperacidity / GERD</div>
+            </div>
+
+            <!-- Item 2: Low Confidence (Human-in-the-loop Correction Needed) -->
+            <div class="rounded-xl border-2 border-amber-400 bg-amber-50/70 p-3" id="low-conf-card">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-900">Syp. Shankh Bhasma / <span class="bg-amber-200 px-1 rounded">Mahashankh Vati</span> 250mg</span>
+                <span class="rounded bg-amber-200 px-2 py-0.5 text-[10px] font-bold text-amber-900">62% Low Conf ⚠️</span>
+              </div>
+              <div class="text-[11px] text-amber-900 mt-1 font-semibold">⚠️ Handwriting ambiguous between Shankha Vati vs Mahashankha Vati.</div>
+              <button onclick="correctLowConfidenceEntity()" class="mt-2 text-xs font-bold text-primary-700 bg-white border border-primary-300 rounded px-2.5 py-1 hover:bg-primary-50 shadow-sm" id="ocr-correct-btn">
+                👆 Tap to Confirm / Correct Dosage
+              </button>
+            </div>
+
+            <!-- Item 3: Abnormal Lab Value Flagged -->
+            <div class="rounded-xl border border-red-300 bg-red-50/50 p-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-red-900">HbA1c (Glycated Hemoglobin): 8.4%</span>
+                <span class="rounded bg-red-600 px-2 py-0.5 text-[10px] font-bold text-white uppercase">Out-of-Range (High)</span>
+              </div>
+              <div class="text-[11px] text-red-700 mt-1">Ref Range: 4.0 - 5.6% · Flagged for Consulting Physician</div>
+            </div>
+
+          </div>
+
+          <!-- Bottom Summary Actions -->
+          <div class="mt-4 pt-3 border-t border-slate-100 flex gap-3">
+            <button onclick="navigate('view-interview', 5)" class="kiosk-btn w-1/3 py-3 rounded-xl border border-slate-300 font-bold text-xs text-slate-600 hover:bg-slate-100" id="ocr-back-btn">
+              ← Interview
+            </button>
+            <button onclick="generateSummaryAndProceed()" class="kiosk-btn flex-1 py-3 rounded-xl bg-primary-600 text-white font-bold text-xs shadow hover:bg-primary-700" id="ocr-next-btn">
+              Generate Physician Summary & Token →
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         VIEW 8: KIOSK PRINTED TOKEN & QUEUE SLIP (FOR PATIENT)
+         ========================================================================= -->
+    <section id="view-kiosk-ticket" class="view-section w-full max-w-md mx-auto">
+      <div class="bg-white rounded-3xl border-2 border-slate-300 p-6 shadow-xl text-center space-y-4">
+        
+        <!-- Hospital Header -->
+        <div class="border-b border-dashed border-slate-300 pb-4">
+          <div class="text-xs font-bold text-saffron-deep">NATIONAL HEALTH AUTHORITY · AYUSHMAN BHARAT</div>
+          <div class="text-lg font-black text-primary-700">All India Institute of Ayurveda (AIIA)</div>
+          <div class="text-[11px] text-slate-500">Sarita Vihar, New Delhi - 110076 · AHMIS Center #104</div>
+        </div>
+
+        <!-- Token Number -->
+        <div class="py-2">
+          <span class="text-xs font-bold text-slate-400 uppercase tracking-widest" id="token-label">Your OPD Queue Token</span>
+          <div class="text-5xl font-black text-primary-600 tracking-tight" id="ticket-token-num">AY-042</div>
+          <div class="text-xs font-bold text-emerald-600 mt-1" id="ticket-wait-text">🟢 Estimated Wait Time: ~8 Mins (3 patients ahead)</div>
+        </div>
+
+        <!-- Details Card -->
+        <div class="rounded-2xl bg-slate-50 p-4 text-left text-xs space-y-2 border border-slate-200">
+          <div class="flex justify-between">
+            <span class="text-slate-500" id="ticket-pat-label">Patient:</span>
+            <span class="font-bold text-slate-900" id="ticket-patient-name">Ramesh Kumar (52/M)</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">ABHA ID:</span>
+            <span class="font-mono font-bold text-primary-700" id="ticket-abha-id">91-4820-9182-3910</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500" id="ticket-dept-label">Department:</span>
+            <span class="font-bold text-ayush-700" id="ticket-dept">Kayachikitsa (Ayurveda)</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500" id="ticket-doc-label">Doctor:</span>
+            <span class="font-bold text-slate-900" id="ticket-doc">Dr. Arvind Sharma (Room 108)</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500" id="ticket-triage-label">Triage Status:</span>
+            <span class="font-bold text-emerald-700" id="ticket-triage">Standard OPD (Case Draft Ready)</span>
+          </div>
+        </div>
+
+        <!-- QR Code Simulation -->
+        <div class="flex flex-col items-center justify-center p-3 bg-slate-100 rounded-xl">
+          <svg class="h-24 w-24 text-slate-800" fill="currentColor" viewBox="0 0 24 24"><path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm8-2h8v8h-8V2zm2 2v4h4V4h-4zM2 14h8v8H2v-8zm2 2v4h4v-4H4zm14-2h4v2h-4v-2zm-6 0h4v2h-4v-2zm2 4h2v4h-2v-4zm4 2h2v2h-2v-2zm-6 2h2v2h-2v-2zm6-4h2v2h-2v-2z"/></svg>
+          <span class="text-[10px] font-mono text-slate-500 mt-1" id="ticket-qr-text">Scan at Doctor Desk to Load Full Case History</span>
+        </div>
+
+        <div class="flex gap-3 pt-2">
+          <button onclick="navigate('view-physician-summary')" class="kiosk-btn flex-1 py-3.5 rounded-xl bg-slate-900 text-white font-bold text-xs shadow hover:bg-slate-800" id="ticket-emr-btn">
+            Open Doctor EMR View →
+          </button>
+          <button onclick="navigate('view-landing', 0)" class="kiosk-btn px-4 py-3.5 rounded-xl border border-slate-300 font-bold text-xs text-slate-700 hover:bg-slate-100" id="ticket-finish-btn">
+            Finish Kiosk Session
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         VIEW 9: DOCTOR REVIEW PORTAL + NAMASTE/ICD-11 DUAL CODING + FHIR R4 PUSH
+         ========================================================================= -->
+    <section id="view-physician-summary" class="view-section w-full max-w-5xl mx-auto text-left">
+      
+      <!-- Top Physician Navigation Bar -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6 bg-slate-900 text-white p-5 rounded-2xl shadow-lg">
+        <div class="flex items-center gap-3">
+          <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500 text-white font-black text-lg">
+            DR
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-xl font-bold">Doctor Case-Taking Review (AIIA AHMIS Portal)</h2>
+              <span class="rounded bg-emerald-400/20 text-emerald-300 px-2 py-0.5 text-xs font-bold border border-emerald-400/30">Human-in-the-Loop Safe Draft</span>
+            </div>
+            <div class="text-xs text-slate-300">Consulting: <strong>Dr. Arvind Sharma (Kayachikitsa)</strong> · Room 108 · Powered by Team ByteForce</div>
+          </div>
+        </div>
+
+        <!-- Quick Top Actions -->
+        <div class="flex items-center gap-3">
+          <button onclick="openFHIRModal()" class="kiosk-btn rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-bold text-white shadow hover:bg-blue-500 flex items-center gap-1.5">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+            <span>View FHIR R4 Bundle</span>
+          </button>
+          <button onclick="pushToABDMSandbox()" class="kiosk-btn rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow hover:bg-emerald-500 flex items-center gap-1.5">
+            <span>✅ Confirm & Push to ABDM / AHMIS</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Clinical Summary Dashboard Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Left 2 Cols: Clinical Case Draft (Editable by Doctor) -->
+        <div class="lg:col-span-2 space-y-6">
+          
+          <!-- 1. Patient Profile & Chief Complaint -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <span class="text-lg font-black text-slate-900" id="physician-pat-name">Ramesh Kumar Verma</span>
+                <span class="text-xs font-semibold text-slate-500 ml-2">(52 Yrs / Male · ABHA: 91-4820-9182-3910)</span>
+              </div>
+              <span class="rounded bg-orange-100 text-orange-800 text-xs font-bold px-2.5 py-1">Token #AY-042</span>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Chief Complaint (CC) & Duration</label>
+              <input type="text" id="edit-chief-complaint" value="Severe epigastric burning (Amlapitta) & acid regurgitation for 3 weeks, worsening after spicy meals." class="w-full rounded-xl border border-slate-300 p-3 text-sm font-medium text-slate-900 focus:border-primary-600 outline-none">
+            </div>
+
+            <!-- SOCRATES Structured Table -->
+            <div>
+              <label class="block text-xs font-bold text-slate-500 uppercase mb-2">SOCRATES Allopathic History Breakdown</label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                <div class="bg-slate-50 p-2 rounded-lg border border-slate-200">
+                  <span class="text-slate-400 font-bold block text-[10px]">SITE</span>
+                  <span class="font-semibold text-slate-800">Epigastric / Retro-sternal</span>
+                </div>
+                <div class="bg-slate-50 p-2 rounded-lg border border-slate-200">
+                  <span class="text-slate-400 font-bold block text-[10px]">ONSET</span>
+                  <span class="font-semibold text-slate-800">3 Weeks ago (Gradual)</span>
+                </div>
+                <div class="bg-slate-50 p-2 rounded-lg border border-slate-200">
+                  <span class="text-slate-400 font-bold block text-[10px]">CHARACTER</span>
+                  <span class="font-semibold text-slate-800">Burning (Daha) & Sour Belching</span>
+                </div>
+                <div class="bg-slate-50 p-2 rounded-lg border border-slate-200">
+                  <span class="text-slate-400 font-bold block text-[10px]">SEVERITY</span>
+                  <span class="font-semibold text-red-600">6 / 10 (Wong-Baker Scale)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. AYUSH Dashavidha Pariksha Deep Clinical Profile -->
+          <div class="bg-gradient-to-br from-emerald-50/70 via-white to-green-50/50 rounded-2xl border-2 border-emerald-300 p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-emerald-200 pb-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">🌿</span>
+                <div>
+                  <h3 class="text-sm font-black text-emerald-900 uppercase tracking-wider">Ayurvedic Dashavidha Pariksha (10-Fold Assessment)</h3>
+                  <span class="text-[11px] text-emerald-700">Patient-elicited via Bhashini voice conversation · Validated against Charaka Samhita</span>
+                </div>
+              </div>
+              <span class="rounded bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5">AHMIS Mapped</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+              
+              <!-- 1. Prakriti -->
+              <div class="bg-white p-3 rounded-xl border border-emerald-200 shadow-xs">
+                <span class="text-[10px] font-bold text-emerald-800 uppercase block">1. Prakriti (Constitution)</span>
+                <span class="font-bold text-slate-900 text-sm">Pitta-Vata</span>
+                <div class="text-[10px] text-slate-500">Moderate body frame, heat intolerance</div>
+              </div>
+
+              <!-- 2. Vikriti -->
+              <div class="bg-white p-3 rounded-xl border border-emerald-200 shadow-xs">
+                <span class="text-[10px] font-bold text-emerald-800 uppercase block">2. Vikriti (Current Morbidity)</span>
+                <span class="font-bold text-red-600 text-sm">Pitta Pradhana</span>
+                <div class="text-[10px] text-slate-500">Aggravated Ushna/Tikshna Guna</div>
+              </div>
+
+              <!-- 3. Sara -->
+              <div class="bg-white p-3 rounded-xl border border-emerald-200 shadow-xs">
+                <span class="text-[10px] font-bold text-emerald-800 uppercase block">3. Sara (Tissue Quality)</span>
+                <span class="font-bold text-slate-900 text-sm">Madhyama Sara</span>
+                <div class="text-[10px] text-slate-500">Average Rasa/Rakta essence</div>
+              </div>
+
+              <!-- 4. Samhanana -->
+              <div class="bg-white p-3 rounded-xl border border-emerald-200 shadow-xs">
+                <span class="text-[10px] font-bold text-emerald-800 uppercase block">4. Samhanana (Build)</span>
+                <span class="font-bold text-slate-900 text-sm">Madhyama (Medium)</span>
+                <div class="text-[10px] text-slate-500">Symmetric muscle compact</div>
+              </div>
+
+              <!-- 5. Agni / Ahara Shakti -->
+              <div class="bg-white p-3 rounded-xl border border-emerald-200 shadow-xs">
+                <span class="text-[10px] font-bold text-emerald-800 uppercase block">5. Ahara Shakti (Agni)</span>
+                <span class="font-bold text-orange-600 text-sm">Tikshnagni (Hyper-acid)</span>
+                <div class="text-[10px] text-slate-500">Frequent hunger with acid burn</div>
+              </div>
+
+              <!-- 6. Koshtha & Satmya -->
+              <div class="bg-white p-3 rounded-xl border border-emerald-200 shadow-xs">
+                <span class="text-[10px] font-bold text-emerald-800 uppercase block">6. Koshtha (Bowel Habit)</span>
+                <span class="font-bold text-slate-900 text-sm">Mridu Koshtha</span>
+                <div class="text-[10px] text-slate-500">Sensitive to milk / spicy foods</div>
+              </div>
+
+            </div>
+
+            <!-- Ahara-Vihara Lifestyle Notes -->
+            <div class="bg-white p-3 rounded-xl border border-emerald-200 text-xs">
+              <span class="font-bold text-emerald-900 block mb-1">Ahara & Vihara (Dietary & Lifestyle Etiology):</span>
+              <p class="text-slate-700 text-[11px]">
+                High intake of <em>Katu</em> (pungent) and <em>Amla</em> (sour) food, irregular meal timings, high work stress (Sattva: Madhyama), late-night sleeping pattern (Ratri Jagarana).
+              </p>
+            </div>
+          </div>
+
+          <!-- 3. Dual Coding Engine (NAMASTE AYUSH Morbidity + ICD-11 TM2 / ICD-10) -->
+          <div class="bg-white rounded-2xl border border-blue-200 p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+              <div class="flex items-center gap-2">
+                <span class="text-base font-black text-primary-700">🏷️ Dual Diagnosis Standardization (NAMASTE ↔ ICD-11 TM2)</span>
+              </div>
+              <span class="rounded bg-blue-100 text-primary-700 text-[10px] font-bold px-2 py-0.5">WHO TM2 Module</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <!-- NAMASTE AYUSH Code -->
+              <div class="p-3 bg-blue-50/60 rounded-xl border border-blue-200">
+                <span class="text-[10px] font-bold text-primary-700 uppercase block">National AYUSH Morbidity (NAMASTE)</span>
+                <div class="font-bold text-slate-900 mt-1">Amlapitta (Vidagdha-Jeerna)</div>
+                <div class="font-mono text-xs font-black text-primary-600 mt-0.5">Code: AYU-DIS-0142</div>
+              </div>
+
+              <!-- ICD-11 TM2 Code -->
+              <div class="p-3 bg-emerald-50/60 rounded-xl border border-emerald-200">
+                <span class="text-[10px] font-bold text-emerald-800 uppercase block">WHO ICD-11 Traditional Medicine (TM2)</span>
+                <div class="font-bold text-slate-900 mt-1">Gastric Heat Pattern / Dyspepsia</div>
+                <div class="font-mono text-xs font-black text-emerald-700 mt-0.5">Code: TM2-GA-04.1 (MD90.0)</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right 1 Col: Document Timeline & Doctor Prescription Actions -->
+        <div class="space-y-6">
+          
+          <!-- Document History & Chronological Timeline -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Fused Document History & OCR Timeline</h3>
+            
+            <div class="space-y-3 text-xs">
+              <!-- Timeline Event 1 -->
+              <div class="relative pl-4 border-l-2 border-primary-500 pb-2">
+                <span class="text-[10px] font-bold text-primary-600 block">TODAY · Kiosk Scan</span>
+                <span class="font-bold text-slate-900">Dr. M. K. Gupta Prescription (Handwritten)</span>
+                <div class="text-[11px] text-slate-500">Tab Pantocid 40mg OD, Syp Sucralfate (OCR: 97%)</div>
+              </div>
+
+              <!-- Timeline Event 2 -->
+              <div class="relative pl-4 border-l-2 border-slate-300 pb-2">
+                <span class="text-[10px] font-bold text-slate-400 block">15 JAN 2026 · ABDM Health Locker</span>
+                <span class="font-bold text-slate-900">Pathology CBC & Lipid Profile</span>
+                <div class="text-[11px] text-red-600 font-semibold">HbA1c: 8.4% (Elevated), Triglycerides: 210 mg/dL</div>
+              </div>
+
+              <!-- Timeline Event 3 -->
+              <div class="relative pl-4 border-l-2 border-slate-300">
+                <span class="text-[10px] font-bold text-slate-400 block">04 NOV 2025 · AHMIS AIIA</span>
+                <span class="font-bold text-slate-900">Ayurveda Consultation</span>
+                <div class="text-[11px] text-slate-500">Avipattikar Churna 3g BD, Kamadudha Rasa</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Doctor Final Prescription / Therapy Order -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Doctor Prescription & Plan</h3>
+            
+            <div class="space-y-2 text-xs">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase">Prescribed AYUSH Therapy / Medicines</label>
+                <textarea rows="3" class="w-full rounded-xl border border-slate-300 p-2.5 text-xs text-slate-800 font-mono focus:border-primary-600 outline-none">1. Avipattikar Churna 5g with lukewarm water before meals (BD)
+2. Sutshekhar Rasa 1 tab (250mg) with honey (BD)
+3. Takra (Buttermilk) with roasted Jeera at lunch</textarea>
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase">Ahara-Vihara Instructions</label>
+                <input type="text" value="Avoid fried, sour, and late-night meals. Regular sleep by 10:30 PM." class="w-full rounded-xl border border-slate-300 p-2 text-xs text-slate-800 outline-none">
+              </div>
+            </div>
+
+            <button onclick="pushToABDMSandbox()" class="kiosk-btn w-full py-3.5 rounded-xl bg-emerald-600 text-white font-bold text-xs shadow hover:bg-emerald-700 flex items-center justify-center gap-2">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span>Approve & Sync FHIR to AHMIS / ABDM</span>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       MODAL 1: INTERACTIVE FHIR R4 JSON BUNDLE VIEWER
+       ========================================================================= -->
+  <div id="fhir-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 text-white rounded-3xl border border-slate-700 w-full max-w-4xl max-h-[85vh] flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between p-5 border-b border-slate-800">
+        <div class="flex items-center gap-2">
+          <span class="flex h-3 w-3 rounded-full bg-emerald-500"></span>
+          <h3 class="text-base font-bold font-mono text-emerald-400">ABDM Sandbox FHIR R4 Clinical Bundle (Team ByteForce)</h3>
+        </div>
+        <button onclick="closeFHIRModal()" class="text-slate-400 hover:text-white text-lg font-bold">✕</button>
+      </div>
+      <div class="p-4 bg-slate-950 overflow-y-auto flex-1 font-mono text-xs text-emerald-300/90 leading-relaxed">
+        <pre id="fhir-json-content"></pre>
+      </div>
+      <div class="p-4 border-t border-slate-800 flex justify-between items-center bg-slate-900">
+        <span class="text-xs text-slate-400">Validated against NHA India FHIR Profiles (NRCeS / ABDM v3.0)</span>
+        <button onclick="navigator.clipboard.writeText(document.getElementById('fhir-json-content').innerText); alert('FHIR R4 JSON copied to clipboard!');" class="kiosk-btn px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white">
+          📋 Copy FHIR JSON
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 2: KILLER DEMO WALKTHROUGH CONTROLLER FOR JUDGING PANEL
+       ========================================================================= -->
+  <div id="judge-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 w-full max-w-2xl p-6 shadow-2xl text-left space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-saffron-deep">Team ByteForce · SIH 2026 Evaluation Helper</span>
+          <h3 class="text-lg font-black text-slate-900">Interactive 3–5 Minute Killer Demo Scenarios</h3>
+        </div>
+        <button onclick="closeJudgeDemoModal()" class="text-slate-400 hover:text-slate-600 text-lg font-bold">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-600">
+        Select a scenario to auto-configure the kiosk state and demonstrate key differentiators instantly to the judges:
+      </p>
+
+      <div class="space-y-3">
+        <!-- Demo Scenario 1 -->
+        <div onclick="runDemoScenario(1)" class="p-3.5 rounded-2xl border-2 border-emerald-200 hover:border-emerald-500 bg-emerald-50/50 cursor-pointer transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-emerald-900">Scenario 1: Full AYUSH Intake (Prakriti + Amlapitta + Doc OCR)</span>
+            <span class="rounded bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5">Primary Pitch</span>
+          </div>
+          <p class="text-[11px] text-slate-600 mt-1">
+            Hindi language selection $\rightarrow$ DPDP audio consent $\rightarrow$ Aadhaar ABHA generation $\rightarrow$ Dashavidha Pariksha interview $\rightarrow$ OCR confidence check $\rightarrow$ NAMASTE/ICD-11 coded summary.
+          </p>
+        </div>
+
+        <!-- Demo Scenario 2 -->
+        <div onclick="runDemoScenario(2)" class="p-3.5 rounded-2xl border-2 border-red-200 hover:border-red-500 bg-red-50/50 cursor-pointer transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-red-900">Scenario 2: Deterministic Red-Flag Safety Trigger</span>
+            <span class="rounded bg-red-600 text-white text-[10px] font-bold px-2 py-0.5">Safety Proof</span>
+          </div>
+          <p class="text-[11px] text-slate-600 mt-1">
+            Shows hard-coded safety rule firing independently of LLM on keywords: "Severe Chest Pain + Left Arm Radiating + Dyspnea", highlighting instant emergency OPD routing.
+          </p>
+        </div>
+
+        <!-- Demo Scenario 3 -->
+        <div onclick="runDemoScenario(3)" class="p-3.5 rounded-2xl border-2 border-blue-200 hover:border-blue-500 bg-blue-50/50 cursor-pointer transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-primary-800">Scenario 3: Multi-Engine OCR & Document Timeline</span>
+            <span class="rounded bg-primary-600 text-white text-[10px] font-bold px-2 py-0.5">Honest OCR</span>
+          </div>
+          <p class="text-[11px] text-slate-600 mt-1">
+            Shows PaddleOCR vs Vision-LLM hybrid routing, confidence scores, tap-to-correct for low-confidence handwriting, and out-of-range lab highlighting.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Footer with Team ByteForce Branding -->
+  <div class="border-t-4 border-saffron mt-auto"></div>
+  <footer class="bg-white px-6 py-5 border-t border-slate-200 text-slate-600">
+    <div class="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-3">
+        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-600 text-white font-black text-sm">BF</div>
+        <div>
+          <span class="font-black text-primary-700">MediKiosk SIH 2026 — Designed & Built by Team ByteForce</span>
+          <span class="block text-[11px] text-slate-400">ABDM, AHMIS & NAMASTE Compliant Public Healthcare Architecture</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-4 font-semibold text-slate-500">
+        <span>FHIR R4 Verified</span>
+        <span>·</span>
+        <span>Bhashini Multilingual</span>
+        <span>·</span>
+        <span>DPDP Act 2023 Compliant</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Navigation Controls (Bottom Left) -->
+  <div class="fixed bottom-5 left-5 z-40 flex items-center gap-2">
+    <button id="home-fab" onclick="navigate('view-landing', 0)" style="display: none;" class="kiosk-btn flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-primary-700 shadow-lg hover:bg-slate-50">
+      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      <span id="home-fab-text">Home</span>
+    </button>
+  </div>
+
+  <!-- =========================================================================
+       MULTILINGUAL DICTIONARY & JAVASCRIPT ARCHITECTURE ENGINE
+       ========================================================================= -->
+  <script>
+    // 8-LANGUAGE DICTIONARY (BHASHINI SPECIFICATION)
+    const i18n = {
+      hi: {
+        locale: 'hi-IN',
+        name: 'हिन्दी (Hindi)',
+        welcomeAudio: 'नमस्ते! मेडिकियोस्क में आपका स्वागत है। कृपया डिजिटल सहमति दें।',
+        steps: ['भाषा', 'सहमति', 'आभा पहचान', 'विभाग', 'साक्षात्कार', 'दस्तावेज़', 'टोकन पर्ची'],
+        consent: {
+          tag: 'डिजिटल व्यक्तिगत डेटा संरक्षण (DPDP) अधिनियम 2023',
+          title: 'रोगी डेटा गोपनीयता एवं सहमति पत्र',
+          audioTitle: '🔊 सहमति ऑडियो सुनें (Bhashini Voice)',
+          audioDesc: 'अल्प-साक्षर मरीजों के लिए हिंदी में आवाज द्वारा स्पष्टीकरण',
+          audioSpeech: 'डिजिटल व्यक्तिगत डेटा संरक्षण अधिनियम 2023 के तहत, आपकी मेडिकल बातचीत और पर्चियों का उपयोग केवल डॉक्टर के लिए केस समरी और आभा रिकॉर्ड तैयार करने हेतु किया जाएगा। आप इसे कभी भी रद्द कर सकते हैं।',
+          heading: 'विस्तृत उद्देश्य प्राधिकरण:',
+          item1Title: '1. एआई क्लिनिकल पूछताछ एवं केस निर्माण',
+          item1Desc: 'डॉक्टर के लिए आपकी आवाज और लक्षणों का संरचित सारांश बनाने की अनुमति।',
+          item2Title: '2. पुरानी पर्चियों और रिपोर्ट का ओसीआर स्कैन',
+          item2Desc: 'पुरानी पर्चियों से दवाओं और लैब रिपोर्ट का टाइमलाइन बनाने की अनुमति।',
+          item3Title: '3. आभा एवं आयुष स्वास्थ्य रिकॉर्ड से जुड़ाव',
+          item3Desc: 'राष्ट्रीय स्वास्थ्य प्राधिकरण (NHA) मानकों के तहत 14-अंकीय आभा आईडी से जोड़ने की अनुमति।',
+          revokeInfo: '🔒 <strong>रद्दीकरण अधिकार:</strong> आप यह सहमति किसी भी समय रद्द कर सकते हैं।',
+          revokeBtn: 'अभी रद्द करें',
+          backBtn: '← वापस',
+          agreeBtn: 'मैं सहमत हूँ और आगे बढ़ें (स्वीकार करें) →'
+        },
+        auth: {
+          title: 'आभा एवं मरीज पहचान',
+          subtitle: 'बिना स्मार्टफोन के आधार ओटीपी द्वारा तुरंत 14-अंकीय आभा कार्ड बनाएं',
+          tabAadhaar: 'आधार / तुरंत आभा कार्ड',
+          tabAbha: 'मौजूदा आभा आईडी',
+          tabManual: 'मैन्युअल प्रविष्टि',
+          banner: '⚡ मौके पर तुरंत 14-अंकीय आभा आईडी तैयार (NHA सैंडबॉक्स)',
+          fillDemoBtn: 'डेमो भरें',
+          aadhaarLabel: 'आधार नंबर (12 अंक)',
+          otpLabel: '6-अंकों का आधार ओटीपी दर्ज करें (सिम्युलेटेड: 782910)',
+          otpDesc: 'यूआईडीएआई और राष्ट्रीय स्वास्थ्य मिशन द्वारा सत्यापित।',
+          btnAction: 'ओटीपी सत्यापित करें और आभा बनाएं →',
+          abhaLabel: 'आभा पता / 14-अंकीय आभा नंबर',
+          abhaBtn: 'लिंक किए गए स्वास्थ्य रिकॉर्ड प्राप्त करें →',
+          manualName: 'मरीज का पूरा नाम',
+          manualAge: 'उम्र',
+          manualGender: 'लिंग',
+          manualPhone: 'मोबाइल नंबर',
+          manualBtn: 'पंजीकरण करें और आगे बढ़ें →'
+        },
+        dept: {
+          badge: 'चरण 4 / 7 · विभाग चयन',
+          title: 'क्लिनिकल ओपीडी विभाग चुनें',
+          subtitle: 'आयुष (आयुर्वेद) या एलोपैथी (आधुनिक चिकित्सा) विभाग का चयन करें',
+          ayushModeBtn: '🌿 आयुष / आयुर्वेद ओपीडी (दशविध परीक्षा)',
+          allopathyModeBtn: '🏥 एलोपैथी / आधुनिक चिकित्सा (SOCRATES)',
+          recBadge: 'अनुशंसित',
+          card1Title: 'कायचिकित्सा (आयुर्वेद)',
+          card1Sub: 'प्रकृति एवं दोष मूल्यांकन',
+          card2Title: 'जनरल मेडिसिन (एलोपैथी)',
+          card2Sub: 'तीव्र व पुरानी बीमारियां',
+          card3Title: 'शल्य एवं पंचकर्म',
+          card3Sub: 'क्षारसूत्र व विषहरण थेरेपी',
+          card4Title: 'हृदय रोग (Cardiology)',
+          card4Sub: 'छाती, हृदय व रक्तचाप',
+          card5Title: 'कौमारभृत्य / बाल रोग',
+          card5Sub: 'शिशु स्वास्थ्य व पोषण',
+          card6Title: 'अस्थि रोग (Orthopedics)',
+          card6Sub: 'जोड़, हड्डी व रीढ़'
+        },
+        interview: {
+          welcome: 'नमस्ते रमेश जी! आज आपको अस्पताल आने की मुख्य वजह क्या है? क्या परेशानी महसूस हो रही है?',
+          welcomeAudio: 'नमस्ते रमेश जी! आज आपको क्या मुख्य परेशानी हो रही है?',
+          quickTapLabel: '👆 त्वरित उत्तर पर टैप करें (या नीचे बोलें):',
+          inputPlaceholder: 'अपना उत्तर टाइप करें या माइक में बोलें...',
+          nextBtn: 'पुरानी पर्चियां स्कैन करें →',
+          testRedFlag: '🚨 आपातकालीन रेड-फ्लैग टेस्ट',
+          options: [
+            { text: '🔥 पेट में जलन और खट्टी डकार (Acidity / Burning)', code: 'Amlapitta', prakriti: 'Pitta' },
+            { text: '🦴 जोड़ों में दर्द व सूजन (Joint Pain / Stiffness)', code: 'Sandhigata Vata', prakriti: 'Vata' },
+            { text: '🫁 खांसी और सांस फूलना (Cough & Breathlessness)', code: 'Kasa / Shwasa', prakriti: 'Kapha' },
+            { text: '⚡ कमर और रीढ़ में दर्द (Back Pain / Kati Shoola)', code: 'Katisula', prakriti: 'Vata' }
+          ]
+        },
+        ocr: {
+          badge: 'चरण 6 / 7 · दस्तावेज़ बुद्धिमत्ता',
+          title: 'मेडिकल पर्ची ओसीआर एवं टाइमलाइन डिजिटाइज़र',
+          subtitle: 'हाइब्रिड रूटिंग: मुद्रित टेक्स्ट → PaddleOCR, हस्तलिखित → Vision-LLM',
+          samplesLabel: '📄 नमूना पर्ची लोड करें:',
+          rxBtn: '💊 हस्तलिखित ओपीडी पर्ची',
+          labBtn: '🧪 ब्लड केमिस्ट्री / लिपिड रिपोर्ट',
+          ayushBtn: '🌿 आयुर्वेदिक डिस्चार्ज समरी',
+          scannerHeading: 'दस्तावेज़ स्कैनर फ़ीड',
+          placeholderText: 'पर्ची या लैब रिपोर्ट स्कैन / अपलोड करें',
+          entitiesHeading: 'निकाले गए क्लिनिकल तत्व (कॉन्फिडेंस स्कोर)',
+          correctBtn: '👆 खुराक की पुष्टि / सुधार करें',
+          backBtn: '← साक्षात्कार',
+          nextBtn: 'डॉक्टर समरी व टोकन बनाएं →'
+        },
+        ticket: {
+          label: 'आपकी ओपीडी कतार टोकन संख्या',
+          waitText: '🟢 अनुमानित प्रतीक्षा समय: ~8 मिनट (3 मरीज आगे हैं)',
+          patLabel: 'मरीज:',
+          deptLabel: 'विभाग:',
+          docLabel: 'डॉक्टर:',
+          triageLabel: 'ट्राइएज स्थिति:',
+          qrText: 'डॉक्टर डेस्क पर पूरा केस इतिहास लोड करने हेतु स्कैन करें',
+          emrBtn: 'डॉक्टर ईएमआर देखें →',
+          finishBtn: 'कियोस्क सत्र समाप्त करें'
+        }
+      },
+      en: {
+        locale: 'en-IN',
+        name: 'English',
+        welcomeAudio: 'Welcome to MediKiosk by Team ByteForce. Please provide digital consent to begin.',
+        steps: ['Language', 'Consent', 'ABHA Auth', 'Department', 'Interview', 'Doc OCR', 'Token Slip'],
+        consent: {
+          tag: 'Digital Personal Data Protection (DPDP) Act 2023',
+          title: 'Patient Data Consent & Privacy Notice',
+          audioTitle: '🔊 Listen to Audio Consent (Bhashini Voice)',
+          audioDesc: 'Voice explanation enabled for low-literacy patients',
+          audioSpeech: 'Under the Digital Personal Data Protection Act 2023, your medical conversation and scanned documents will solely be used to draft a clinical summary and ABDM record for your consulting doctor. You can revoke this anytime.',
+          heading: 'Granular Purpose Authorization:',
+          item1Title: '1. AI Clinical Intake & Anamnesis',
+          item1Desc: 'Authorize voice conversation and SOCRATES/Dashavidha clinical case draft preparation for your consulting doctor.',
+          item2Title: '2. Medical Document Scanning & Entity Extraction',
+          item2Desc: 'Allow OCR scanning of past prescriptions and lab reports to create chronological health timeline.',
+          item3Title: '3. ABDM Health Locker & AHMIS Linkage',
+          item3Desc: 'Permit structured FHIR R4 record linkage with your 14-digit ABHA ID under National Health Authority standards.',
+          revokeInfo: '🔒 <strong>Revocability:</strong> You can revoke this consent anytime at the kiosk or doctor desk.',
+          revokeBtn: 'Revoke Now',
+          backBtn: '← Back',
+          agreeBtn: 'I Agree & Continue →'
+        },
+        auth: {
+          title: 'ABHA & Patient Identification',
+          subtitle: 'Zero-smartphone walk-up enrollment with instant Aadhaar OTP verification',
+          tabAadhaar: 'Aadhaar / Instant ABHA',
+          tabAbha: 'Existing ABHA ID',
+          tabManual: 'Walk-Up Manual',
+          banner: '⚡ On-The-Spot 14-Digit ABHA Generation (NHA Sandbox API)',
+          fillDemoBtn: 'Fill Demo',
+          aadhaarLabel: 'Aadhaar Number (12 Digits)',
+          otpLabel: 'Enter 6-Digit Aadhaar OTP (Simulated: 782910)',
+          otpDesc: 'Demographic data verified securely with UIDAI / NHA sandbox.',
+          btnAction: 'Send Aadhaar OTP & Generate ABHA →',
+          abhaLabel: 'ABHA Address / 14-Digit ABHA Number',
+          abhaBtn: 'Fetch Linked Health Records & Continue →',
+          manualName: 'Patient Full Name',
+          manualAge: 'Age',
+          manualGender: 'Gender',
+          manualPhone: 'Mobile Number',
+          manualBtn: 'Register & Continue to Clinical Dept →'
+        },
+        dept: {
+          badge: 'Step 4 of 7 · Department Routing',
+          title: 'Select Clinical OPD Department',
+          subtitle: 'Choose between Allopathy (Modern Medicine) or AYUSH (Ayurveda, Yoga, Siddha, Homeopathy)',
+          ayushModeBtn: '🌿 AYUSH / Ayurveda OPD (Dashavidha Pariksha)',
+          allopathyModeBtn: '🏥 Allopathy / Modern Medicine (SOCRATES)',
+          recBadge: 'Recommended',
+          card1Title: 'Kayachikitsa (Ayurveda)',
+          card1Sub: 'Prakriti & Dosha Evaluation',
+          card2Title: 'General Medicine',
+          card2Sub: 'Acute & Chronic Illness',
+          card3Title: 'Shalya & Panchakarma',
+          card3Sub: 'Ksharsutra & Detox Therapy',
+          card4Title: 'Cardiology',
+          card4Sub: 'Chest, Heart & Blood Pressure',
+          card5Title: 'Pediatrics / Child Care',
+          card5Sub: 'Child Health & Nutrition',
+          card6Title: 'Orthopedics',
+          card6Sub: 'Joints, Bones & Spine'
+        },
+        interview: {
+          welcome: 'Hello Ramesh ji! What is the main symptom or illness bringing you to the hospital today?',
+          welcomeAudio: 'Hello Ramesh ji! What is the main symptom or health concern bringing you to the hospital today?',
+          quickTapLabel: '👆 Tap Quick Response (or speak below):',
+          inputPlaceholder: 'Type your answer or speak into mic...',
+          nextBtn: 'Scan Prior Docs →',
+          testRedFlag: '🚨 Test Red-Flag Trigger',
+          options: [
+            { text: '🔥 Stomach burning & acid regurgitation (Amlapitta)', code: 'Amlapitta', prakriti: 'Pitta' },
+            { text: '🦴 Joint pain & morning stiffness (Sandhigata Vata)', code: 'Sandhigata Vata', prakriti: 'Vata' },
+            { text: '🫁 Chronic cough & breathlessness (Kasa/Shwasa)', code: 'Kasa / Shwasa', prakriti: 'Kapha' },
+            { text: '⚡ Lower back pain & stiffness (Kati Shoola)', code: 'Katisula', prakriti: 'Vata' }
+          ]
+        },
+        ocr: {
+          badge: 'Step 6 of 7 · Document Intelligence',
+          title: 'Medical Document OCR & Timeline Digitizer',
+          subtitle: 'Hybrid routing: Printed text → PaddleOCR, Handwritten → Vision-LLM',
+          samplesLabel: '📄 Load Sample Scans:',
+          rxBtn: '💊 Handwritten OPD Prescription',
+          labBtn: '🧪 Blood Chemistry / Lipid Lab Report',
+          ayushBtn: '🌿 Ayurvedic Discharge Summary',
+          scannerHeading: 'Document Scanner Feed',
+          placeholderText: 'Scan or Upload Prescription / Lab Slip',
+          entitiesHeading: 'Extracted Clinical Entities (Confidence Scoring)',
+          correctBtn: '👆 Tap to Confirm / Correct Dosage',
+          backBtn: '← Interview',
+          nextBtn: 'Generate Physician Summary & Token →'
+        },
+        ticket: {
+          label: 'Your OPD Queue Token',
+          waitText: '🟢 Estimated Wait Time: ~8 Mins (3 patients ahead)',
+          patLabel: 'Patient:',
+          deptLabel: 'Department:',
+          docLabel: 'Doctor:',
+          triageLabel: 'Triage Status:',
+          qrText: 'Scan at Doctor Desk to Load Full Case History',
+          emrBtn: 'Open Doctor EMR View →',
+          finishBtn: 'Finish Kiosk Session'
+        }
+      },
+      bn: {
+        locale: 'bn-IN',
+        name: 'বাংলা (Bengali)',
+        welcomeAudio: 'নমস্কার! বাইটফোর্সের মেডিকিয়স্কে স্বাগতম। অনুগ্রহ করে ডিজিটাল সম্মতি দিন।',
+        steps: ['ভাষা', 'সম্মতি', 'আভা পরিচয়', 'বিভাগ', 'সাক্ষাৎকার', 'ডকুমেন্ট', 'টোকেন স্লিপ'],
+        consent: {
+          tag: 'ডিজিটাল ব্যক্তিগত ডেটা সুরক্ষা (DPDP) আইন ২০২৩',
+          title: 'রোগীর ডেটা গোপনীয়তা ও সম্মতি পত্র',
+          audioTitle: '🔊 সম্মতি অডিও শুনুন (Bhashini Voice)',
+          audioDesc: 'স্বল্প-স্বাক্ষর রোগীদের জন্য বাংলায় অডিও নির্দেশনা',
+          audioSpeech: 'ডিপিডিপি আইন ২০২৩ অনুযায়ী, আপনার ভয়েস সাক্ষাৎকার এবং পুরানো প্রেসক্রিপশন শুধুমাত্র চিকিৎসকের জন্য কেস হিস্ট্রি ও আভা রেকর্ড তৈরির কাজে ব্যবহার হবে। আপনি এটি যেকোনো সময় প্রত্যাহার করতে পারেন।',
+          heading: 'নির্দিষ্ট উদ্দেশ্য অনুমোদন:',
+          item1Title: '১. এআই ক্লিনিক্যাল সাক্ষাৎকার ও কেস হিস্ট্রি',
+          item1Desc: 'ডাক্তারবাবুর জন্য আপনার উপসর্গের কাঠামোগত কেস রিপোর্ট তৈরির অনুমতি।',
+          item2Title: '২. পুরানো প্রেসক্রিপশন ও ল্যাব রিপোর্ট স্ক্যান',
+          item2Desc: 'পূর্বের প্রেসক্রিপশন থেকে ওষুধের সময়রেখা তৈরির অনুমতি।',
+          item3Title: '৩. আভা হেলথ লকার ও আয়ুশ সংযোগ',
+          item3Desc: 'জাতীয় স্বাস্থ্য কর্তৃপক্ষের অধীনে ১৪-সংখ্যার আভা আইডির সাথে সংযুক্তির অনুমতি।',
+          revokeInfo: '🔒 <strong>প্রত্যাহার অধিকার:</strong> আপনি যেকোনো সময় এই সম্মতি বাতিল করতে পারেন।',
+          revokeBtn: 'এখনই বাতিল করুন',
+          backBtn: '← ফিরে যান',
+          agreeBtn: 'আমি সম্মত ও এগিয়ে যান →'
+        },
+        auth: {
+          title: 'আভা ও রোগী সনাক্তকরণ',
+          subtitle: 'স্মার্টফোন ছাড়া আধার ওটিপি দিয়ে তাৎক্ষণিক ১৪-সংখ্যার আভা কার্ড তৈরি',
+          tabAadhaar: 'আধার / তাৎক্ষণিক আভা',
+          tabAbha: 'বিদ্যমান আভা আইডি',
+          tabManual: 'ম্যানুয়াল এন্ট্রি',
+          banner: '⚡ অন-দ্য-স্পট ১৪-সংখ্যার আভা আইডি তৈরি (NHA স্যান্ডবক্স)',
+          fillDemoBtn: 'ডেমো পূরণ',
+          aadhaarLabel: 'আধার নম্বর (১২ সংখ্যা)',
+          otpLabel: '৬-সংখ্যার আধার ওটিপি লিখুন (সিমুলেটেড: 782910)',
+          otpDesc: 'UIDAI এবং জাতীয় স্বাস্থ্য মিশন দ্বারা সুরক্ষিতভাবে যাচাইকৃত।',
+          btnAction: 'ওটিপি যাচাই করুন ও আভা তৈরি করুন →',
+          abhaLabel: 'আভা ঠিকানা / ১৪-সংখ্যার আভা নম্বর',
+          abhaBtn: 'সংযুক্ত স্বাস্থ্য রেকর্ড আনুন →',
+          manualName: 'রোগীর পুরো নাম',
+          manualAge: 'বয়স',
+          manualGender: 'লিঙ্গ',
+          manualPhone: 'মোবাইল নম্বর',
+          manualBtn: 'নিবন্ধন করুন ও বিভাগে যান →'
+        },
+        dept: {
+          badge: 'ধাপ ৪ / ৭ · বিভাগ নির্বাচন',
+          title: 'ক্লিনিক্যাল ওপিডি বিভাগ বেছে নিন',
+          subtitle: 'আয়ুশ (আয়ুর্বেদ) বা অ্যালোপ্যাথি (আধুনিক চিকিৎসা) নির্বাচন করুন',
+          ayushModeBtn: '🌿 আয়ুশ / আয়ুর্বেদ ওপিডি (দশবিধ পরীক্ষা)',
+          allopathyModeBtn: '🏥 অ্যালোপ্যাথি / আধুনিক চিকিৎসা (SOCRATES)',
+          recBadge: 'প্রস্তাবিত',
+          card1Title: 'কায়চিকিৎসা (আয়ুর্বেদ)',
+          card1Sub: 'প্রকৃতি ও দোষ মূল্যায়ন',
+          card2Title: 'জেনারেল মেডিসিন',
+          card2Sub: 'তীব্র ও দীর্ঘস্থায়ী অসুস্থতা',
+          card3Title: 'শল্য ও পঞ্চকর্ম',
+          card3Sub: 'ক্ষারসূত্র ও ডিটক্স থেরাপি',
+          card4Title: 'কার্ডিওলজি (হৃদরোগ)',
+          card4Sub: 'বুকের ব্যথা, হার্ট ও রক্তচাপ',
+          card5Title: 'কৌমারভৃত্য / শিশু বিভাগ',
+          card5Sub: 'শিশু স্বাস্থ্য ও পুষ্টি',
+          card6Title: 'অর্থোপেডিকস (হাড়ের বিভাগ)',
+          card6Sub: 'জয়েন্ট, হাড় ও মেরুদণ্ড'
+        },
+        interview: {
+          welcome: 'নমস্কার রমেশ বাবু! আজ হাসপাতালে আসার মূল কারণ কী? কী সমস্যা অনুভব করছেন?',
+          welcomeAudio: 'নমস্কার রমেশ বাবু! আজ আপনার কী প্রধান সমস্যা বা অসুস্থতা হচ্ছে?',
+          quickTapLabel: '👆 দ্রুত উত্তরের জন্য স্পর্শ করুন (অথবা নিচে বলুন):',
+          inputPlaceholder: 'আপনার উত্তর লিখুন বা মাইকে বলুন...',
+          nextBtn: 'পুরানো প্রেসক্রিপশন স্ক্যান করুন →',
+          testRedFlag: '🚨 জরুরী রেড-ফ্ল্যাগ পরীক্ষা',
+          options: [
+            { text: '🔥 পেটে তীব্র জ্বালা ও টক ঢেকুর (অম্লপিত্ত)', code: 'Amlapitta', prakriti: 'Pitta' },
+            { text: '🦴 গাঁটে ব্যথা ও ফোলাভাব (সন্ধিগত বাত)', code: 'Sandhigata Vata', prakriti: 'Vata' },
+            { text: '🫁 দীর্ঘস্থায়ী কাশি ও শ্বাসকষ্ট (শ্বাস রোগ)', code: 'Kasa / Shwasa', prakriti: 'Kapha' },
+            { text: '⚡ কোমরে তীব্র ব্যথা ও শক্তভাব (কটিশূল)', code: 'Katisula', prakriti: 'Vata' }
+          ]
+        },
+        ocr: {
+          badge: 'ধাপ ৬ / ৭ · ডকুমেন্ট বুদ্ধিমত্তা',
+          title: 'মেডিকেল প্রেসক্রিপশন ওসিআর ও টাইমলাইন',
+          subtitle: 'হাইব্রিড ওসিআর: প্রিন্ট ফাইল → PaddleOCR, হাতের লেখা → Vision-LLM',
+          samplesLabel: '📄 নমুনা প্রেসক্রিপশন লোড করুন:',
+          rxBtn: '💊 ডাক্তারবাবুর হাতের লেখার প্রেসক্রিপশন',
+          labBtn: '🧪 রক্তের ল্যাব রিপোর্ট',
+          ayushBtn: '🌿 আয়ুর্বেদিক ডিসচার্জ সামারি',
+          scannerHeading: 'ডকুমেন্ট স্ক্যানার ফিড',
+          placeholderText: 'প্রেসক্রিপশন বা রিপোর্ট স্ক্যান করুন',
+          entitiesHeading: 'চিহ্নিত ক্লিনিক্যাল উপাদান (নির্ভুলতা স্কোর)',
+          correctBtn: '👆 ওষুধের নাম/ডোজ নিশ্চিত করুন',
+          backBtn: '← সাক্ষাৎকার',
+          nextBtn: 'ডাক্তারের সারাংশ ও টোকেন তৈরি করুন →'
+        },
+        ticket: {
+          label: 'আপনার ওপিডি কিউ টোকেন নম্বর',
+          waitText: '🟢 আনুমানিক অপেক্ষার সময়: ~৮ মিনিট (৩ জন রোগী সামনে আছেন)',
+          patLabel: 'রোগী:',
+          deptLabel: 'বিভাগ:',
+          docLabel: 'চিকিৎসক:',
+          triageLabel: 'ট্রায়াজ অবস্থা:',
+          qrText: 'ডাক্তারের টেবিলে পুরো হিস্ট্রি লোড করতে স্ক্যান করুন',
+          emrBtn: 'ডাক্তার ইএমআর ভিউ খুলুন →',
+          finishBtn: 'সেশন সমাপ্ত করুন'
+        }
+      },
+      ta: {
+        locale: 'ta-IN',
+        name: 'தமிழ் (Tamil)',
+        welcomeAudio: 'வணக்கம்! பைட்ஃபோர்ஸ் மெடிகியோஸ்க்கிற்கு வரவேற்கிறோம். தொடர டிஜிட்டல் ஒப்புதல் வழங்கவும்.',
+        steps: ['மொழி', 'ஒப்புதல்', 'ஆபா பதிவு', 'துறை', 'நேர்காணல்', 'ஆவணங்கள்', 'டோக்கன்'],
+        consent: {
+          tag: 'டிஜிட்டல் தனிநபர் தரவு பாதுகாப்பு (DPDP) சட்டம் 2023',
+          title: 'நோயாளி தரவு தனியுரிமை மற்றும் ஒப்புதல் படிவம்',
+          audioTitle: '🔊 ஒப்புதல் ஆடியோவைக் கேளுங்கள் (Bhashini Voice)',
+          audioDesc: 'தமிழில் குரல் வழிகாட்டுதல் வசதி',
+          audioSpeech: 'DPDP சட்டம் 2023-ன் படி, உங்கள் மருத்துவ உரையாடல் மற்றும் பழைய மருந்துகள் உங்கள் மருத்துவருக்கான அறிக்கையைத் தயாரிக்க மட்டுமே பயன்படுத்தப்படும்.',
+          heading: 'குறிப்பிட்ட நோக்க அங்கீகாரம்:',
+          item1Title: '1. AI மருத்துவ நேர்காணல் மற்றும் மதிப்பீடு',
+          item1Desc: 'மருத்துவருக்காக உங்கள் அறிகுறிகளை ஆவணப்படுத்த அனுமதி.',
+          item2Title: '2. பழைய மருந்துகள் & ஆய்வக அறிக்கைகளை ஸ்கேன் செய்தல்',
+          item2Desc: 'முந்தைய மருத்துவ ஆவணங்களின் காலவரிசையை உருவாக்க அனுமதி.',
+          item3Title: '3. ஆபா மற்றும் ஆயுஷ் சுகாதார கணக்கு இணைப்பு',
+          item3Desc: '14-இலக்க ஆபா ஐடியுடன் பாதுகாப்பாக இணைக்க அனுமதி.',
+          revokeInfo: '🔒 <strong>ரத்து செய்யும் உரிமை:</strong> இந்த ஒப்புதலை எப்போது வேண்டுமானாலும் ரத்து செய்யலாம்.',
+          revokeBtn: 'இப்போது ரத்துசெய்',
+          backBtn: '← பின்செல்க',
+          agreeBtn: 'நான் ஒப்புக்கொள்கிறேன் & தொடரவும் →'
+        },
+        auth: {
+          title: 'ஆபா மற்றும் நோயாளி அடையாளம்',
+          subtitle: 'ஸ்மார்ட்போன் இன்றி ஆதார் OTP மூலம் உடனடி ஆபா அட்டை உருவாக்கம்',
+          tabAadhaar: 'ஆதார் / உடனடி ஆபா',
+          tabAbha: 'உள்ள ஆபா ஐடி',
+          tabManual: 'கைமுறை பதிவு',
+          banner: '⚡ உடனடியாக 14-இலக்க ஆபா உருவாக்கம் (NHA Sandbox)',
+          fillDemoBtn: 'டெமோ நிரப்பு',
+          aadhaarLabel: 'ஆதார் எண் (12 இலக்கங்கள்)',
+          otpLabel: '6-இலக்க ஆதார் OTP உள்ளிடவும் (மாதிரி: 782910)',
+          otpDesc: 'UIDAI மற்றும் தேசிய சுகாதார ஆணையத்தால் சரிபார்க்கப்பட்டது.',
+          btnAction: 'OTP சரிபார்த்து ஆபா உருவாக்கவும் →',
+          abhaLabel: 'ஆபா முகவரி / 14-இலக்க எண்',
+          abhaBtn: 'சுகாதார பதிவுகளைப் பெறுக →',
+          manualName: 'முழு பெயர்',
+          manualAge: 'வயது',
+          manualGender: 'பாலினம்',
+          manualPhone: 'மொபைல் எண்',
+          manualBtn: 'பதிவு செய்து தொடரவும் →'
+        },
+        dept: {
+          badge: 'படி 4 / 7 · துறை தேர்வு',
+          title: 'மருத்துவ ஓபிடி பிரிவைத் தேர்ந்தெடுக்கவும்',
+          subtitle: 'ஆயுஷ் (ஆயுர்வேதம்) அல்லது அலோபதி (நவீன மருத்துவம்) தேர்ந்தெடுக்கவும்',
+          ayushModeBtn: '🌿 ஆயுஷ் / ஆயுர்வேத ஓபிடி (தசவித பரீக்ஷா)',
+          allopathyModeBtn: '🏥 அலோபதி / நவீன மருத்துவம் (SOCRATES)',
+          recBadge: 'பரிந்துரைக்கப்படுகிறது',
+          card1Title: 'காயசிகிச்சை (ஆயுர்வேதம்)',
+          card1Sub: 'பிரகிருதி மற்றும் தோஷ மதிப்பீடு',
+          card2Title: 'பொது மருத்துவம்',
+          card2Sub: 'பொதுவான உடல்நலக் குறைபாடுகள்',
+          card3Title: 'சல்ய மற்றும் பஞ்சகர்மா',
+          card3Sub: 'க்ஷாரசூத்திரம் & சிகிச்சை',
+          card4Title: 'இதயவியல் (Cardiology)',
+          card4Sub: 'மார்பு வலி, இதயம் மற்றும் ரத்த அழுத்தம்',
+          card5Title: 'குழந்தைகள் நலம்',
+          card5Sub: 'குழந்தை பராமரிப்பு & ஊட்டச்சத்து',
+          card6Title: 'எலும்பியல் (Orthopedics)',
+          card6Sub: 'மூட்டு, எலும்பு மற்றும் முதுகுத்தண்டு'
+        },
+        interview: {
+          welcome: 'வணக்கம் ரமேஷ் அவர்களே! இன்று உங்களுக்கு என்ன முக்கிய உடல்நலக் குறைபாடு உள்ளது?',
+          welcomeAudio: 'வணக்கம் ரமேஷ் அவர்களே! இன்று உங்களுக்கு என்ன முக்கிய உடல்நலப் பிரச்சனை உள்ளது?',
+          quickTapLabel: '👆 விரைவு பதிலைத் தட்டவும் (அல்லது பேசவும்):',
+          inputPlaceholder: 'பதிலை தட்டச்சு செய்யவும் அல்லது பேசவும்...',
+          nextBtn: 'பழைய சீட்டுகளை ஸ்கேன் செய் →',
+          testRedFlag: '🚨 அவசர எச்சரிக்கை சோதனை',
+          options: [
+            { text: '🔥 நெஞ்செரிச்சல் மற்றும் புளித்த ஏப்பம் (அமிலபித்தம்)', code: 'Amlapitta', prakriti: 'Pitta' },
+            { text: '🦴 மூட்டு வலி மற்றும் வீக்கம் (வாத நோய்)', code: 'Sandhigata Vata', prakriti: 'Vata' },
+            { text: '🫁 இருமல் மற்றும் மூச்சுத்திணறல் (சுவாச நோய்)', code: 'Kasa / Shwasa', prakriti: 'Kapha' },
+            { text: '⚡ கடுமையான இடுப்பு மற்றும் முதுகு வலி', code: 'Katisula', prakriti: 'Vata' }
+          ]
+        },
+        ocr: {
+          badge: 'படி 6 / 7 · ஆவண ஸ்கேனிங்',
+          title: 'மருத்துவ ஆவணங்கள் & காலவரிசை ஸ்கேனர்',
+          subtitle: 'ஹைப்ரிட் OCR: அச்சிடப்பட்டவை → PaddleOCR, கையெழுத்து → Vision-LLM',
+          samplesLabel: '📄 மாதிரி ஆவணங்களை ஏற்றவும்:',
+          rxBtn: '💊 மருத்துவர் கையெழுத்து மருந்து சீட்டு',
+          labBtn: '🧪 இரத்த பரிசோதனை அறிக்கை',
+          ayushBtn: '🌿 ஆயுர்வேத சிகிச்சை அறிக்கை',
+          scannerHeading: 'ஆவண ஸ்கேனர் திரை',
+          placeholderText: 'மருந்து சீட்டை ஸ்கேன் செய்யவும்',
+          entitiesHeading: 'பிரித்தெடுக்கப்பட்ட மருந்துகள் & அளவு',
+          correctBtn: '👆 மருந்து அளவை சரிபார்க்கவும்',
+          backBtn: '← நேர்காணல்',
+          nextBtn: 'டோக்கன் மற்றும் சுருக்கத்தைப் பெறுக →'
+        },
+        ticket: {
+          label: 'உங்கள் ஓபிடி டோக்கன் எண்',
+          waitText: '🟢 காத்திருப்பு நேரம்: ~8 நிமிடங்கள் (3 நோயாளிகள் முன்னால்)',
+          patLabel: 'நோயாளி:',
+          deptLabel: 'துறை:',
+          docLabel: 'மருத்துவர்:',
+          triageLabel: 'முன்னுரிமை:',
+          qrText: 'மருத்துவர் மேசையில் ஸ்கேன் செய்ய QR குறியீடு',
+          emrBtn: 'மருத்துவர் திரையைத் திறக்கவும் →',
+          finishBtn: 'அமர்வை முடிக்கவும்'
+        }
+      },
+      mr: {
+        locale: 'mr-IN',
+        name: 'मराठी (Marathi)',
+        welcomeAudio: 'नमस्कार! बाईटफोर्सच्या मेडिकिओस्कमध्ये आपले स्वागत आहे. कृपया संमती द्या.',
+        steps: ['भाषा', 'संमती', 'आभा नोंदणी', 'विभाग', 'मुलाखत', 'कागदपत्रे', 'टोकन पावती'],
+        consent: {
+          tag: 'डिजिटल वैयक्तिक डेटा संरक्षण (DPDP) कायदा २०२३',
+          title: 'रुग्ण डेटा गोपनीयता आणि संमती पत्र',
+          audioTitle: '🔊 संमती ऑडिओ ऐका (Bhashini Voice)',
+          audioDesc: 'मराठीत ऑडिओ मार्गदर्शन उपलब्ध',
+          audioSpeech: 'DPDP कायदा २०२३ अंतर्गत, तुमची वैद्यकीय माहिती आणि जुनी कागदपत्रे केवळ डॉक्टरांसाठी केस सारांश आणि आभा रेकॉर्ड तयार करण्यासाठी वापरली जातील.',
+          heading: 'सविस्तर उद्दिष्ट मंजुरी:',
+          item1Title: '१. AI क्लिनिकल तपासणी व केस हिस्टरी',
+          item1Desc: 'डॉक्टरांसाठी तुमच्या लक्षणांचा संरचित मसुदा तयार करण्याची परवानगी.',
+          item2Title: '२. जुन्या पावत्या व लॅब रिपोर्ट स्कॅन',
+          item2Desc: 'मागील औषधांची कालमर्यादा तयार करण्याची परवानगी.',
+          item3Title: '३. आभा आणि आयुष हेल्थ लॉकर जोडणी',
+          item3Desc: '१४-अंकी आभा आयडीशी सुरक्षित जोडणीची परवानगी.',
+          revokeInfo: '🔒 <strong>रद्द करण्याचा अधिकार:</strong> ही संमती कधीही रद्द केली जाऊ शकते.',
+          revokeBtn: 'आता रद्द करा',
+          backBtn: '← मागे जा',
+          agreeBtn: 'मी सहमत आहे आणि पुढे जा →'
+        },
+        auth: {
+          title: 'आभा आणि रुग्ण ओळख',
+          subtitle: 'स्मार्टफोनशिवाय आधार OTP द्वारे त्वरित १४-अंकी आभा कार्ड बनवा',
+          tabAadhaar: 'आधार / त्वरित आभा',
+          tabAbha: 'विद्यमान आभा आयडी',
+          tabManual: 'मॅन्युअल नोंदणी',
+          banner: '⚡ जागेवरच १४-अंकी आभा आयडी तयार (NHA सँडबॉक्स)',
+          fillDemoBtn: 'डेमो भरा',
+          aadhaarLabel: 'आधार क्रमांक (१२ अंक)',
+          otpLabel: '६-अंकी आधार OTP प्रविष्ट करा (सिम्युलेटेड: 782910)',
+          otpDesc: 'UIDAI आणि राष्ट्रीय आरोग्य प्राधिकरणाद्वारे सत्यापित.',
+          btnAction: 'OTP सत्यापित करा आणि आभा बनवा →',
+          abhaLabel: 'आभा पत्ता / १४-अंकी क्रमांक',
+          abhaBtn: 'आरोग्य नोंदी मिळवा आणि पुढे जा →',
+          manualName: 'रुग्णाचे पूर्ण नाव',
+          manualAge: 'वय',
+          manualGender: 'लिंग',
+          manualPhone: 'मोबाईल नंबर',
+          manualBtn: 'नोंदणी करा आणि विभागात जा →'
+        },
+        dept: {
+          badge: 'टप्पा ४ / ७ · विभाग निवड',
+          title: 'क्लिनिकल ओपीडी विभाग निवडा',
+          subtitle: 'आयुष (आयुर्वेद) किंवा ॲलोपॅथी (आधुनिक वैद्यकशास्त्र) निवडा',
+          ayushModeBtn: '🌿 आयुष / आयुर्वेद ओपीडी (दशविध परीक्षा)',
+          allopathyModeBtn: '🏥 ॲलोपॅथी / आधुनिक वैद्यकशास्त्र (SOCRATES)',
+          recBadge: 'शिफारस केलेले',
+          card1Title: 'कायचिकित्सा (आयुर्वेद)',
+          card1Sub: 'प्रकृती व दोष मूल्यांकन',
+          card2Title: 'जनरल मेडिसिन',
+          card2Sub: 'तीव्र व जुने आजार',
+          card3Title: 'शल्य व पंचकर्म',
+          card3Sub: 'क्षारसूत्र व डिटॉक्स थेरपी',
+          card4Title: 'हृदयरोग (Cardiology)',
+          card4Sub: 'छातीत दुखणे, हृदय व रक्तदाब',
+          card5Title: 'कौमारभृत्य / बालरोग',
+          card5Sub: 'बाल आरोग्य व पोषण',
+          card6Title: 'अस्थिरोग (Orthopedics)',
+          card6Sub: 'सांधे, हाडे व पाठीचा कणा'
+        },
+        interview: {
+          welcome: 'नमस्कार रमेशजी! आज तुम्हाला काय मुख्य त्रास किंवा समस्या जाणवत आहे?',
+          welcomeAudio: 'नमस्कार रमेशजी! आज तुम्हाला काय मुख्य त्रास होत आहे?',
+          quickTapLabel: '👆 जलद उत्तरासाठी टॅप करा (किंवा खाली बोला):',
+          inputPlaceholder: 'उत्तर टाइप करा किंवा माईकमध्ये बोला...',
+          nextBtn: 'जुनी कागदपत्रे स्कॅन करा →',
+          testRedFlag: '🚨 आपत्कालीन रेड-फ्लॅग चाचणी',
+          options: [
+            { text: '🔥 पोटात जळजळ आणि आंबट ढेकर (अम्लपित्त)', code: 'Amlapitta', prakriti: 'Pitta' },
+            { text: '🦴 सांधेदुखी आणि सूज (संधिगत वात)', code: 'Sandhigata Vata', prakriti: 'Vata' },
+            { text: '🫁 खोकला आणि दम लागणे (श्वास विकार)', code: 'Kasa / Shwasa', prakriti: 'Kapha' },
+            { text: '⚡ कंबरदुखी आणि पाठीत कळा (कटीशूल)', code: 'Katisula', prakriti: 'Vata' }
+          ]
+        },
+        ocr: {
+          badge: 'टप्पा ६ / ७ · कागदपत्र बुद्धिमत्ता',
+          title: 'वैद्यकीय चिठ्ठी ओसीआर व डिजिटायझर',
+          subtitle: 'हायब्रिड ओसीआर: मुद्रित मजकूर → PaddleOCR, हस्तलिखित → Vision-LLM',
+          samplesLabel: '📄 नमुना चिठ्ठी लोड करा:',
+          rxBtn: '💊 डॉक्टरांची हस्तलिखित ओपीडी पावती',
+          labBtn: '🧪 रक्त तपासणी लॅब रिपोर्ट',
+          ayushBtn: '🌿 आयुर्वेदिक डिस्चार्ज सारांश',
+          scannerHeading: 'कागदपत्र स्कॅनर स्क्रीन',
+          placeholderText: 'पावती किंवा लॅब रिपोर्ट स्कॅन करा',
+          entitiesHeading: 'काढून घेतलेली औषधे व घटक',
+          correctBtn: '👆 औषधाचा डोस दुरुस्त/खात्री करा',
+          backBtn: '← मुलाखत',
+          nextBtn: 'डॉक्टर सारांश व टोकन बनवा →'
+        },
+        ticket: {
+          label: 'तुमचा ओपीडी रांगेचा टोकन क्रमांक',
+          waitText: '🟢 अंदाजे प्रतीक्षा वेळ: ~८ मिनिटे (३ रुग्ण पुढे आहेत)',
+          patLabel: 'रुग्ण:',
+          deptLabel: 'विभाग:',
+          docLabel: 'डॉक्टर:',
+          triageLabel: 'प्राधान्य स्थिती:',
+          qrText: 'डॉक्टर डेस्कवर संपूर्ण माहिती लोड करण्यासाठी स्कॅन करा',
+          emrBtn: 'डॉक्टर ईएमआर पहा →',
+          finishBtn: 'सत्र समाप्त करा'
+        }
+      },
+      te: {
+        locale: 'te-IN',
+        name: 'తెలుగు (Telugu)',
+        welcomeAudio: 'నమస్కారం! బైట్‌ఫోర్స్ మెడికియోస్క్‌కు స్వాగతం. దయచేసి డిజిటల్ సమ్మతి ఇవ్వండి.',
+        steps: ['భాష', 'సమ్మతి', 'ఆభా నమోదు', 'విభాగం', 'ఇంటర్వ్యూ', 'పత్రాలు', 'టోకెన్ రసీదు'],
+        consent: {
+          tag: 'డిజిటల్ పర్సనల్ డేటా ప్రొటెక్షన్ (DPDP) చట్టం 2023',
+          title: 'రోగి డేటా గోప్యత మరియు సమ్మతి పత్రం',
+          audioTitle: '🔊 సమ్మతి ఆడియో వినండి (Bhashini Voice)',
+          audioDesc: 'తెలుగులో ఆడియో మార్గదర్శకత్వం అందుబాటులో ఉంది',
+          audioSpeech: 'DPDP చట్టం 2023 ప్రకారం, మీ వైద్య సంభాషణ మరియు పాత నివేదికలు వైద్యుల కోసం కేస్ హిస్టరీ తయారీకి మాత్రమే ఉపయోగించబడతాయి.',
+          heading: 'నిర్దిష్ట ప్రయోజన ఆమోదం:',
+          item1Title: '1. AI క్లినికల్ సంభాషణ & కేస్ డ్రాఫ్టింగ్',
+          item1Desc: 'వైద్యుని కోసం మీ వ్యాధి లక్షణాలను నమోదు చేసే అనుమతి.',
+          item2Title: '2. పాత ప్రిస్క్రిప్షన్లు & ల్యాబ్ రిపోర్టుల స్కాన్',
+          item2Desc: 'గత ఔషధాల టైమ్‌లైన్ రూపొందించే అనుమతి.',
+          item3Title: '3. ఆభా హెల్త్ లాకర్ అనుసంధానం',
+          item3Desc: '14-అంకెల ఆభా ఐడీతో సురక్షితంగా లింక్ చేసే అనుమతి.',
+          revokeInfo: '🔒 <strong>రద్దు చేసుకునే హక్కు:</strong> ఈ సమ్మతిని ఎప్పుడైనా రద్దు చేసుకోవచ్చు.',
+          revokeBtn: 'ఇప్పుడే రద్దు చేయండి',
+          backBtn: '← వెనుకకు',
+          agreeBtn: 'నేను అంగీకరిస్తున్నాను & కొనసాగించండి →'
+        },
+        auth: {
+          title: 'ఆభా & రోగి గుర్తింపు',
+          subtitle: 'స్మార్ట్‌ఫోన్ లేకుండా ఆధార్ OTP ద్వారా తక్షణ ఆభా కార్డ్ పొందండి',
+          tabAadhaar: 'ఆధార్ / తక్షణ ఆభా',
+          tabAbha: 'ఉన్న ఆభా ఐడీ',
+          tabManual: 'మాన్యువల్ నమోదు',
+          banner: '⚡ అక్కడికక్కడే 14-అంకెల ఆభా కార్డ్ తయారీ (NHA Sandbox)',
+          fillDemoBtn: 'డెమో నింపండి',
+          aadhaarLabel: 'ఆధార్ నంబర్ (12 అంకెలు)',
+          otpLabel: '6-అంకెల ఆధార్ OTP నమోదు చేయండి (సిమ్యులేటెడ్: 782910)',
+          otpDesc: 'UIDAI మరియు జాతీయ ఆరోగ్య మిషన్ ద్వారా ధృవీకరించబడింది.',
+          btnAction: 'OTP ధృవీకరించి ఆభా పొందండి →',
+          abhaLabel: 'ఆభా చిరునామా / 14-అంకెల సంఖ్య',
+          abhaBtn: 'ఆరోగ్య రికార్డులను పొందండి →',
+          manualName: 'రోగి పూర్తి పేరు',
+          manualAge: 'వయస్సు',
+          manualGender: 'లింగం',
+          manualPhone: 'మొబైల్ నంబర్',
+          manualBtn: 'నమోదు చేసి కొనసాగండి →'
+        },
+        dept: {
+          badge: 'దశ 4 / 7 · విభాగం ఎంపిక',
+          title: 'క్లినికల్ ఓపీడీ విభాగాన్ని ఎంచుకోండి',
+          subtitle: 'ఆయుష్ (ఆయుర్వేదం) లేదా ఆలోపతి (ఆధునిక వైద్యం) ఎంచుకోండి',
+          ayushModeBtn: '🌿 ఆయుష్ / ఆయుర్వేద OPD (దశవిధ పరీక్ష)',
+          allopathyModeBtn: '🏥 ఆలోపతి / ఆధునిక వైద్యం (SOCRATES)',
+          recBadge: 'సిఫార్సు చేయబడింది',
+          card1Title: 'కాయచికిత్స (ఆయుర్వేదం)',
+          card1Sub: 'ప్రకృతి & దోషాల విశ్లేషణ',
+          card2Title: 'జనరల్ మెడిసిన్',
+          card2Sub: 'సాధారణ & దీర్ఘకాలిక వ్యాధులు',
+          card3Title: 'శల్య & పంచకర్మ',
+          card3Sub: 'క్షారసూత్ర & డీటాక్స్ థెరపీ',
+          card4Title: 'కార్డియాలజీ (గుండె జబ్బులు)',
+          card4Sub: 'ఛాతీ నొప్పి, గుండె & రక్తపోటు',
+          card5Title: 'కౌమారభృత్య / శిశు విభాగం',
+          card5Sub: 'పిల్లల ఆరోగ్యం & పోషణ',
+          card6Title: 'ఆర్థోపెడిక్స్ (ఎముకల విభాగం)',
+          card6Sub: 'కీళ్ళు, ఎముకలు & వెన్నెముక'
+        },
+        interview: {
+          welcome: 'నమస్కారం రమేష్ గారు! ఈరోజు మీరు ఆసుపత్రికి రావడానికి ప్రధాన సమస్య ఏమిటి?',
+          welcomeAudio: 'నమస్కారం రమేష్ గారు! ఈరోజు మీకు ఉన్న ప్రధాన అనారోగ్యం ఏమిటి?',
+          quickTapLabel: '👆 వేగవంతమైన సమాధానం కోసం తాకండి (లేదా మాట్లాడండి):',
+          inputPlaceholder: 'సమాధానం టైప్ చేయండి లేదా మైక్‌లో మాట్లాడండి...',
+          nextBtn: 'పాత పత్రాలను స్కాన్ చేయండి →',
+          testRedFlag: '🚨 ఎమర్జెన్సీ రెడ్-ఫ్లాగ్ టెస్ట్',
+          options: [
+            { text: '🔥 కడుపులో మంట & పుల్లని తేన్పులు (ఆమ్లపిత్తం)', code: 'Amlapitta', prakriti: 'Pitta' },
+            { text: '🦴 కీళ్ల నొప్పులు & వాపు (సంధిగత వాతం)', code: 'Sandhigata Vata', prakriti: 'Vata' },
+            { text: '🫁 దగ్గు & ఆయాసం (శ్వాసకోశ సమస్యలు)', code: 'Kasa / Shwasa', prakriti: 'Kapha' },
+            { text: '⚡ నడుము నొప్పి & వెన్నునొప్పి (కటీశూల)', code: 'Katisula', prakriti: 'Vata' }
+          ]
+        },
+        ocr: {
+          badge: 'దశ 6 / 7 · డాక్యుమెంట్ ఇంటెలిజెన్స్',
+          title: 'మెడికల్ ప్రిస్క్రిప్షన్ OCR & టైమ్‌లైన్',
+          subtitle: 'హైబ్రిడ్ OCR: ప్రింటెడ్ టెక్స్ట్ → PaddleOCR, చేతిరాత → Vision-LLM',
+          samplesLabel: '📄 నమూనా పత్రాలను లోడ్ చేయండి:',
+          rxBtn: '💊 వైద్యుల చేతిరాత ప్రిస్క్రిప్షన్',
+          labBtn: '🧪 రక్త పరీక్షల ల్యాబ్ రిపోర్ట్',
+          ayushBtn: '🌿 ఆయుర్వేద డిశ్చార్జ్ సారాంశం',
+          scannerHeading: 'డాక్యుమెంట్ స్కానర్ స్క్రీన్',
+          placeholderText: 'ప్రిస్క్రిప్షన్‌ను స్కాన్ చేయండి',
+          entitiesHeading: 'గుర్తించబడిన మందులు & మోతాదు',
+          correctBtn: '👆 మోతాదును ధృవీకరించండి/సవరించండి',
+          backBtn: '← ఇంటర్వ్యూ',
+          nextBtn: 'వైద్యుల సారాంశం & టోకెన్ పొందండి →'
+        },
+        ticket: {
+          label: 'మీ ఓపీడీ క్యూ టోకెన్ నంబర్',
+          waitText: '🟢 వేచి ఉండే సమయం: ~8 నిమిషాలు (3 రోగులు ముందున్నారు)',
+          patLabel: 'రోగి:',
+          deptLabel: 'విభాగం:',
+          docLabel: 'వైద్యులు:',
+          triageLabel: 'ప్రాధాన్యత:',
+          qrText: 'డాక్టర్ టేబుల్ వద్ద స్కాన్ చేయడానికి QR కోడ్',
+          emrBtn: 'డాక్టర్ EMR చూడండి →',
+          finishBtn: 'ముగించండి'
+        }
+      },
+      gu: {
+        locale: 'gu-IN',
+        name: 'ગુજરાતી (Gujarati)',
+        welcomeAudio: 'નમસ્તે! બાઇટફોર્સ મેડિકિઓસ્કમાં આપનું સ્વાગત છે. કૃપા કરીને ડિજિટલ સંમતિ આપો.',
+        steps: ['ભાષા', 'સંમતિ', 'આભા ઓળખ', 'વિભાગ', 'ઇન્ટરવ્યુ', 'દસ્તાવેજ', 'ટોકન સ્લિપ'],
+        consent: {
+          tag: 'ડિજિટલ પર્સનલ ડેટા પ્રોટેક્શન (DPDP) એક્ટ 2023',
+          title: 'દર્દી ડેટા ગોપનીયતા અને સંમતિ પત્ર',
+          audioTitle: '🔊 સંમતિ ઓડિયો સાંભળો (Bhashini Voice)',
+          audioDesc: 'ઓછું ભણેલા દર્દીઓ માટે ગુજરાતીમાં ઓડિયો માર્ગદર્શન',
+          audioSpeech: 'DPDP કાયદા 2023 હેઠળ, તમારી તબીબી વાતચીત અને જૂના રિપોર્ટ્સ માત્ર ડૉક્ટર માટે કેસ સમરી બનાવવા માટે ઉપયોગમાં લેવાશે.',
+          heading: 'વિગતવાર હેતુ અધિકૃતતા:',
+          item1Title: '૧. AI ક્લિનિકલ પૂછપરછ અને કેસ ડ્રાફ્ટિંગ',
+          item1Desc: 'ડૉક્ટર માટે તમારા લક્ષણોનો સંરચિત અહેવાલ બનાવવાની મંજૂરી.',
+          item2Title: '૨. જૂની દવાઓ અને લેબ રિપોર્ટ સ્કેનિંગ',
+          item2Desc: 'અગાઉની દવાઓની સમયરેખા બનાવવાની મંજૂરી.',
+          item3Title: '૩. આભા ડિજિટલ હેલ્થ એકાઉન્ટ લિંકેજ',
+          item3Desc: '૧૪-અંકના આભા આઈડી સાથે સુરક્ષિત જોડાણની મંજૂરી.',
+          revokeInfo: '🔒 <strong>રદ કરવાનો અધિકાર:</strong> તમે આ સંમતિ ગમે ત્યારે રદ કરી શકો છો.',
+          revokeBtn: 'અત્યારે રદ કરો',
+          backBtn: '← પાછા જાઓ',
+          agreeBtn: 'હું સંમત છું અને આગળ વધો →'
+        },
+        auth: {
+          title: 'આભા અને દર્દીની ઓળખ',
+          subtitle: 'સ્માર્ટફોન વિના આધાર OTP દ્વારા ત્વરિત ૧૪-અંકનું આભા કાર્ડ બનાવો',
+          tabAadhaar: 'આધાર / ત્વરિત આભા',
+          tabAbha: 'હાલનું આભા આઈડી',
+          tabManual: 'મેન્યુઅલ એન્ટ્રી',
+          banner: '⚡ સ્થળ પર જ ૧૪-અંકનું આભા આઈડી જનરેટ (NHA સેન્ડબોક્સ)',
+          fillDemoBtn: 'ડેમો ભરો',
+          aadhaarLabel: 'આધાર નંબર (૧૨ અંક)',
+          otpLabel: '૬-અંકનો આધાર OTP દાખલ કરો (નમૂનો: 782910)',
+          otpDesc: 'UIDAI અને નેશનલ હેલ્થ મિશન દ્વારા ચકાસાયેલ.',
+          btnAction: 'OTP ચકાસો અને આભા બનાવો →',
+          abhaLabel: 'આભા સરનામું / ૧૪-અંકનો નંબર',
+          abhaBtn: 'હેલ્થ રેકોર્ડ્સ મેળવો →',
+          manualName: 'દર્દીનું પૂરું નામ',
+          manualAge: 'ઉંમર',
+          manualGender: 'જાતિ',
+          manualPhone: 'મોબાઈલ નંબર',
+          manualBtn: 'નોંધણી કરો અને આગળ વધો →'
+        },
+        dept: {
+          badge: 'પગલું 4 / 7 · વિભાગ પસંદગી',
+          title: 'ક્લિનિકલ ઓપીડી વિભાગ પસંદ કરો',
+          subtitle: 'આયુષ (આયુર્વેદ) અથવા એલોપેથી (આધુનિક ચિકિત્સા) પસંદ કરો',
+          ayushModeBtn: '🌿 આયુષ / આયુર્વેદ OPD (દશવિધ પરીક્ષા)',
+          allopathyModeBtn: '🏥 એલોપેથી / આધુનિક ચિકિત્સા (SOCRATES)',
+          recBadge: 'ભલામણ કરેલ',
+          card1Title: 'કાયચિકિત્સા (આયુર્વેદ)',
+          card1Sub: 'પ્રકૃતિ અને દોષ મૂલ્યાંકન',
+          card2Title: 'જનરલ મેડિસિન',
+          card2Sub: 'તીવ્ર અને જૂની બીમારીઓ',
+          card3Title: 'શલ્ય અને પંચકર્મ',
+          card3Sub: 'ક્ષારસૂત્ર અને ડિટોક્સ થેરાપી',
+          card4Title: 'કાર્ડિયોલોજી (હૃદયરોગ)',
+          card4Sub: 'છાતીનો દુખાવો અને બ્લડ પ્રેશર',
+          card5Title: 'કૌમારભૃત્ય / બાળરોગ',
+          card5Sub: 'બાળ આરોગ્ય અને પોષણ',
+          card6Title: 'ઓર્થોપેડિક્સ (હાડકાંનો વિભાગ)',
+          card6Sub: 'સાંધા, હાડકાં અને કરોડરજ્જુ'
+        },
+        interview: {
+          welcome: 'નમસ્તે રમેશભાઈ! આજે તમને હોસ્પિટલ આવવાનું મુખ્ય કારણ શું છે? શું તકલીફ થઈ રહી છે?',
+          welcomeAudio: 'નમસ્તે રમેશભાઈ! આજે તમને શું મુખ્ય તકલીફ કે સમસ્યા થઈ રહી છે?',
+          quickTapLabel: '👆 ઝડપી જવાબ માટે ટેપ કરો (અથવા નીચે બોલો):',
+          inputPlaceholder: 'જવાબ લખો અથવા માઇકમાં બોલો...',
+          nextBtn: 'જૂના રિપોર્ટ્સ સ્કેન કરો →',
+          testRedFlag: '🚨 ઇમરજન્સી રેડ-ફ્લેગ ટેસ્ટ',
+          options: [
+            { text: '🔥 પેટમાં બળતરા અને ખાટા ઓડકાર (અમ્લપિત્ત)', code: 'Amlapitta', prakriti: 'Pitta' },
+            { text: '🦴 સાંધાનો દુખાવો અને સોજો (સંધિગત વાત)', code: 'Sandhigata Vata', prakriti: 'Vata' },
+            { text: '🫁 ખાંસી અને શ્વાસ લેવામાં તકલીફ (શ્વાસ રોગ)', code: 'Kasa / Shwasa', prakriti: 'Kapha' },
+            { text: '⚡ કમરનો દુખાવો અને જકડન (કટીશૂલ)', code: 'Katisula', prakriti: 'Vata' }
+          ]
+        },
+        ocr: {
+          badge: 'પગલું 6 / 7 · દસ્તાવેજ સ્કેનિંગ',
+          title: 'તબીબી પ્રિસ્ક્રિપ્શન OCR અને ટાઈમલાઈન',
+          subtitle: 'હાઇબ્રિડ OCR: પ્રિન્ટેડ લખાણ → PaddleOCR, હસ્તલિખિત → Vision-LLM',
+          samplesLabel: '📄 નમૂના દસ્તાવેજો લોડ કરો:',
+          rxBtn: '💊 ડૉક્ટરની હસ્તલિખિત દવાઓની ચિઠ્ઠી',
+          labBtn: '🧪 બ્લડ રિપોર્ટ / લેબ પરિણામ',
+          ayushBtn: '🌿 આયુર્વેદિક ડિસ્ચાર્જ સમરી',
+          scannerHeading: 'દસ્તાવેજ સ્કેનર સ્ક્રીન',
+          placeholderText: 'દવાની ચિઠ્ઠી સ્કેન કરો',
+          entitiesHeading: 'તારવેલી દવાઓ અને ઘટકો',
+          correctBtn: '👆 દવાનો ડોઝ સુધારો / ખાતરી કરો',
+          backBtn: '← ઇન્ટરવ્યુ',
+          nextBtn: 'ડૉક્ટર સારાંશ અને ટોકન બનાવો →'
+        },
+        ticket: {
+          label: 'તમારો ઓપીડી લાઇન ટોકન નંબર',
+          waitText: '🟢 અંદાજિત પ્રતીક્ષા સમય: ~૮ મિનિટ (૩ દર્દીઓ આગળ છે)',
+          patLabel: 'દર્દી:',
+          deptLabel: 'વિભાગ:',
+          docLabel: 'ડૉક્ટર:',
+          triageLabel: 'પ્રાથમિકતા:',
+          qrText: 'ડૉક્ટર ટેબલ પર સ્કેન કરવા માટે QR કોડ',
+          emrBtn: 'ડૉક્ટર EMR જુઓ →',
+          finishBtn: 'સત્ર પૂર્ણ કરો'
+        }
+      },
+      kn: {
+        locale: 'kn-IN',
+        name: 'ಕನ್ನಡ (Kannada)',
+        welcomeAudio: 'ನಮಸ್ಕಾರ! ಬೈಟ್‌ಫೋರ್ಸ್ ಮೆಡಿಕಿಯೋಸ್ಕ್‌ಗೆ ಸ್ವಾಗತ. ಮುಂದುವರಿಯಲು ಡಿಜಿಟಲ್ ಸಮ್ಮತಿ ನೀಡಿ.',
+        steps: ['ಭಾಷೆ', 'ಸಮ್ಮತಿ', 'ಆಭಾ ನೋಂದಣಿ', 'ವಿಭಾಗ', 'ಸಂವಾದ', 'ದಾಖಲೆಗಳು', 'ಟೋಕನ್'],
+        consent: {
+          tag: 'ಡಿಜಿಟಲ್ ವೈಯಕ್ತಿಕ ಡೇಟಾ ರಕ್ಷಣೆ (DPDP) ಕಾಯ್ದೆ 2023',
+          title: 'ರೋಗಿಯ ಡೇಟಾ ಗೌಪ್ಯತೆ ಮತ್ತು ಸಮ್ಮತಿ ಪತ್ರ',
+          audioTitle: '🔊 ಸಮ್ಮತಿ ಆಡಿಯೋ ಆಲಿಸಿ (Bhashini Voice)',
+          audioDesc: 'ಕನ್ನಡದಲ್ಲಿ ಆಡಿಯೋ ಧ್ವನಿ ಮಾರ್ಗದರ್ಶನ ಲಭ್ಯವಿದೆ',
+          audioSpeech: 'DPDP ಕಾಯ್ದೆ 2023 ರ ಅಡಿಯಲ್ಲಿ, ನಿಮ್ಮ ಧ್ವನಿ ಸಂಭಾಷಣೆ ಮತ್ತು ಹಳೆಯ ದಾಖಲೆಗಳನ್ನು ವೈದ್ಯರಿಗಾಗಿ ಕೇಸ್ ಹಿಸ್ಟರಿ ತಯಾರಿಸಲು ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ.',
+          heading: 'ಉದ್ದೇಶದ ಅಧಿಕೃತತೆ:',
+          item1Title: '1. AI ಕ್ಲಿನಿಕಲ್ ಸಂವಾದ ಮತ್ತು ಕೇಸ್ ವರದಿ',
+          item1Desc: 'ವೈದ್ಯರಿಗಾಗಿ ನಿಮ್ಮ ಆರೋಗ್ಯ ಸಮಸ್ಯೆಗಳನ್ನು ದಾಖಲಿಸುವ ಅನುಮತಿ.',
+          item2Title: '2. ಹಳೆಯ ಔಷಧಿ ಪಟ್ಟಿ ಮತ್ತು ಲ್ಯಾಬ್ ವರದಿ ಸ್ಕ್ಯಾನ್',
+          item2Desc: 'ಹಿಂದಿನ ಔಷಧಿಗಳ ಕಾಲಾನುಕ್ರಮದ ಪಟ್ಟಿ ರಚಿಸುವ ಅನುಮತಿ.',
+          item3Title: '3. ಆಭಾ ಮತ್ತು ಆಯುಷ್ ಹೆಲ್ತ್ ಲಾಕರ್ ಸಂಪರ್ಕ',
+          item3Desc: '14-ಅಂಕಿಯ ಆಭಾ ಐಡಿಯೊಂದಿಗೆ ಸುರಕ್ಷಿತವಾಗಿ ಸಂಪರ್ಕಿಸುವ ಅನುಮತಿ.',
+          revokeInfo: '🔒 <strong>ರದ್ದು ಮಾಡುವ ಹಕ್ಕು:</strong> ಈ ಸಮ್ಮತಿಯನ್ನು ನೀವು ಯಾವಾಗ ಬೇಕಾದರೂ ಹಿಂಪಡೆಯಬಹುದು.',
+          revokeBtn: 'ಈಗಲೇ ರದ್ದುಮಾಡಿ',
+          backBtn: '← ಹಿಂದಕ್ಕೆ',
+          agreeBtn: 'ನಾನು ಒಪ್ಪುತ್ತೇನೆ & ಮುಂದುವರಿಯಿರಿ →'
+        },
+        auth: {
+          title: 'ಆಭಾ ಮತ್ತು ರೋಗಿಯ ಗುರುತು',
+          subtitle: 'ಸ್ಮಾರ್ಟ್‌ಫೋನ್ ಇಲ್ಲದೆ ಆಧಾರ್ OTP ಮೂಲಕ ತಕ್ಷಣ 14-ಅಂಕಿಯ ಆಭಾ ಕಾರ್ಡ್ ಪಡೆಯಿರಿ',
+          tabAadhaar: 'ಆಧಾರ್ / ತಕ್ಷಣ ಆಭಾ',
+          tabAbha: 'ಈಗಿರುವ ಆಭಾ ಐಡಿ',
+          tabManual: 'ಹಸ್ತಚಾಲಿತ ನೋಂದಣಿ',
+          banner: '⚡ ಸ್ಥಳದಲ್ಲೇ 14-ಅಂಕಿಯ ಆಭಾ ಕಾರ್ಡ್ ರಚನೆ (NHA Sandbox)',
+          fillDemoBtn: 'ಡೆಮೊ ಭರ್ತಿ',
+          aadhaarLabel: 'ಆಧಾರ್ ಸಂಖ್ಯೆ (12 ಅಂಕೆಗಳು)',
+          otpLabel: '6-ಅಂಕಿಯ ಆಧಾರ್ OTP ನಮೂದಿಸಿ (ಮಾದರಿ: 782910)',
+          otpDesc: 'UIDAI ಮತ್ತು ರಾಷ್ಟ್ರೀಯ ಆರೋಗ್ಯ ಪ್ರಾಧಿಕಾರದಿಂದ ದೃಢೀಕರಿಸಲಾಗಿದೆ.',
+          btnAction: 'OTP ಪರಿಶೀಲಿಸಿ ಆಭಾ ಪಡೆಯಿರಿ →',
+          abhaLabel: 'ಆಭಾ ವಿಳಾಸ / 14-ಅಂಕಿಯ ಸಂಖ್ಯೆ',
+          abhaBtn: 'ಆರೋಗ್ಯ ದಾಖಲೆಗಳನ್ನು ಪಡೆಯಿರಿ →',
+          manualName: 'ರೋಗಿಯ ಪೂರ್ಣ ಹೆಸರು',
+          manualAge: 'ವಯಸ್ಸು',
+          manualGender: 'ಲಿಂಗ',
+          manualPhone: 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆ',
+          manualBtn: 'ನೋಂದಾಯಿಸಿ & ಮುಂದುವರಿಯಿರಿ →'
+        },
+        dept: {
+          badge: 'ಹಂತ 4 / 7 · ವಿಭಾಗ ಆಯ್ಕೆ',
+          title: 'ಕ್ಲಿನಿಕಲ್ ಓಪಿಡಿ ವಿಭಾಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ',
+          subtitle: 'ಆಯುಷ್ (ಆಯುರ್ವೇದ) ಅಥವಾ ಅಲೋಪತಿ (ಆಧುನಿಕ ವೈದ್ಯಕೀಯ) ಆಯ್ಕೆಮಾಡಿ',
+          ayushModeBtn: '🌿 ಆಯುಷ್ / ಆಯುರ್ವೇದ OPD (ದಶವಿಧ ಪರೀಕ್ಷೆ)',
+          allopathyModeBtn: '🏥 ಅಲೋಪತಿ / ಆಧುನಿಕ ವೈದ್ಯಕೀಯ (SOCRATES)',
+          recBadge: 'ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ',
+          card1Title: 'ಕಾಯಚಿಕಿತ್ಸೆ (ಆಯುರ್ವೇದ)',
+          card1Sub: 'ಪ್ರಕೃತಿ ಮತ್ತು ದೋಷ ಮೌಲ್ಯಮಾಪನ',
+          card2Title: 'ಜನರಲ್ ಮೆಡಿಸಿನ್',
+          card2Sub: 'ತೀವ್ರ ಮತ್ತು ದೀರ್ಘಕಾಲದ ಕಾಯಿಲೆಗಳು',
+          card3Title: 'ಶಲ್ಯ ಮತ್ತು ಪಂಚಕರ್ಮ',
+          card3Sub: 'ಕ್ಷಾರಸೂತ್ರ ಮತ್ತು ಡಿಟಾಕ್ಸ್ ಚಿಕಿತ್ಸೆ',
+          card4Title: 'ಕಾರ್ಡಿಯಾಲಜಿ (ಹೃದಯ ರೋಗ)',
+          card4Sub: 'ಎದೆ ನೋವು, ಹೃದಯ ಮತ್ತು ರಕ್ತದೊತ್ತಡ',
+          card5Title: 'ಕೌಮಾರಭೃತ್ಯ / ಮಕ್ಕಳ ವಿಭಾಗ',
+          card5Sub: 'ಮಕ್ಕಳ ಆರೋಗ್ಯ ಮತ್ತು ಪೋಷಣೆ',
+          card6Title: 'ಆರ್ಥೋಪೆಡಿಕ್ಸ್ (ಮೂಳೆ ವಿಭಾಗ)',
+          card6Sub: 'ಕೀಲುಗಳು, ಮೂಳೆಗಳು ಮತ್ತು ಬೆನ್ನುಮೂಳೆ'
+        },
+        interview: {
+          welcome: 'ನಮಸ್ಕಾರ ರಮೇಶ್ ಅವರೇ! ಇಂದು ಆಸ್ಪತ್ರೆಗೆ ಭೇಟಿ ನೀಡಲು ಮುಖ್ಯ ಕಾರಣವೇನು? ಯಾವ ತೊಂದರೆ ಇದೆ?',
+          welcomeAudio: 'ನಮಸ್ಕಾರ ರಮೇಶ್ ಅವರೇ! ಇಂದು ನಿಮಗೆ ಯಾವ ಮುಖ್ಯ ಆರೋಗ್ಯ ಸಮಸ್ಯೆ ಇದೆ?',
+          quickTapLabel: '👆 ತ್ವರಿತ ಉತ್ತರಕ್ಕಾಗಿ ಸ್ಪರ್ಶಿಸಿ (ಅಥವಾ ಮಾತನಾಡಿ):',
+          inputPlaceholder: 'ಉತ್ತರವನ್ನು ಬರೆಯಿರಿ ಅಥವಾ ಮೈಕ್‌ನಲ್ಲಿ ಮಾತನಾಡಿ...',
+          nextBtn: 'ಹಳೆಯ ದಾಖಲೆಗಳನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ →',
+          testRedFlag: '🚨 ತುರ್ತು ರೆಡ್-ಫ್ಲ್ಯಾಗ್ ಪರೀಕ್ಷೆ',
+          options: [
+            { text: '🔥 ಹೊಟ್ಟೆಯಲ್ಲಿ ಉರಿ ಮತ್ತು ಹುಳಿ ತೇಗು (ಅಮ್ಲಪಿತ್ತ)', code: 'Amlapitta', prakriti: 'Pitta' },
+            { text: '🦴 ಕೀಲು ನೋವು ಮತ್ತು ಊತ (ಸಂಧಿಗತ ವಾತ)', code: 'Sandhigata Vata', prakriti: 'Vata' },
+            { text: '🫁 ದೀರ್ಘಕಾಲದ ಕೆಮ್ಮು ಮತ್ತು ಉಸಿರಾಟದ ತೊಂದರೆ', code: 'Kasa / Shwasa', prakriti: 'Kapha' },
+            { text: '⚡ ತೀವ್ರ ಬೆನ್ನು ಮತ್ತು ಸೊಂಟದ ನೋವು (ಕಟೀಶೂಲ)', code: 'Katisula', prakriti: 'Vata' }
+          ]
+        },
+        ocr: {
+          badge: 'ಹಂತ 6 / 7 · ದಾಖಲೆ ಸ್ಕ್ಯಾನಿಂಗ್',
+          title: 'ವೈದ್ಯಕೀಯ ಚೀಟಿ OCR ಮತ್ತು ಟೈಮ್‌ಲೈನ್',
+          subtitle: 'ಹೈಬ್ರಿಡ್ OCR: ಮುದ್ರಿತ ಪಠ್ಯ → PaddleOCR, ಕೈಬರಹ → Vision-LLM',
+          samplesLabel: '📄 ಮಾದರಿ ದಾಖಲೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಿ:',
+          rxBtn: '💊 ವೈದ್ಯರ ಕೈಬರಹದ ಚೀಟಿ',
+          labBtn: '🧪 ರಕ್ತ ಪರೀಕ್ಷೆ ಲ್ಯಾಬ್ ವರದಿ',
+          ayushBtn: '🌿 ಆಯುರ್ವೇದ ಡಿಸ್ಚಾರ್ಜ್ ಸಾರಾಂಶ',
+          scannerHeading: 'ದಾಖಲೆ ಸ್ಕ್ಯಾನರ್ ಪರದೆ',
+          placeholderText: 'ಔಷಧಿ ಚೀಟಿಯನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ',
+          entitiesHeading: 'ಗುರುತಿಸಲಾದ ಔಷಧಿಗಳು ಮತ್ತು ಪ್ರಮಾಣ',
+          correctBtn: '👆 ಔಷಧ ಪ್ರಮಾಣವನ್ನು ಪರಿಶೀಲಿಸಿ',
+          backBtn: '← ಸಂವಾದ',
+          nextBtn: 'ವೈದ್ಯರ ಸಾರಾಂಶ ಮತ್ತು ಟೋಕನ್ ಪಡೆಯಿರಿ →'
+        },
+        ticket: {
+          label: 'ನಿಮ್ಮ ಓಪಿಡಿ ಸಾಲಿನ ಟೋಕನ್ ಸಂಖ್ಯೆ',
+          waitText: '🟢 ನಿರೀಕ್ಷಿತ ಕಾಯುವ ಸಮಯ: ~8 ನಿಮಿಷಗಳು (3 ರೋಗಿಗಳು ಮುಂದಿದ್ದಾರೆ)',
+          patLabel: 'ರೋಗಿ:',
+          deptLabel: 'ವಿಭಾಗ:',
+          docLabel: 'ವೈದ್ಯರು:',
+          triageLabel: 'ಆದ್ಯತೆ:',
+          qrText: 'ವೈದ್ಯರ ಮೇಜಿನ ಬಳಿ ಸ್ಕ್ಯಾನ್ ಮಾಡಲು QR ಕೋಡ್',
+          emrBtn: 'ವೈದ್ಯರ EMR ನೋಡಿ →',
+          finishBtn: 'ಅಧಿವೇಶನ ಮುಗಿಸಿ'
+        }
+      }
+    };
+
+    // GLOBAL APP STATE
+    const AppState = {
+      teamName: 'ByteForce',
+      selectedLang: 'hi',
+      langName: 'हिन्दी (Hindi)',
+      langLocale: 'hi-IN',
+      currentView: 'view-landing',
+      patient: {
+        name: 'Ramesh Kumar Verma',
+        age: 52,
+        gender: 'Male',
+        phone: '9876543210',
+        abhaId: '91-4820-9182-3910',
+        aadhaar: 'XXXX-XXXX-9482'
+      },
+      clinicalMode: 'ayush', // 'ayush' | 'allopathy'
+      department: 'Kayachikitsa (Ayurveda)',
+      doctor: 'Dr. Arvind Sharma (AIIA)',
+      isOffline: false,
+      interviewStep: 0,
+      redFlagActive: false,
+      lastBotText: '',
+      dashavidha: {
+        prakriti: 'Pitta-Vata',
+        vikriti: 'Pitta Pradhana (Aggravated Ushna/Tikshna)',
+        sara: 'Madhyama Sara (Medium Tissue Essence)',
+        samhanana: 'Madhyama (Medium Build)',
+        pramana: 'Symmetrical (Standard)',
+        satmya: 'Amla/Katu Satmya (Acclimatized to spice)',
+        sattva: 'Madhyama (Moderate Mental Stamina)',
+        aharaShakti: 'Tikshnagni (Hyperactive digestion with burn)',
+        vyayamaShakti: 'Avara (Low exercise tolerance)',
+        vaya: 'Madhyama Vaya (52 Years)'
+      },
+      diagnoses: {
+        namasteCode: 'AYU-DIS-0142',
+        namasteTerm: 'Amlapitta (Vidagdha-Jeerna)',
+        icd11Code: 'TM2-GA-04.1 (MD90.0)',
+        icd11Term: 'Gastric Heat Pattern / Dyspepsia / GERD'
+      }
+    };
+
+    // APPLY DYNAMIC MULTILINGUAL TRANSLATION TO ENTIRE DOM
+    function applyLanguage(langCode) {
+      const t = i18n[langCode] || i18n.en;
+      AppState.selectedLang = langCode;
+      AppState.langName = t.name;
+      AppState.langLocale = t.locale;
+
+      // Update Top Status Pill
+      document.getElementById('current-lang-pill').innerText = 'Language: ' + t.name;
+
+      // Update Step Indicators
+      for (let i = 0; i < 7; i++) {
+        const stepText = document.getElementById('text-step-' + (i + 1));
+        if (stepText && t.steps[i]) {
+          stepText.innerText = t.steps[i];
+        }
+      }
+
+      // 1. Consent Screen Translations
+      if (document.getElementById('consent-top-tag')) document.getElementById('consent-top-tag').innerText = t.consent.tag;
+      if (document.getElementById('consent-title')) document.getElementById('consent-title').innerText = t.consent.title;
+      if (document.getElementById('consent-audio-title')) document.getElementById('consent-audio-title').innerText = t.consent.audioTitle;
+      if (document.getElementById('consent-audio-desc')) document.getElementById('consent-audio-desc').innerText = t.consent.audioDesc;
+      if (document.getElementById('consent-granular-heading')) document.getElementById('consent-granular-heading').innerText = t.consent.heading;
+      if (document.getElementById('consent-item-1-title')) document.getElementById('consent-item-1-title').innerText = t.consent.item1Title;
+      if (document.getElementById('consent-item-1-desc')) document.getElementById('consent-item-1-desc').innerText = t.consent.item1Desc;
+      if (document.getElementById('consent-item-2-title')) document.getElementById('consent-item-2-title').innerText = t.consent.item2Title;
+      if (document.getElementById('consent-item-2-desc')) document.getElementById('consent-item-2-desc').innerText = t.consent.item2Desc;
+      if (document.getElementById('consent-item-3-title')) document.getElementById('consent-item-3-title').innerText = t.consent.item3Title;
+      if (document.getElementById('consent-item-3-desc')) document.getElementById('consent-item-3-desc').innerText = t.consent.item3Desc;
+      if (document.getElementById('consent-revoke-info')) document.getElementById('consent-revoke-info').innerHTML = t.consent.revokeInfo;
+      if (document.getElementById('consent-revoke-btn')) document.getElementById('consent-revoke-btn').innerText = t.consent.revokeBtn;
+      if (document.getElementById('consent-back-btn')) document.getElementById('consent-back-btn').innerText = t.consent.backBtn;
+      if (document.getElementById('consent-agree-btn')) document.getElementById('consent-agree-btn').innerText = t.consent.agreeBtn;
+
+      // 2. Auth Screen Translations
+      if (document.getElementById('auth-title')) document.getElementById('auth-title').innerText = t.auth.title;
+      if (document.getElementById('auth-subtitle')) document.getElementById('auth-subtitle').innerText = t.auth.subtitle;
+      if (document.getElementById('btn-tab-aadhaar')) document.getElementById('btn-tab-aadhaar').innerText = t.auth.tabAadhaar;
+      if (document.getElementById('btn-tab-abha')) document.getElementById('btn-tab-abha').innerText = t.auth.tabAbha;
+      if (document.getElementById('btn-tab-manual')) document.getElementById('btn-tab-manual').innerText = t.auth.tabManual;
+      if (document.getElementById('auth-aadhaar-banner')) document.getElementById('auth-aadhaar-banner').innerText = t.auth.banner;
+      if (document.getElementById('auth-fill-demo-btn')) document.getElementById('auth-fill-demo-btn').innerText = t.auth.fillDemoBtn;
+      if (document.getElementById('auth-aadhaar-label')) document.getElementById('auth-aadhaar-label').innerText = t.auth.aadhaarLabel;
+      if (document.getElementById('auth-otp-label')) document.getElementById('auth-otp-label').innerText = t.auth.otpLabel;
+      if (document.getElementById('auth-otp-desc')) document.getElementById('auth-otp-desc').innerText = t.auth.otpDesc;
+      if (document.getElementById('btn-aadhaar-action')) document.getElementById('btn-aadhaar-action').innerText = t.auth.btnAction;
+      if (document.getElementById('auth-abha-label')) document.getElementById('auth-abha-label').innerText = t.auth.abhaLabel;
+      if (document.getElementById('auth-abha-submit-btn')) document.getElementById('auth-abha-submit-btn').innerText = t.auth.abhaBtn;
+      if (document.getElementById('manual-name-label')) document.getElementById('manual-name-label').innerText = t.auth.manualName;
+      if (document.getElementById('manual-age-label')) document.getElementById('manual-age-label').innerText = t.auth.manualAge;
+      if (document.getElementById('manual-gender-label')) document.getElementById('manual-gender-label').innerText = t.auth.manualGender;
+      if (document.getElementById('manual-phone-label')) document.getElementById('manual-phone-label').innerText = t.auth.manualPhone;
+      if (document.getElementById('manual-submit-btn')) document.getElementById('manual-submit-btn').innerText = t.auth.manualBtn;
+
+      // 3. Department Screen Translations
+      if (document.getElementById('dept-step-badge')) document.getElementById('dept-step-badge').innerText = t.dept.badge;
+      if (document.getElementById('dept-main-title')) document.getElementById('dept-main-title').innerText = t.dept.title;
+      if (document.getElementById('dept-main-subtitle')) document.getElementById('dept-main-subtitle').innerText = t.dept.subtitle;
+      if (document.getElementById('mode-ayush-text')) document.getElementById('mode-ayush-text').innerText = t.dept.ayushModeBtn;
+      if (document.getElementById('mode-allopathy-text')) document.getElementById('mode-allopathy-text').innerText = t.dept.allopathyModeBtn;
+      if (document.getElementById('dept-rec-badge')) document.getElementById('dept-rec-badge').innerText = t.dept.recBadge;
+      if (document.getElementById('dept-card-1-title')) document.getElementById('dept-card-1-title').innerText = t.dept.card1Title;
+      if (document.getElementById('dept-card-1-sub')) document.getElementById('dept-card-1-sub').innerText = t.dept.card1Sub;
+      if (document.getElementById('dept-card-2-title')) document.getElementById('dept-card-2-title').innerText = t.dept.card2Title;
+      if (document.getElementById('dept-card-2-sub')) document.getElementById('dept-card-2-sub').innerText = t.dept.card2Sub;
+      if (document.getElementById('dept-card-3-title')) document.getElementById('dept-card-3-title').innerText = t.dept.card3Title;
+      if (document.getElementById('dept-card-3-sub')) document.getElementById('dept-card-3-sub').innerText = t.dept.card3Sub;
+      if (document.getElementById('dept-card-4-title')) document.getElementById('dept-card-4-title').innerText = t.dept.card4Title;
+      if (document.getElementById('dept-card-4-sub')) document.getElementById('dept-card-4-sub').innerText = t.dept.card4Sub;
+      if (document.getElementById('dept-card-5-title')) document.getElementById('dept-card-5-title').innerText = t.dept.card5Title;
+      if (document.getElementById('dept-card-5-sub')) document.getElementById('dept-card-5-sub').innerText = t.dept.card5Sub;
+      if (document.getElementById('dept-card-6-title')) document.getElementById('dept-card-6-title').innerText = t.dept.card6Title;
+      if (document.getElementById('dept-card-6-sub')) document.getElementById('dept-card-6-sub').innerText = t.dept.card6Sub;
+
+      // 4. Interview Screen Translations
+      if (document.getElementById('initial-bot-question-text')) {
+        document.getElementById('initial-bot-question-text').innerText = t.interview.welcome;
+      }
+      AppState.lastBotText = t.interview.welcomeAudio;
+      if (document.getElementById('quick-tap-label')) document.getElementById('quick-tap-label').innerText = t.interview.quickTapLabel;
+      if (document.getElementById('interview-text-input')) document.getElementById('interview-text-input').placeholder = t.interview.inputPlaceholder;
+      if (document.getElementById('interview-next-btn')) document.getElementById('interview-next-btn').innerText = t.interview.nextBtn;
+      if (document.getElementById('test-red-flag-btn-text')) document.getElementById('test-red-flag-btn-text').innerText = t.interview.testRedFlag;
+      updateQuickButtons(t.interview.options);
+
+      // 5. OCR Screen Translations
+      if (document.getElementById('ocr-step-badge')) document.getElementById('ocr-step-badge').innerText = t.ocr.badge;
+      if (document.getElementById('ocr-main-title')) document.getElementById('ocr-main-title').innerText = t.ocr.title;
+      if (document.getElementById('ocr-main-subtitle')) document.getElementById('ocr-main-subtitle').innerText = t.ocr.subtitle;
+      if (document.getElementById('ocr-samples-label')) document.getElementById('ocr-samples-label').innerText = t.ocr.samplesLabel;
+      if (document.getElementById('sample-rx-btn')) document.getElementById('sample-rx-btn').innerText = t.ocr.rxBtn;
+      if (document.getElementById('sample-lab-btn')) document.getElementById('sample-lab-btn').innerText = t.ocr.labBtn;
+      if (document.getElementById('sample-ayush-btn')) document.getElementById('sample-ayush-btn').innerText = t.ocr.ayushBtn;
+      if (document.getElementById('ocr-scanner-heading')) document.getElementById('ocr-scanner-heading').innerText = t.ocr.scannerHeading;
+      if (document.getElementById('doc-placeholder-text')) document.getElementById('doc-placeholder-text').innerText = t.ocr.placeholderText;
+      if (document.getElementById('ocr-entities-heading')) document.getElementById('ocr-entities-heading').innerText = t.ocr.entitiesHeading;
+      if (document.getElementById('ocr-correct-btn')) document.getElementById('ocr-correct-btn').innerText = t.ocr.correctBtn;
+      if (document.getElementById('ocr-back-btn')) document.getElementById('ocr-back-btn').innerText = t.ocr.backBtn;
+      if (document.getElementById('ocr-next-btn')) document.getElementById('ocr-next-btn').innerText = t.ocr.nextBtn;
+
+      // 6. Ticket Screen Translations
+      if (document.getElementById('token-label')) document.getElementById('token-label').innerText = t.ticket.label;
+      if (document.getElementById('ticket-wait-text')) document.getElementById('ticket-wait-text').innerText = t.ticket.waitText;
+      if (document.getElementById('ticket-pat-label')) document.getElementById('ticket-pat-label').innerText = t.ticket.patLabel;
+      if (document.getElementById('ticket-dept-label')) document.getElementById('ticket-dept-label').innerText = t.ticket.deptLabel;
+      if (document.getElementById('ticket-doc-label')) document.getElementById('ticket-doc-label').innerText = t.ticket.docLabel;
+      if (document.getElementById('ticket-triage-label')) document.getElementById('ticket-triage-label').innerText = t.ticket.triageLabel;
+      if (document.getElementById('ticket-qr-text')) document.getElementById('ticket-qr-text').innerText = t.ticket.qrText;
+      if (document.getElementById('ticket-emr-btn')) document.getElementById('ticket-emr-btn').innerText = t.ticket.emrBtn;
+      if (document.getElementById('ticket-finish-btn')) document.getElementById('ticket-finish-btn').innerText = t.ticket.finishBtn;
+    }
+
+    // SPA NAVIGATION FUNCTION
+    function navigate(targetViewId, stepNumber = 0) {
+      AppState.currentView = targetViewId;
+      const sections = document.querySelectorAll('.view-section');
+      sections.forEach(sec => sec.classList.remove('active'));
+
+      const targetSec = document.getElementById(targetViewId);
+      if (targetSec) targetSec.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const isLanding = (targetViewId === 'view-landing');
+      document.getElementById('progress-bar-container').style.display = isLanding ? 'none' : 'block';
+      document.getElementById('home-fab').style.display = isLanding ? 'none' : 'flex';
+
+      if (!isLanding && stepNumber > 0) {
+        updateStepIndicators(stepNumber);
+      }
+
+      // Automatically speak screen guide in selected language when entering view
+      if (targetViewId === 'view-interview') {
+        setTimeout(() => {
+          const t = i18n[AppState.selectedLang] || i18n.en;
+          playTTSPrompt(t.interview.welcomeAudio, AppState.langLocale);
+        }, 400);
+      }
+    }
+
+    function updateStepIndicators(currentStep) {
+      for (let i = 1; i <= 7; i++) {
+        const stepCircle = document.getElementById('step-' + i);
+        const line = document.getElementById('line-' + i);
+
+        if (!stepCircle) continue;
+
+        if (i < currentStep) {
+          stepCircle.className = "flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold bg-emerald-600 text-white shadow-sm";
+          stepCircle.innerHTML = "✓";
+          if (line) line.className = "mx-1.5 h-0.5 w-4 sm:w-8 bg-emerald-500";
+        } else if (i === currentStep) {
+          stepCircle.className = "flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold bg-primary-600 text-white shadow-md ring-2 ring-primary-300";
+          stepCircle.innerText = i;
+          if (line) line.className = "mx-1.5 h-0.5 w-4 sm:w-8 bg-slate-200";
+        } else {
+          stepCircle.className = "flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold border border-slate-300 bg-white text-slate-400";
+          stepCircle.innerText = i;
+          if (line) line.className = "mx-1.5 h-0.5 w-4 sm:w-8 bg-slate-200";
+        }
+      }
+    }
+
+    // LANGUAGE SELECTION & INSTANT SPEECH FEEDBACK
+    function selectLanguage(code, name, locale) {
+      applyLanguage(code);
+      const t = i18n[code] || i18n.en;
+      
+      // Speak audio feedback in the exact chosen language immediately!
+      playTTSPrompt(t.welcomeAudio, locale);
+      
+      navigate('view-consent', 2);
+    }
+
+    // CONSENT AUDIO IN SELECTED LANGUAGE
+    function playConsentAudio() {
+      const t = i18n[AppState.selectedLang] || i18n.en;
+      playTTSPrompt(t.consent.audioSpeech, AppState.langLocale);
+    }
+
+    function handleConsentRevocation() {
+      alert('⚠️ Consent Revoked: Session memory purged in accordance with DPDP Act 2023.');
+      navigate('view-language', 1);
+    }
+
+    function acceptConsentAndProceed() {
+      navigate('view-identification', 3);
+    }
+
+    // AUTH / ABHA HANDLING
+    function switchAuthTab(tabId) {
+      document.querySelectorAll('.auth-subview').forEach(el => el.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+
+      const tabs = ['tab-aadhaar', 'tab-abha', 'tab-manual'];
+      tabs.forEach(t => {
+        const btn = document.getElementById('btn-' + t);
+        if (t === tabId) {
+          btn.className = "flex-1 rounded-lg py-2.5 text-xs font-bold text-white bg-primary-600 shadow";
+        } else {
+          btn.className = "flex-1 rounded-lg py-2.5 text-xs font-bold text-slate-600 hover:text-primary-600";
+        }
+      });
+    }
+
+    function prefillDemoAadhaar() {
+      document.getElementById('input-aadhaar').value = '5829-4109-9482';
+      handleAadhaarVerifyStep();
+    }
+
+    let aadhaarStep = 0;
+    function handleAadhaarVerifyStep() {
+      if (aadhaarStep === 0) {
+        document.getElementById('otp-group').classList.remove('hidden');
+        document.getElementById('btn-aadhaar-action').innerText = "Verify OTP & Generate ABHA ID →";
+        aadhaarStep = 1;
+      } else {
+        alert('✅ Instant ABHA Created on-the-spot by ByteForce Engine!\n\nABHA ID: 91-4820-9182-3910\nName: Ramesh Kumar Verma (52/M)\nLinked with UIDAI & NHA Sandbox.');
+        navigate('view-department', 4);
+      }
+    }
+
+    function prefillABHA(id) {
+      document.getElementById('input-abha-id').value = id;
+    }
+
+    function confirmExistingABHA() {
+      alert('ABHA Profile Verified: ' + document.getElementById('input-abha-id').value);
+      navigate('view-department', 4);
+    }
+
+    function saveManualPatientAndProceed() {
+      AppState.patient.name = document.getElementById('manual-name').value || 'Ramesh Kumar';
+      AppState.patient.age = document.getElementById('manual-age').value || '52';
+      AppState.patient.gender = document.getElementById('manual-gender').value;
+      navigate('view-department', 4);
+    }
+
+    // CLINICAL MODE SWITCHING
+    function setClinicalMode(mode) {
+      AppState.clinicalMode = mode;
+      const ayushBtn = document.getElementById('mode-btn-ayush');
+      const allopathyBtn = document.getElementById('mode-btn-allopathy');
+      const modePill = document.getElementById('current-mode-pill');
+      const interviewModeTag = document.getElementById('interview-mode-tag');
+
+      if (mode === 'ayush') {
+        ayushBtn.className = "flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold bg-ayush-600 text-white shadow-sm transition";
+        allopathyBtn.className = "flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold text-slate-600 hover:text-primary-600 transition";
+        modePill.innerText = "Mode: AYUSH (Dashavidha)";
+        modePill.className = "bg-emerald-500/40 px-2 py-0.5 rounded text-[11px] font-bold";
+        interviewModeTag.innerText = "AYUSH Dashavidha Active";
+        interviewModeTag.className = "rounded bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-800";
+      } else {
+        allopathyBtn.className = "flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold bg-primary-600 text-white shadow-sm transition";
+        ayushBtn.className = "flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold text-slate-600 hover:text-ayush-600 transition";
+        modePill.innerText = "Mode: Allopathy (SOCRATES)";
+        modePill.className = "bg-blue-500/40 px-2 py-0.5 rounded text-[11px] font-bold";
+        interviewModeTag.innerText = "Allopathy SOCRATES Active";
+        interviewModeTag.className = "rounded bg-blue-100 px-2 py-0.5 text-xs font-bold text-primary-800";
+      }
+    }
+
+    function selectDepartment(deptName, mode, doctor) {
+      AppState.department = deptName;
+      AppState.doctor = doctor;
+      setClinicalMode(mode.toLowerCase());
+      document.getElementById('interview-doctor-name').innerText = doctor;
+      navigate('view-interview', 5);
+    }
+
+    // CONVERSATIONAL INTERVIEW
+    const interviewFollowups = [
+      {
+        botTextHi: "आयुष दशविध परीक्षा: आपकी भूख (Agni) और पेट साफ होने (Koshtha) की स्थिति क्या है?",
+        botAudioHi: "आपकी भूख और पेट साफ होने की स्थिति क्या है?",
+        options: [
+          { text: "तीक्ष्णाग्नि: तेज भूख लगती है, गर्म तासीर से पेट में दाह होती है", code: "Tikshnagni", prakriti: "Pitta" },
+          { text: "विषमाग्नि: कभी भूख लगती है, कभी बिल्कुल नहीं (गैस/कब्ज)", code: "Vishamagni", prakriti: "Vata" },
+          { text: "मन्दाग्नि: भारीपन, खाना पचने में बहुत देर लगना", code: "Mandagni", prakriti: "Kapha" }
+        ]
+      },
+      {
+        botTextHi: "क्या आपको सीने में तेज दर्द, सांस फूलने या बाएं हाथ में भारीपन जैसी कोई और तकलीफ है?",
+        botAudioHi: "क्या आपको सीने में तेज दर्द या सांस फूलने की समस्या है?",
+        options: [
+          { text: "नहीं, सिर्फ पेट के ऊपरी हिस्से में जलन और गैस है (No chest pain)", code: "Normal-Triage", prakriti: "Safe" },
+          { text: "🚨 हां! सीने में भारी दबाव और सांस फूल रही है! (Trigger Red Flag)", code: "Emergency-ChestPain", prakriti: "Emergency" }
+        ]
+      }
+    ];
+
+    function handlePatientReply(userText, diagLabel, prakriti) {
+      appendChatMessage('user', userText);
+
+      // Emergency Red-Flag detection
+      if (userText.includes('सांस फूल') || userText.includes('सीने में') || userText.includes('Emergency') || userText.includes('🚨') || userText.includes('Chest Pain')) {
+        triggerEmergencyRedFlag();
+        return;
+      }
+
+      if (AppState.interviewStep < interviewFollowups.length) {
+        const q = interviewFollowups[AppState.interviewStep];
+        setTimeout(() => {
+          appendChatMessage('bot', q.botTextHi);
+          updateQuickButtons(q.options);
+          AppState.lastBotText = q.botAudioHi;
+          playTTSPrompt(q.botAudioHi, AppState.langLocale);
+        }, 500);
+        AppState.interviewStep++;
+      } else {
+        setTimeout(() => {
+          const doneMsg = "धन्यवाद रमेश जी! आपका क्लिनिकल केस तैयार हो गया है। कृपया अपनी पुरानी पर्चियां स्कैन करें।";
+          appendChatMessage('bot', doneMsg);
+          AppState.lastBotText = doneMsg;
+          playTTSPrompt("धन्यवाद! कृपया अपनी पुरानी पर्चियां स्कैन करें।", AppState.langLocale);
+        }, 500);
+      }
+    }
+
+    function updateQuickButtons(options) {
+      const container = document.getElementById('quick-tap-buttons');
+      if (!container) return;
+      container.innerHTML = '';
+      options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = "kiosk-btn rounded-xl bg-white border border-slate-300 px-3.5 py-2 text-xs font-bold text-slate-800 shadow-sm hover:border-primary-600 hover:bg-blue-50";
+        btn.innerText = opt.text;
+        btn.onclick = () => handlePatientReply(opt.text, opt.code, opt.prakriti);
+        container.appendChild(btn);
+      });
+    }
+
+    function appendChatMessage(sender, htmlContent) {
+      const container = document.getElementById('chat-messages-container');
+      const msgDiv = document.createElement('div');
+      
+      if (sender === 'user') {
+        msgDiv.className = "flex items-start justify-end gap-3";
+        msgDiv.innerHTML = `
+          <div class="rounded-2xl rounded-tr-none bg-primary-600 text-white p-4 max-w-[85%] text-sm font-semibold shadow">
+            ${htmlContent}
+          </div>
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-800 text-white text-xs font-bold">PT</div>
+        `;
+      } else {
+        msgDiv.className = "flex items-start gap-3";
+        msgDiv.innerHTML = `
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-600 text-white text-xs font-bold">AI</div>
+          <div class="rounded-2xl rounded-tl-none bg-slate-100 p-4 max-w-[85%]">
+            <div class="flex items-center justify-between gap-4 mb-1">
+              <span class="text-[11px] font-bold text-primary-700">MediKiosk Clinical Agent (ByteForce ASR)</span>
+            </div>
+            <p class="text-sm text-slate-800 font-medium leading-relaxed">${htmlContent}</p>
+          </div>
+        `;
+      }
+      container.appendChild(msgDiv);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function sendTypedReply() {
+      const input = document.getElementById('interview-text-input');
+      if (input.value.trim()) {
+        handlePatientReply(input.value.trim(), 'Typed-Reply', 'Custom');
+        input.value = '';
+      }
+    }
+
+    function speakLastBotMessage() {
+      if (AppState.lastBotText) {
+        playTTSPrompt(AppState.lastBotText, AppState.langLocale);
+      }
+    }
+
+    function speakCurrentViewGuide() {
+      const t = i18n[AppState.selectedLang] || i18n.en;
+      if (AppState.currentView === 'view-language') {
+        playTTSPrompt(t.welcomeAudio, AppState.langLocale);
+      } else if (AppState.currentView === 'view-consent') {
+        playTTSPrompt(t.consent.audioSpeech, AppState.langLocale);
+      } else if (AppState.currentView === 'view-interview') {
+        speakLastBotMessage();
+      } else {
+        playTTSPrompt(t.welcomeAudio, AppState.langLocale);
+      }
+    }
+
+    // MULTILINGUAL SPEECH SYNTHESIS ENGINE (TTS)
+    function playTTSPrompt(text, locale) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      
+      const cleanText = text.replace(/<[^>]*>?/gm, '');
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      const targetLang = locale || AppState.langLocale || 'hi-IN';
+      utter.lang = targetLang;
+      utter.rate = 0.92;
+      utter.pitch = 1.0;
+
+      // Match voice for regional accent if available
+      const voices = window.speechSynthesis.getVoices();
+      const matchedVoice = voices.find(v => v.lang.toLowerCase().startsWith(targetLang.slice(0, 2).toLowerCase()));
+      if (matchedVoice) {
+        utter.voice = matchedVoice;
+      }
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    // MULTILINGUAL SPEECH RECOGNITION (ASR)
+    let isRecording = false;
+    let recognition = null;
+
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      recognition = new SpeechRecognition();
+      recognition.continuous = false;
+      recognition.interimResults = false;
+      
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        handlePatientReply(transcript, 'Voice-Input', 'Voice');
+        toggleVoiceRecording(false);
+      };
+
+      recognition.onerror = () => toggleVoiceRecording(false);
+      recognition.onend = () => toggleVoiceRecording(false);
+    }
+
+    function toggleVoiceRecording(forcedState) {
+      isRecording = (forcedState !== undefined) ? forcedState : !isRecording;
+      const micBtn = document.getElementById('mic-btn');
+      
+      if (isRecording) {
+        micBtn.className = "kiosk-btn flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-red-600 text-white shadow-xl animate-pulse";
+        if (recognition) {
+          recognition.lang = AppState.langLocale;
+          try { recognition.start(); } catch(e) {}
+        }
+      } else {
+        micBtn.className = "kiosk-btn flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500 to-amber-600 text-white shadow-lg";
+        if (recognition) {
+          try { recognition.stop(); } catch(e) {}
+        }
+      }
+    }
+
+    // DETERMINISTIC RED FLAG ENGINE
+    function triggerEmergencyRedFlag() {
+      AppState.redFlagActive = true;
+      document.getElementById('red-flag-banner').classList.remove('hidden');
+      document.getElementById('header-emergency-pill').classList.remove('hidden');
+      document.getElementById('header-emergency-pill').classList.add('inline-flex');
+      
+      appendChatMessage('bot', `
+        <span class="text-red-700 font-bold">⚠️ आपातकालीन संकेत ट्रिगर (EMERGENCY OVERRIDE):</span><br>
+        आपके लक्षण आपातकालीन श्रेणी (Priority Red) में आते हैं। डॉक्टर डेस्क और इमरजेंसी रूम को तत्काल सूचित कर दिया गया है।<br>
+        <span class="text-xs text-red-600 font-semibold">Immediate routing to Emergency Casualty Room 1.</span>
+      `);
+      
+      playTTSPrompt("कृपया ध्यान दें। आपके लक्षणों के अनुसार आपको तुरंत इमरजेंसी वार्ड भेजा जा रहा है।", AppState.langLocale);
+    }
+
+    function triggerEmergencyRedFlagDemo() {
+      triggerEmergencyRedFlag();
+    }
+
+    // DOCUMENT SCANNER & OCR SIMULATION
+    function loadSampleDoc(type) {
+      const placeholder = document.getElementById('doc-placeholder-icon');
+      const preview = document.getElementById('doc-preview-content');
+      const laser = document.getElementById('scan-laser');
+      const badge = document.getElementById('doc-type-badge');
+
+      placeholder.classList.add('hidden');
+      laser.classList.remove('hidden');
+
+      setTimeout(() => {
+        laser.classList.add('hidden');
+        preview.classList.remove('hidden');
+
+        if (type === 'prescription') {
+          badge.innerText = "Handwritten Prescription (Vision-LLM)";
+          preview.innerHTML = `
+            <strong>Dr. M. K. Gupta, MD (Med)</strong><br>
+            Pt: Ramesh Kumar, 52/M<br>
+            Rx:<br>
+            1. Tab. Pantocid 40mg - 1 OD (Empty Stomach)<br>
+            2. Syp. Shankha Vati / Mahashankh - 2 tsp TDS<br>
+            3. Tab. Paracetamol 650mg - SOS<br>
+            <em>[Digitized with Confidence Index: 89.2%]</em>
+          `;
+        } else if (type === 'lab-report') {
+          badge.innerText = "Printed Lab Report (PaddleOCR)";
+          preview.innerHTML = `
+            <strong>LAL PATHLABS — BIOCHEMISTRY REPORT</strong><br>
+            HbA1c: <strong>8.4% (HIGH)</strong> [Ref: 4.0 - 5.6%]<br>
+            Fasting Blood Glucose: <strong>162 mg/dL (HIGH)</strong><br>
+            Serum Creatinine: 1.1 mg/dL (Normal)<br>
+            <em>[OCR Confidence: 99.4%]</em>
+          `;
+        } else {
+          badge.innerText = "AYUSH Discharge Summary";
+          preview.innerHTML = `
+            <strong>All India Institute of Ayurveda (AIIA)</strong><br>
+            Diagnosis: <strong>Amlapitta (Pitta Pradhana)</strong><br>
+            Advise: Avipattikar Churna 3g BD with Madhu<br>
+            Panchakarma: Virechana Planned<br>
+            <em>[OCR Confidence: 96.8%]</em>
+          `;
+        }
+      }, 700);
+    }
+
+    function correctLowConfidenceEntity() {
+      const card = document.getElementById('low-conf-card');
+      card.className = "rounded-xl border border-emerald-300 bg-emerald-50/50 p-3";
+      card.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-900">Tab. Mahashankha Vati 250mg (Confirmed by Patient)</span>
+          <span class="rounded bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">100% User Verified ✓</span>
+        </div>
+        <div class="text-[11px] text-slate-500 mt-1">Ayurvedic Digestive & Antacid Preparation · Corrected via Touch UI</div>
+      `;
+    }
+
+    function generateSummaryAndProceed() {
+      navigate('view-kiosk-ticket', 7);
+    }
+
+    // FHIR R4 BUNDLE GENERATION & JSON VIEWER
+    function generateFHIRBundle() {
+      return {
+        resourceType: "Bundle",
+        id: "byteforce-bundle-" + Date.now(),
+        meta: {
+          versionId: "1",
+          lastUpdated: new Date().toISOString(),
+          profile: ["https://nrces.in/ndhm/fhir/r4/StructureDefinition/ClinicalArtifactBundle"]
+        },
+        identifier: {
+          system: "https://abdm.gov.in/facilities/AIIA-ND-104",
+          value: "TOKEN-AY-042"
+        },
+        type: "document",
+        timestamp: new Date().toISOString(),
+        entry: [
+          {
+            fullUrl: "urn:uuid:patient-01",
+            resource: {
+              resourceType: "Patient",
+              id: "patient-01",
+              identifier: [
+                { system: "https://healthid.abdm.gov.in", value: AppState.patient.abhaId },
+                { system: "https://uidai.gov.in", value: AppState.patient.aadhaar }
+              ],
+              name: [{ text: AppState.patient.name }],
+              gender: AppState.patient.gender.toLowerCase(),
+              birthDate: "1974-05-12"
+            }
+          },
+          {
+            fullUrl: "urn:uuid:condition-01",
+            resource: {
+              resourceType: "Condition",
+              id: "condition-01",
+              clinicalStatus: { coding: [{ system: "http://terminology.hl7.org/CodeSystem/condition-clinical", code: "active" }] },
+              category: [{ coding: [{ system: "https://ayush.gov.in/namaste", code: AppState.diagnoses.namasteCode, display: AppState.diagnoses.namasteTerm }] }],
+              code: {
+                coding: [
+                  {
+                    system: "http://id.who.int/icd/release/11/mms",
+                    code: "TM2-GA-04.1",
+                    display: AppState.diagnoses.icd11Term
+                  },
+                  {
+                    system: "https://ayush.gov.in/namaste",
+                    code: AppState.diagnoses.namasteCode,
+                    display: AppState.diagnoses.namasteTerm
+                  }
+                ],
+                text: "Amlapitta with Pitta-Pradhana Agnimandya"
+              },
+              subject: { reference: "urn:uuid:patient-01" }
+            }
+          },
+          {
+            fullUrl: "urn:uuid:observation-prakriti",
+            resource: {
+              resourceType: "Observation",
+              id: "observation-prakriti",
+              status: "final",
+              code: {
+                coding: [{ system: "https://ayush.gov.in/dashavidha", code: "PRAKRITI-EVAL", display: "Dashavidha Pariksha - Deha Prakriti" }]
+              },
+              valueCodeableConcept: {
+                text: AppState.dashavidha.prakriti,
+                coding: [{ system: "https://ayush.gov.in/dosha", code: "PITTA-VATA", display: "Pitta-Vata Deha Prakriti" }]
+              }
+            }
+          },
+          {
+            fullUrl: "urn:uuid:consent-dpdp",
+            resource: {
+              resourceType: "Consent",
+              id: "consent-dpdp",
+              status: "active",
+              scope: { coding: [{ system: "http://terminology.hl7.org/CodeSystem/consentscope", code: "patient-privacy" }] },
+              category: [{ coding: [{ system: "https://abdm.gov.in/dpdp-act-2023", code: "AUDIO-VERIFIED", display: "Granular Audio Consent" }] }]
+            }
+          }
+        ]
+      };
+    }
+
+    function openFHIRModal() {
+      const bundle = generateFHIRBundle();
+      document.getElementById('fhir-json-content').innerText = JSON.stringify(bundle, null, 2);
+      document.getElementById('fhir-modal').classList.remove('hidden');
+    }
+
+    function closeFHIRModal() {
+      document.getElementById('fhir-modal').classList.add('hidden');
+    }
+
+    function pushToABDMSandbox() {
+      alert(`🎉 SUCCESS! Record Pushed to ABDM & AHMIS by Team ByteForce:\n\n• Transaction ID: ABDM-TXN-${Date.now()}\n• ABDM Care Context: AIIA-OPD-AY-042\n• ABHA ID: ${AppState.patient.abhaId}\n• Dual Diagnosis: ${AppState.diagnoses.namasteTerm} [${AppState.diagnoses.namasteCode}] / ${AppState.diagnoses.icd11Code}\n• Status: 201 Created in NHA Sandbox`);
+    }
+
+    // JUDGE KILLER DEMO CONTROLLER
+    function openJudgeDemoModal() {
+      document.getElementById('judge-modal').classList.remove('hidden');
+    }
+
+    function closeJudgeDemoModal() {
+      document.getElementById('judge-modal').classList.add('hidden');
+    }
+
+    function runDemoScenario(num) {
+      closeJudgeDemoModal();
+      if (num === 1) {
+        selectLanguage('hi', 'हिन्दी (Hindi)', 'hi-IN');
+        setClinicalMode('ayush');
+        loadSampleDoc('prescription');
+        navigate('view-interview', 5);
+      } else if (num === 2) {
+        navigate('view-interview', 5);
+        triggerEmergencyRedFlag();
+      } else if (num === 3) {
+        loadSampleDoc('lab-report');
+        navigate('view-ocr-scanner', 6);
+      }
+    }
+
+    // Initialize with default language (Hindi)
+    window.addEventListener('DOMContentLoaded', () => {
+      applyLanguage('hi');
+    });
+  </script>
+</body>
+</html>
