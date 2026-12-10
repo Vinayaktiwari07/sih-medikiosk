@@ -4,60 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MediKiosk by Team ByteForce — Ayushman Bharat Digital Health Mission (SIH 2026)</title>
+  <link rel="icon" href="data:,">
   
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Tailwind Configuration matching ABDM / AYUSH Design System -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            primary: {
-              50: '#f0f7ff',
-              100: '#e0effe',
-              200: '#bae0fd',
-              500: '#0052a3',
-              600: '#002B5B', // ABDM Deep Navy
-              700: '#001f44',
-              800: '#00142d',
-            },
-            saffron: {
-              light: '#ffe8cc',
-              DEFAULT: '#FF9933', // Ayushman Saffron
-              dark: '#cc7a29',
-              deep: '#995200'
-            },
-            ayush: {
-              50: '#f0fdf4',
-              100: '#dcfce7',
-              500: '#16a34a',
-              600: '#138808', // Indian Flag Green
-              700: '#15803d',
-              800: '#166534',
-            },
-            surface: '#f8fafc',
-            emergency: '#dc2626'
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
+  <!-- Tailwind CSS (local compiled bundle for offline/cert-safe rendering) -->
+  <link rel="stylesheet" href="tailwind.css">
 
   <style>
     /* High-contrast accessible design & smooth animations */
-    body { font-family: system-ui, -apple-system, sans-serif; background-color: #f8fafc; }
+    body { 
+      font-family: system-ui, -apple-system, sans-serif; 
+      background: #f8fafc url('bg.png') no-repeat center top / cover fixed !important;
+      min-height: 100vh;
+    }
     
     .tricolor-strip { display: flex; height: 6px; width: 100%; position: fixed; top: 0; left: 0; z-index: 100; }
     .tricolor-saffron { flex: 1; background-color: #FF9933; }
     .tricolor-white { flex: 1; background-color: #FFFFFF; }
     .tricolor-green { flex: 1; background-color: #138808; }
     
-    .ab-gradient-bg { background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 50%, #f4fbf7 100%); }
+    .ab-gradient-bg { 
+      background: transparent !important; 
+    }
     .card-gradient { background: linear-gradient(135deg, #002B5B 0%, #0c4a80 55%, #0077b6 100%); }
     .ayush-gradient { background: linear-gradient(135deg, #064e3b 0%, #047857 50%, #059669 100%); }
     .banner-gradient { background: linear-gradient(90deg, #002B5B 0%, #0b5394 50%, #002B5B 100%); }
@@ -72,7 +39,7 @@
     }
     
     .govt-card {
-      background-color: white; border: 1.5px solid #e2e8f0; border-radius: 1rem;
+      background-color: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px); border: 1.5px solid #e2e8f0; border-radius: 1rem;
       box-shadow: 0 2px 4px rgba(0,0,0,0.04); transition: all 0.2s ease; cursor: pointer;
     }
     .govt-card:hover {
@@ -84,7 +51,7 @@
     }
 
     .ayush-card {
-      background-color: white; border: 1.5px solid #dcfce7; border-radius: 1rem;
+      background-color: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px); border: 1.5px solid #dcfce7; border-radius: 1rem;
       transition: all 0.2s ease; cursor: pointer;
     }
     .ayush-card:hover, .ayush-card.selected {
@@ -128,7 +95,7 @@
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
   </style>
 </head>
-<body class="flex min-h-screen flex-col bg-surface ab-gradient-bg text-slate-800 antialiased selection:bg-orange-100 selection:text-orange-900">
+<body class="flex min-h-screen flex-col text-slate-800 antialiased selection:bg-orange-100 selection:text-orange-900">
 
   <!-- Tricolor Top Bar -->
   <div class="tricolor-strip" aria-hidden="true">
@@ -292,7 +259,7 @@
 
       <!-- Live Core Architecture Metrics -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mb-10 text-left">
-        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <div class="bg-white/85 backdrop-blur-md p-4 rounded-xl border border-slate-200/80 shadow-sm">
           <div class="flex items-center justify-between mb-1">
             <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">ASR / Voice</span>
             <span class="rounded bg-orange-100 px-1.5 py-0.5 text-[10px] font-bold text-orange-800">BHASHINI</span>
@@ -301,7 +268,7 @@
           <div class="text-xs text-slate-500 font-medium">8 Native Indian Languages</div>
         </div>
 
-        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <div class="bg-white/85 backdrop-blur-md p-4 rounded-xl border border-slate-200/80 shadow-sm">
           <div class="flex items-center justify-between mb-1">
             <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Ayurveda Depth</span>
             <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800">AHMIS Ready</span>
@@ -310,7 +277,7 @@
           <div class="text-xs text-slate-500 font-medium">Dashavidha Pariksha & Prakriti/Agni</div>
         </div>
 
-        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <div class="bg-white/85 backdrop-blur-md p-4 rounded-xl border border-slate-200/80 shadow-sm">
           <div class="flex items-center justify-between mb-1">
             <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Dual Coding</span>
             <span class="rounded bg-blue-100 px-1.5 py-0.5 text-[10px] font-bold text-blue-800">WHO / MoA</span>
@@ -319,7 +286,7 @@
           <div class="text-xs text-slate-500 font-medium">Mapped to NAMASTE AYUSH terms</div>
         </div>
 
-        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <div class="bg-white/85 backdrop-blur-md p-4 rounded-xl border border-slate-200/80 shadow-sm">
           <div class="flex items-center justify-between mb-1">
             <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Built By</span>
             <span class="rounded bg-indigo-100 px-1.5 py-0.5 text-[10px] font-bold text-indigo-800">SIH 2026</span>
@@ -345,7 +312,7 @@
       <!-- Audio Guidance Banner -->
       <div class="mb-6 flex items-center justify-between rounded-xl border border-blue-200 bg-blue-50/80 p-4">
         <div class="flex items-center gap-3">
-          <button onclick="playTTSPrompt('कृपया अपनी भाषा चुनें। आप बोलकर या स्क्रीन को छूकर उत्तर दे सकते हैं।', 'hi-IN')" class="flex h-10 w-10 items-center justify-center rounded-full bg-primary-600 text-white shadow hover:bg-primary-700">
+          <button onclick="playLanguageScreenGuide()" class="flex h-10 w-10 items-center justify-center rounded-full bg-primary-600 text-white shadow hover:bg-primary-700" title="Click to hear language guide">
             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
           </button>
           <div>
@@ -676,11 +643,12 @@
             <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z"/></svg>
           </div>
           <div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
               <h3 class="text-lg font-black text-slate-900" id="interview-doctor-name">Dr. Arvind Sharma (AIIA)</h3>
               <span id="interview-mode-tag" class="rounded bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-800">AYUSH Dashavidha Active</span>
+              <span id="interview-gemini-tag" class="rounded bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-2 py-0.5 text-[11px] font-bold shadow-xs">✨ Gemini 3.7 AI Intake</span>
             </div>
-            <div class="text-xs text-slate-500">Patient: <strong id="interview-patient-name">Ramesh Kumar (52/M)</strong> · ABHA: <span class="font-mono" id="interview-abha-display">91-4820-9182-3910</span></div>
+            <div class="text-xs text-slate-500 mt-0.5">Patient: <strong id="interview-patient-name">Ramesh Kumar (52/M)</strong> · ABHA: <span class="font-mono" id="interview-abha-display">91-4820-9182-3910</span></div>
           </div>
         </div>
 
@@ -699,11 +667,11 @@
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h4 class="text-base font-black text-red-900" id="red-flag-heading">EMERGENCY RED-FLAG DETECTED (Deterministic Rule #EF-04)</h4>
+              <h4 class="text-base font-black text-red-900" id="red-flag-heading">EMERGENCY RED-FLAG DETECTED (Gemini AI & Safety Engine)</h4>
               <span class="rounded bg-red-600 px-2 py-0.5 text-[10px] font-bold text-white uppercase">Critical Triage</span>
             </div>
             <p class="text-xs text-red-800 mt-1" id="red-flag-body">
-              Patient reported: <strong>"Severe Central Chest Pain + Dyspnea radiating to Left Arm"</strong>. Hard-coded safety override triggered independent of LLM. Hospital casualty team alerted.
+              Patient reported acute severe symptoms requiring immediate intervention. Hospital casualty team alerted.
             </p>
           </div>
         </div>
@@ -720,7 +688,7 @@
             <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-600 text-white text-xs font-bold">AI</div>
             <div class="rounded-2xl rounded-tl-none bg-slate-100 p-4 max-w-[85%]">
               <div class="flex items-center justify-between gap-4 mb-1">
-                <span class="text-[11px] font-bold text-primary-700">MediKiosk Clinical Agent (Bhashini TTS)</span>
+                <span class="text-[11px] font-bold text-primary-700">MediKiosk Clinical Agent (Gemini 3.7 + Bhashini)</span>
                 <button onclick="speakLastBotMessage()" class="text-slate-400 hover:text-primary-600">
                   <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                 </button>
@@ -737,7 +705,10 @@
         <div class="p-4 bg-slate-50 border-t border-slate-200">
           <div class="text-xs font-bold text-slate-500 mb-2.5 flex items-center justify-between">
             <span id="quick-tap-label">👆 Tap Quick Response (or speak below):</span>
-            <span class="text-primary-600 font-semibold text-[11px]">SOCRATES & Dashavidha Adaptive Branching</span>
+            <span class="text-primary-600 font-semibold text-[11px] flex items-center gap-1">
+              <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>Gemini 3.7 Adaptive Follow-ups</span>
+            </span>
           </div>
           
           <!-- Dynamic Quick Buttons Container -->
@@ -774,46 +745,64 @@
          VIEW 7: MULTI-ENGINE MEDICAL DOCUMENT OCR WITH CONFIDENCE SCORING
          ========================================================================= -->
     <section id="view-ocr-scanner" class="view-section w-full max-w-5xl mx-auto">
-      <div class="text-center mb-6">
+      <div class="text-center mb-5">
         <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800" id="ocr-step-badge">Step 6 of 7 · Document Intelligence</span>
         <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1" id="ocr-main-title">Medical Document OCR & Timeline Digitizer</h2>
-        <p class="text-xs sm:text-sm text-slate-500" id="ocr-main-subtitle">Hybrid routing: Printed text $\rightarrow$ PaddleOCR, Handwritten $\rightarrow$ Vision-LLM + Human-in-the-loop validation</p>
+        <p class="text-xs sm:text-sm text-slate-500" id="ocr-main-subtitle">Open-Source Hybrid Pipeline: PaddleOCR v4 (Printed/Tables) + TrOCR / GOT-OCR 2.0 (Handwritten Rx)</p>
       </div>
 
-      <!-- Presets to Simulate Real Documents -->
-      <div class="mb-6 flex flex-wrap items-center justify-center gap-2">
-        <span class="text-xs font-bold text-slate-600 mr-2" id="ocr-samples-label">📄 Load Sample Scans:</span>
-        <button onclick="loadSampleDoc('prescription')" class="kiosk-btn rounded-xl bg-white border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-700 hover:border-primary-600 hover:bg-blue-50 shadow-sm" id="sample-rx-btn">
-          💊 Handwritten OPD Prescription
+      <!-- Document Upload & Quick Preset Action Bar -->
+      <div class="mb-5 flex flex-wrap items-center justify-center gap-2.5">
+        <input type="file" id="ocr-file-input" accept="image/*" class="hidden" onchange="handleOCRFileUpload(event)">
+        <button onclick="document.getElementById('ocr-file-input').click()" class="kiosk-btn rounded-xl bg-primary-600 hover:bg-primary-700 text-white px-4 py-2.5 text-xs font-bold shadow-md flex items-center gap-2 transition transform active:scale-95">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span>📁 Upload Prescription / Lab Photo</span>
         </button>
-        <button onclick="loadSampleDoc('lab-report')" class="kiosk-btn rounded-xl bg-white border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-700 hover:border-primary-600 hover:bg-blue-50 shadow-sm" id="sample-lab-btn">
-          🧪 Blood Chemistry / Lipid Lab Report
+
+        <!-- Presets for Fast Simulation -->
+        <span class="text-xs font-bold text-slate-400 mx-1">|</span>
+        <span class="text-xs font-bold text-slate-500" id="ocr-samples-label">📄 Quick Demo Scans:</span>
+        <button onclick="loadSampleDoc('prescription')" class="kiosk-btn rounded-xl bg-white border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700 hover:border-primary-600 hover:bg-blue-50 shadow-sm transition" id="sample-rx-btn">
+          💊 Demo Handwritten Rx
         </button>
-        <button onclick="loadSampleDoc('ayush-summary')" class="kiosk-btn rounded-xl bg-white border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-700 hover:border-primary-600 hover:bg-blue-50 shadow-sm" id="sample-ayush-btn">
-          🌿 Ayurvedic Discharge Summary
+        <button onclick="loadSampleDoc('lab-report')" class="kiosk-btn rounded-xl bg-white border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700 hover:border-primary-600 hover:bg-blue-50 shadow-sm transition" id="sample-lab-btn">
+          🧪 Demo Lab Report
+        </button>
+        <button onclick="loadSampleDoc('ayush-summary')" class="kiosk-btn rounded-xl bg-white border border-slate-300 px-3 py-2 text-xs font-bold text-slate-700 hover:border-primary-600 hover:bg-blue-50 shadow-sm transition" id="sample-ayush-btn">
+          🌿 Demo AYUSH Summary
         </button>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
         
-        <!-- Left: Document Preview & Hybrid Routing Engine Stats -->
+        <!-- Left: Upload Box & Document Preview Feed -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
           <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider" id="ocr-scanner-heading">Document Scanner Feed</span>
-            <span id="doc-type-badge" class="rounded bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-primary-700">Handwritten Prescription</span>
+            <span class="text-xs font-bold text-slate-600 uppercase tracking-wider" id="ocr-scanner-heading">Document Viewer & Scanner Feed</span>
+            <span id="doc-type-badge" class="rounded bg-blue-100 px-2.5 py-0.5 text-[11px] font-bold text-primary-700">Ready for Document Upload</span>
           </div>
 
-          <!-- Simulated Camera / Scan Box -->
-          <div class="relative flex-1 min-h-[260px] rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 flex flex-col items-center justify-center p-4 text-center overflow-hidden">
-            <div id="scan-laser" class="hidden absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-emerald-500 to-transparent animate-pulse"></div>
+          <!-- Document Upload & Drop Area -->
+          <div id="ocr-dropzone" onclick="document.getElementById('ocr-file-input').click()" class="relative flex-1 min-h-[290px] rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 hover:bg-blue-50/40 hover:border-primary-400 cursor-pointer flex flex-col items-center justify-center p-4 text-center overflow-hidden transition">
             
-            <div id="doc-placeholder-icon">
-              <svg class="h-16 w-16 text-slate-400 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-              <div class="text-xs font-bold text-slate-600" id="doc-placeholder-text">Scan or Upload Prescription / Lab Slip</div>
-              <div class="text-[11px] text-slate-400 mt-0.5">High-speed desk scanner or integrated kiosk camera</div>
+            <!-- Scanning Laser Line -->
+            <div id="scan-laser" class="hidden absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-transparent via-emerald-400 to-transparent shadow-[0_0_12px_#10b981] z-20"></div>
+
+            <!-- Uploaded / Preset Image Preview -->
+            <img id="ocr-captured-preview" class="hidden max-h-[260px] max-w-full rounded-lg object-contain border border-slate-200 shadow-md z-10" alt="Scanned Document" />
+
+            <!-- Default Placeholder Box -->
+            <div id="doc-placeholder-icon" class="flex flex-col items-center justify-center p-6 text-slate-400">
+              <svg class="h-16 w-16 text-primary-500 mb-3 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+              <div class="text-sm font-black text-slate-800" id="doc-placeholder-text">Click to Upload Prescription or Lab Report</div>
+              <div class="text-xs text-slate-500 mt-1">Supports JPG, PNG, WEBP — Doctor handwriting, printed lab values & AYUSH slips</div>
+              <div class="mt-4 px-3.5 py-1.5 bg-primary-50 text-primary-700 border border-primary-200 rounded-lg text-xs font-bold">
+                📁 Browse File from Device
+              </div>
             </div>
 
-            <div id="doc-preview-content" class="hidden w-full text-left font-mono text-[11px] bg-amber-50/70 p-3 rounded-lg border border-amber-200 text-slate-800">
+            <!-- OCR Plaintext / Digitized Transcript Box -->
+            <div id="doc-preview-content" class="hidden w-full text-left font-mono text-[11px] bg-slate-900 p-3 rounded-lg border border-slate-700 text-emerald-300 overflow-y-auto max-h-[130px] mt-2 z-10 text-left">
               <!-- Rendered via JS -->
             </div>
           </div>
@@ -821,10 +810,10 @@
           <!-- Hybrid OCR Routing Info -->
           <div class="mt-4 rounded-xl bg-slate-50 p-3 border border-slate-200 text-xs space-y-1">
             <div class="flex justify-between font-bold">
-              <span>Routing Pipeline:</span>
-              <span class="text-primary-600">Dual-Engine (Frontiers 2026 Spec)</span>
+              <span>Open-Source OCR Ensemble:</span>
+              <span class="text-primary-600" id="ocr-active-engine-badge">PaddleOCR v4 + TrOCR</span>
             </div>
-            <div class="text-slate-500 text-[11px]">Printed blocks $\rightarrow$ PaddleOCR (98.4% Acc) · Handwritten notes $\rightarrow$ Vision-LLM (84.1% Acc)</div>
+            <div class="text-slate-500 text-[11px]">Printed blocks & tables $\rightarrow$ PaddleOCR · Cursive handwriting $\rightarrow$ TrOCR / GOT-OCR 2.0</div>
           </div>
         </div>
 
@@ -832,13 +821,13 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
           <div class="flex items-center justify-between mb-3">
             <span class="text-xs font-bold text-slate-500 uppercase tracking-wider" id="ocr-entities-heading">Extracted Clinical Entities</span>
-            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Honest Confidence Scoring</span>
+            <span id="ocr-overall-conf-badge" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Honest Confidence Scoring</span>
           </div>
 
-          <!-- Entity Extraction List -->
-          <div id="extracted-entities-list" class="space-y-3 flex-1 overflow-y-auto max-h-[300px]">
+          <!-- Entity Extraction List Container -->
+          <div id="extracted-entities-list" class="space-y-3 flex-1 overflow-y-auto max-h-[320px] pr-1">
             
-            <!-- Item 1: High Confidence -->
+            <!-- Default Placeholder Cards -->
             <div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-3">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-slate-900">Tab. Pantocid 40mg (OD before breakfast)</span>
@@ -847,19 +836,17 @@
               <div class="text-[11px] text-slate-500 mt-1">Class: Proton Pump Inhibitor · Indication: Hyperacidity / GERD</div>
             </div>
 
-            <!-- Item 2: Low Confidence (Human-in-the-loop Correction Needed) -->
             <div class="rounded-xl border-2 border-amber-400 bg-amber-50/70 p-3" id="low-conf-card">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-slate-900">Syp. Shankh Bhasma / <span class="bg-amber-200 px-1 rounded">Mahashankh Vati</span> 250mg</span>
-                <span class="rounded bg-amber-200 px-2 py-0.5 text-[10px] font-bold text-amber-900">62% Low Conf ⚠️</span>
+                <span class="text-xs font-bold text-slate-900" id="low-conf-title">Syp. Shankh Bhasma / <span class="bg-amber-200 px-1 rounded">Mahashankh Vati</span> 250mg</span>
+                <span class="rounded bg-amber-200 px-2 py-0.5 text-[10px] font-bold text-amber-900" id="low-conf-badge">62% Low Conf ⚠️</span>
               </div>
-              <div class="text-[11px] text-amber-900 mt-1 font-semibold">⚠️ Handwriting ambiguous between Shankha Vati vs Mahashankha Vati.</div>
+              <div class="text-[11px] text-amber-900 mt-1 font-semibold" id="low-conf-note">⚠️ Handwriting ambiguous between Shankha Vati vs Mahashankha Vati.</div>
               <button onclick="correctLowConfidenceEntity()" class="mt-2 text-xs font-bold text-primary-700 bg-white border border-primary-300 rounded px-2.5 py-1 hover:bg-primary-50 shadow-sm" id="ocr-correct-btn">
                 👆 Tap to Confirm / Correct Dosage
               </button>
             </div>
 
-            <!-- Item 3: Abnormal Lab Value Flagged -->
             <div class="rounded-xl border border-red-300 bg-red-50/50 p-3">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-red-900">HbA1c (Glycated Hemoglobin): 8.4%</span>
@@ -1004,19 +991,19 @@
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                 <div class="bg-slate-50 p-2 rounded-lg border border-slate-200">
                   <span class="text-slate-400 font-bold block text-[10px]">SITE</span>
-                  <span class="font-semibold text-slate-800">Epigastric / Retro-sternal</span>
+                  <span id="emr-socrates-site" class="font-semibold text-slate-800">Epigastric / Retro-sternal</span>
                 </div>
                 <div class="bg-slate-50 p-2 rounded-lg border border-slate-200">
                   <span class="text-slate-400 font-bold block text-[10px]">ONSET</span>
-                  <span class="font-semibold text-slate-800">3 Weeks ago (Gradual)</span>
+                  <span id="emr-socrates-onset" class="font-semibold text-slate-800">3 Weeks ago (Gradual)</span>
                 </div>
                 <div class="bg-slate-50 p-2 rounded-lg border border-slate-200">
                   <span class="text-slate-400 font-bold block text-[10px]">CHARACTER</span>
-                  <span class="font-semibold text-slate-800">Burning (Daha) & Sour Belching</span>
+                  <span id="emr-socrates-character" class="font-semibold text-slate-800">Burning (Daha) & Sour Belching</span>
                 </div>
                 <div class="bg-slate-50 p-2 rounded-lg border border-slate-200">
                   <span class="text-slate-400 font-bold block text-[10px]">SEVERITY</span>
-                  <span class="font-semibold text-red-600">6 / 10 (Wong-Baker Scale)</span>
+                  <span id="emr-socrates-severity" class="font-semibold text-red-600">6 / 10 (Wong-Baker Scale)</span>
                 </div>
               </div>
             </div>
@@ -1029,7 +1016,7 @@
                 <span class="text-xl">🌿</span>
                 <div>
                   <h3 class="text-sm font-black text-emerald-900 uppercase tracking-wider">Ayurvedic Dashavidha Pariksha (10-Fold Assessment)</h3>
-                  <span class="text-[11px] text-emerald-700">Patient-elicited via Bhashini voice conversation · Validated against Charaka Samhita</span>
+                  <span class="text-[11px] text-emerald-700">Patient-elicited via Gemini 3.7 AI & Bhashini conversation · Validated against Charaka Samhita</span>
                 </div>
               </div>
               <span class="rounded bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5">AHMIS Mapped</span>
@@ -1040,14 +1027,14 @@
               <!-- 1. Prakriti -->
               <div class="bg-white p-3 rounded-xl border border-emerald-200 shadow-xs">
                 <span class="text-[10px] font-bold text-emerald-800 uppercase block">1. Prakriti (Constitution)</span>
-                <span class="font-bold text-slate-900 text-sm">Pitta-Vata</span>
+                <span id="emr-dash-prakriti" class="font-bold text-slate-900 text-sm">Pitta-Vata</span>
                 <div class="text-[10px] text-slate-500">Moderate body frame, heat intolerance</div>
               </div>
 
               <!-- 2. Vikriti -->
               <div class="bg-white p-3 rounded-xl border border-emerald-200 shadow-xs">
                 <span class="text-[10px] font-bold text-emerald-800 uppercase block">2. Vikriti (Current Morbidity)</span>
-                <span class="font-bold text-red-600 text-sm">Pitta Pradhana</span>
+                <span id="emr-dash-vikriti" class="font-bold text-red-600 text-sm">Pitta Pradhana</span>
                 <div class="text-[10px] text-slate-500">Aggravated Ushna/Tikshna Guna</div>
               </div>
 
@@ -1068,14 +1055,14 @@
               <!-- 5. Agni / Ahara Shakti -->
               <div class="bg-white p-3 rounded-xl border border-emerald-200 shadow-xs">
                 <span class="text-[10px] font-bold text-emerald-800 uppercase block">5. Ahara Shakti (Agni)</span>
-                <span class="font-bold text-orange-600 text-sm">Tikshnagni (Hyper-acid)</span>
+                <span id="emr-dash-agni" class="font-bold text-orange-600 text-sm">Tikshnagni (Hyper-acid)</span>
                 <div class="text-[10px] text-slate-500">Frequent hunger with acid burn</div>
               </div>
 
               <!-- 6. Koshtha & Satmya -->
               <div class="bg-white p-3 rounded-xl border border-emerald-200 shadow-xs">
                 <span class="text-[10px] font-bold text-emerald-800 uppercase block">6. Koshtha (Bowel Habit)</span>
-                <span class="font-bold text-slate-900 text-sm">Mridu Koshtha</span>
+                <span id="emr-dash-koshtha" class="font-bold text-slate-900 text-sm">Mridu Koshtha</span>
                 <div class="text-[10px] text-slate-500">Sensitive to milk / spicy foods</div>
               </div>
 
@@ -1084,7 +1071,7 @@
             <!-- Ahara-Vihara Lifestyle Notes -->
             <div class="bg-white p-3 rounded-xl border border-emerald-200 text-xs">
               <span class="font-bold text-emerald-900 block mb-1">Ahara & Vihara (Dietary & Lifestyle Etiology):</span>
-              <p class="text-slate-700 text-[11px]">
+              <p id="emr-ahara-vihara" class="text-slate-700 text-[11px]">
                 High intake of <em>Katu</em> (pungent) and <em>Amla</em> (sour) food, irregular meal timings, high work stress (Sattva: Madhyama), late-night sleeping pattern (Ratri Jagarana).
               </p>
             </div>
@@ -1103,15 +1090,15 @@
               <!-- NAMASTE AYUSH Code -->
               <div class="p-3 bg-blue-50/60 rounded-xl border border-blue-200">
                 <span class="text-[10px] font-bold text-primary-700 uppercase block">National AYUSH Morbidity (NAMASTE)</span>
-                <div class="font-bold text-slate-900 mt-1">Amlapitta (Vidagdha-Jeerna)</div>
-                <div class="font-mono text-xs font-black text-primary-600 mt-0.5">Code: AYU-DIS-0142</div>
+                <div id="emr-namaste-term" class="font-bold text-slate-900 mt-1">Amlapitta (Vidagdha-Jeerna)</div>
+                <div id="emr-namaste-code" class="font-mono text-xs font-black text-primary-600 mt-0.5">Code: AYU-DIS-0142</div>
               </div>
 
               <!-- ICD-11 TM2 Code -->
               <div class="p-3 bg-emerald-50/60 rounded-xl border border-emerald-200">
                 <span class="text-[10px] font-bold text-emerald-800 uppercase block">WHO ICD-11 Traditional Medicine (TM2)</span>
-                <div class="font-bold text-slate-900 mt-1">Gastric Heat Pattern / Dyspepsia</div>
-                <div class="font-mono text-xs font-black text-emerald-700 mt-0.5">Code: TM2-GA-04.1 (MD90.0)</div>
+                <div id="emr-icd11-term" class="font-bold text-slate-900 mt-1">Gastric Heat Pattern / Dyspepsia</div>
+                <div id="emr-icd11-code" class="font-mono text-xs font-black text-emerald-700 mt-0.5">Code: TM2-GA-04.1 (MD90.0)</div>
               </div>
             </div>
           </div>
@@ -1291,13 +1278,24 @@
        MULTILINGUAL DICTIONARY & JAVASCRIPT ARCHITECTURE ENGINE
        ========================================================================= -->
   <script>
-    // 8-LANGUAGE DICTIONARY (BHASHINI SPECIFICATION)
+    // 8-LANGUAGE DICTIONARY (BHASHINI MULTILINGUAL SPECIFICATION)
     const i18n = {
       hi: {
         locale: 'hi-IN',
         name: 'हिन्दी (Hindi)',
-        welcomeAudio: 'नमस्ते! मेडिकियोस्क में आपका स्वागत है। कृपया डिजिटल सहमति दें।',
+        speakerBtn: '🔊 सुनें (Hindi)',
+        welcomeAudio: 'नमस्ते! बाइटफ़ोर्स मेडिकियोस्क में आपका स्वागत है। कृपया डिजिटल सहमति दें।',
         steps: ['भाषा', 'सहमति', 'आभा पहचान', 'विभाग', 'साक्षात्कार', 'दस्तावेज़', 'टोकन पर्ची'],
+        guides: {
+          landing: 'आयुष्मान भारत डिजिटल हेल्थ मिशन कियोस्क में आपका स्वागत है। शुरू करने के लिए वॉक-अप कियोस्क बटन दबाएं।',
+          language: 'कृपया अपनी सहज भाषा चुनें। आप बोलकर या स्क्रीन को छूकर उत्तर दे सकते हैं।',
+          consent: 'डिजिटल व्यक्तिगत डेटा संरक्षण अधिनियम 2023 के तहत, आपकी मेडिकल बातचीत और पर्चियों का उपयोग केवल डॉक्टर के लिए केस समरी और आभा रिकॉर्ड तैयार करने हेतु किया जाएगा।',
+          auth: 'कृपया अपना 12-अंकीय आधार नंबर दर्ज करें या अपना मौजूदा 14-अंकीय आभा आईडी चुनें।',
+          dept: 'कृपया अपनी पसंद का क्लिनिकल ओपीडी विभाग चुनें। आयुर्वेद या एलोपैथी का चयन करें।',
+          interview: 'नमस्ते रमेश जी! आज आपको क्या मुख्य परेशानी हो रही है?',
+          ocr: 'कृपया अपनी पुरानी डॉक्टर की पर्ची या लैब रिपोर्ट स्कैनर पर रखें।',
+          ticket: 'आपकी ओपीडी टोकन पर्ची तैयार है। कृपया पर्ची लें और डॉक्टर कक्ष के बाहर प्रतीक्षा करें।'
+        },
         consent: {
           tag: 'डिजिटल व्यक्तिगत डेटा संरक्षण (DPDP) अधिनियम 2023',
           title: 'रोगी डेटा गोपनीयता एवं सहमति पत्र',
@@ -1364,11 +1362,39 @@
           nextBtn: 'पुरानी पर्चियां स्कैन करें →',
           testRedFlag: '🚨 आपातकालीन रेड-फ्लैग टेस्ट',
           options: [
+            { text: '🌡️ बुखार और बदन दर्द (Fever / Jvara)', code: 'Jvara', prakriti: 'Pitta-Vata' },
             { text: '🔥 पेट में जलन और खट्टी डकार (Acidity / Burning)', code: 'Amlapitta', prakriti: 'Pitta' },
             { text: '🦴 जोड़ों में दर्द व सूजन (Joint Pain / Stiffness)', code: 'Sandhigata Vata', prakriti: 'Vata' },
             { text: '🫁 खांसी और सांस फूलना (Cough & Breathlessness)', code: 'Kasa / Shwasa', prakriti: 'Kapha' },
             { text: '⚡ कमर और रीढ़ में दर्द (Back Pain / Kati Shoola)', code: 'Katisula', prakriti: 'Vata' }
-          ]
+          ],
+          followups: [
+            {
+              botText: 'आयुष दशविध परीक्षा: आपकी भूख (Agni) और पेट साफ होने (Koshtha) की स्थिति क्या है?',
+              botAudio: 'आपकी भूख और पेट साफ होने की स्थिति क्या है?',
+              options: [
+                { text: 'तीक्ष्णाग्नि: तेज भूख लगती है, गर्म तासीर से पेट में दाह होती है', code: 'Tikshnagni', prakriti: 'Pitta' },
+                { text: 'विषमाग्नि: कभी भूख लगती है, कभी बिल्कुल नहीं (गैस/कब्ज)', code: 'Vishamagni', prakriti: 'Vata' },
+                { text: 'मन्दाग्नि: भारीपन, खाना पचने में बहुत देर लगना', code: 'Mandagni', prakriti: 'Kapha' }
+              ]
+            },
+            {
+              botText: 'क्या आपको सीने में तेज दर्द, सांस फूलने या बाएं हाथ में भारीपन जैसी कोई और तकलीफ है?',
+              botAudio: 'क्या आपको सीने में तेज दर्द या सांस फूलने की समस्या है?',
+              options: [
+                { text: 'नहीं, सिर्फ पेट के ऊपरी हिस्से में जलन और गैस है (सामान्य)', code: 'Normal-Triage', prakriti: 'Safe' },
+                { text: '🚨 हां! सीने में भारी दबाव और सांस फूल रही है! (आपातकालीन)', code: 'Emergency-ChestPain', prakriti: 'Emergency' }
+              ]
+            }
+          ],
+          done: {
+            text: 'धन्यवाद रमेश जी! आपका क्लिनिकल केस तैयार हो गया है। कृपया अपनी पुरानी पर्चियां स्कैन करें।',
+            audio: 'धन्यवाद रमेश जी! आपका क्लिनिकल केस तैयार हो गया है। कृपया अपनी पुरानी पर्चियां स्कैन करें।'
+          },
+          redFlag: {
+            text: '<span class="text-red-700 font-bold">⚠️ आपातकालीन संकेत ट्रिगर (EMERGENCY OVERRIDE):</span><br>आपके लक्षण आपातकालीन श्रेणी (Priority Red) में आते हैं। डॉक्टर डेस्क और इमरजेंसी रूम को तत्काल सूचित कर दिया गया है।<br><span class="text-xs text-red-600 font-semibold">Immediate routing to Emergency Casualty Room 1.</span>',
+            audio: 'कृपया ध्यान दें। आपके लक्षणों के अनुसार आपको तुरंत इमरजेंसी वार्ड भेजा जा रहा है।'
+          }
         },
         ocr: {
           badge: 'चरण 6 / 7 · दस्तावेज़ बुद्धिमत्ता',
@@ -1400,8 +1426,19 @@
       en: {
         locale: 'en-IN',
         name: 'English',
+        speakerBtn: '🔊 Listen (English)',
         welcomeAudio: 'Welcome to MediKiosk by Team ByteForce. Please provide digital consent to begin.',
         steps: ['Language', 'Consent', 'ABHA Auth', 'Department', 'Interview', 'Doc OCR', 'Token Slip'],
+        guides: {
+          landing: 'Welcome to the Ayushman Bharat Digital Health Kiosk by Team ByteForce. Tap start kiosk to begin.',
+          language: 'Please choose your preferred language. You can speak or tap on the screen.',
+          consent: 'Under the Digital Personal Data Protection Act 2023, your medical conversation and scanned documents will solely be used to draft a clinical summary for your consulting doctor.',
+          auth: 'Please enter your 12-digit Aadhaar number or select your existing 14-digit ABHA ID.',
+          dept: 'Please select your preferred OPD department. Choose between Ayurveda or Allopathy.',
+          interview: 'Hello Ramesh ji! What is the main symptom or health concern bringing you to the hospital today?',
+          ocr: 'Please place your past medical prescription or lab report on the scanner feed.',
+          ticket: 'Your OPD queue token slip is generated. Please take your slip and proceed to the doctor room.'
+        },
         consent: {
           tag: 'Digital Personal Data Protection (DPDP) Act 2023',
           title: 'Patient Data Consent & Privacy Notice',
@@ -1468,11 +1505,39 @@
           nextBtn: 'Scan Prior Docs →',
           testRedFlag: '🚨 Test Red-Flag Trigger',
           options: [
+            { text: '🌡️ Fever, chills & body ache (Jvara)', code: 'Jvara', prakriti: 'Pitta-Vata' },
             { text: '🔥 Stomach burning & acid regurgitation (Amlapitta)', code: 'Amlapitta', prakriti: 'Pitta' },
             { text: '🦴 Joint pain & morning stiffness (Sandhigata Vata)', code: 'Sandhigata Vata', prakriti: 'Vata' },
             { text: '🫁 Chronic cough & breathlessness (Kasa/Shwasa)', code: 'Kasa / Shwasa', prakriti: 'Kapha' },
             { text: '⚡ Lower back pain & stiffness (Kati Shoola)', code: 'Katisula', prakriti: 'Vata' }
-          ]
+          ],
+          followups: [
+            {
+              botText: 'AYUSH Dashavidha Pariksha: How is your digestive appetite (Agni) and bowel movement (Koshtha)?',
+              botAudio: 'How is your appetite and digestion status?',
+              options: [
+                { text: '🔥 Tikshnagni: Strong appetite with hyperacidity and stomach burn', code: 'Tikshnagni', prakriti: 'Pitta' },
+                { text: '💨 Vishamagni: Variable appetite, gas, bloating and constipation', code: 'Vishamagni', prakriti: 'Vata' },
+                { text: '🐢 Mandagni: Sluggish digestion, heaviness after meals', code: 'Mandagni', prakriti: 'Kapha' }
+              ]
+            },
+            {
+              botText: 'Do you have severe chest pain, shortness of breath, or heaviness radiating to your left arm?',
+              botAudio: 'Do you experience any chest pain or difficulty breathing?',
+              options: [
+                { text: 'No, only stomach burning and mild acidity (Normal Triage)', code: 'Normal-Triage', prakriti: 'Safe' },
+                { text: '🚨 Yes! Severe chest pressure and breathlessness! (Emergency Trigger)', code: 'Emergency-ChestPain', prakriti: 'Emergency' }
+              ]
+            }
+          ],
+          done: {
+            text: 'Thank you Ramesh ji! Your clinical case summary is prepared. Please proceed to scan your previous prescriptions.',
+            audio: 'Thank you Ramesh ji! Your clinical case draft is prepared. Please scan your past medical records.'
+          },
+          redFlag: {
+            text: '<span class="text-red-700 font-bold">⚠️ EMERGENCY RED-FLAG OVERRIDE:</span><br>Your symptoms indicate an acute cardiac/respiratory emergency. Doctor desk and casualty have been alerted immediately.<br><span class="text-xs text-red-600 font-semibold">Immediate routing to Emergency Casualty Room 1.</span>',
+            audio: 'Attention please. Based on your symptoms, you are being routed immediately to the Emergency Casualty Room.'
+          }
         },
         ocr: {
           badge: 'Step 6 of 7 · Document Intelligence',
@@ -1504,8 +1569,19 @@
       bn: {
         locale: 'bn-IN',
         name: 'বাংলা (Bengali)',
+        speakerBtn: '🔊 শুনুন (Bengali)',
         welcomeAudio: 'নমস্কার! বাইটফোর্সের মেডিকিয়স্কে স্বাগতম। অনুগ্রহ করে ডিজিটাল সম্মতি দিন।',
         steps: ['ভাষা', 'সম্মতি', 'আভা পরিচয়', 'বিভাগ', 'সাক্ষাৎকার', 'ডকুমেন্ট', 'টোকেন স্লিপ'],
+        guides: {
+          landing: 'আয়ুষ্মান ভারত ডিজিটাল হেলথ কিয়স্কে স্বাগতম। শুরু করতে স্টার্ট বোতাম টিপুন।',
+          language: 'অনুগ্রহ করে আপনার পছন্দের ভাষা নির্বাচন করুন।',
+          consent: 'ডিপিডিপি আইন ২০২৩ অনুযায়ী, আপনার স্বাস্থ্য তথ্য শুধুমাত্র চিকিৎসকের জন্য ক্লিনিক্যাল সারাংশ তৈরিতে ব্যবহার হবে।',
+          auth: 'অনুগ্রহ করে আপনার ১২-সংখ্যার আধার নম্বর লিখুন অথবা আভা আইডি ব্যবহার করুন।',
+          dept: 'অনুগ্রহ করে আপনার ক্লিনিক্যাল ওপিডি বিভাগ নির্বাচন করুন।',
+          interview: 'নমস্কার রমেশ বাবু! আজ আপনার কী প্রধান সমস্যা বা অসুস্থতা হচ্ছে?',
+          ocr: 'অনুগ্রহ করে আপনার পুরানো প্রেসক্রিপশন বা ল্যাব রিপোর্ট স্ক্যানারে রাখুন।',
+          ticket: 'আপনার ওপিডি টোকেন স্লিপ তৈরি হয়েছে। স্লিপ নিয়ে চিকিৎসকের ঘরের সামনে অপেক্ষা করুন।'
+        },
         consent: {
           tag: 'ডিজিটাল ব্যক্তিগত ডেটা সুরক্ষা (DPDP) আইন ২০২৩',
           title: 'রোগীর ডেটা গোপনীয়তা ও সম্মতি পত্র',
@@ -1576,7 +1652,34 @@
             { text: '🦴 গাঁটে ব্যথা ও ফোলাভাব (সন্ধিগত বাত)', code: 'Sandhigata Vata', prakriti: 'Vata' },
             { text: '🫁 দীর্ঘস্থায়ী কাশি ও শ্বাসকষ্ট (শ্বাস রোগ)', code: 'Kasa / Shwasa', prakriti: 'Kapha' },
             { text: '⚡ কোমরে তীব্র ব্যথা ও শক্তভাব (কটিশূল)', code: 'Katisula', prakriti: 'Vata' }
-          ]
+          ],
+          followups: [
+            {
+              botText: 'আয়ুশ দশবিধ পরীক্ষা: আপনার ক্ষুধা (অগ্নি) এবং পেট পরিষ্কারের অবস্থা কেমন?',
+              botAudio: 'আপনার ক্ষুধা এবং হজমের অবস্থা কেমন?',
+              options: [
+                { text: '🔥 তীক্ষ্ণাগ্নি: খুব খিদে পায় এবং পেটে তীব্র জ্বালা হয়', code: 'Tikshnagni', prakriti: 'Pitta' },
+                { text: '💨 বিষমাগ্নি: অনিয়মিত ক্ষুধা, গ্যাস এবং কোষ্ঠকাঠিন্য', code: 'Vishamagni', prakriti: 'Vata' },
+                { text: '🐢 মন্দাগ্নি: হজমে দেরি ও খাওয়ার পর পেট ভারী লাগা', code: 'Mandagni', prakriti: 'Kapha' }
+              ]
+            },
+            {
+              botText: 'আপনার কি বুকে তীব্র ব্যথা, শ্বাসকষ্ট বা বাঁ হাতে ব্যথার অনুভূতি হচ্ছে?',
+              botAudio: 'আপনার কি বুকে তীব্র ব্যথা বা শ্বাসকষ্ট আছে?',
+              options: [
+                { text: 'না, শুধু পেটে সামান্য জ্বালা ও গ্যাস (স্বাভাবিক)', code: 'Normal-Triage', prakriti: 'Safe' },
+                { text: '🚨 হ্যাঁ! বুকে প্রচণ্ড চাপ এবং শ্বাসকষ্ট হচ্ছে! (জরুরী সংকেত)', code: 'Emergency-ChestPain', prakriti: 'Emergency' }
+              ]
+            }
+          ],
+          done: {
+            text: 'ধন্যবাদ রমেশ বাবু! আপনার ক্লিনিক্যাল কেস রিপোর্ট প্রস্তুত। অনুগ্রহ করে পুরানো প্রেসক্রিপশন স্ক্যান করুন।',
+            audio: 'ধন্যবাদ রমেশ বাবু! আপনার ক্লিনিক্যাল কেস প্রস্তুত হয়েছে। পুরানো প্রেসক্রিপশন স্ক্যান করুন।'
+          },
+          redFlag: {
+            text: '<span class="text-red-700 font-bold">⚠️ জরুরী সংকেত (EMERGENCY OVERRIDE):</span><br>আপনার লক্ষণগুলি জরুরী বিভাগের আওতাভুক্ত। অবিলম্বে ডাক্তার ও জরুরী বিভাগে সতর্কবার্তা পাঠানো হয়েছে।',
+            audio: 'দয়া করে মনোযোগ দিন। আপনার উপসর্গের কারণে আপনাকে অবিলম্বে জরুরী বিভাগে পাঠানো হচ্ছে।'
+          }
         },
         ocr: {
           badge: 'ধাপ ৬ / ৭ · ডকুমেন্ট বুদ্ধিমত্তা',
@@ -1608,8 +1711,19 @@
       ta: {
         locale: 'ta-IN',
         name: 'தமிழ் (Tamil)',
+        speakerBtn: '🔊 கேளுங்கள் (Tamil)',
         welcomeAudio: 'வணக்கம்! பைட்ஃபோர்ஸ் மெடிகியோஸ்க்கிற்கு வரவேற்கிறோம். தொடர டிஜிட்டல் ஒப்புதல் வழங்கவும்.',
         steps: ['மொழி', 'ஒப்புதல்', 'ஆபா பதிவு', 'துறை', 'நேர்காணல்', 'ஆவணங்கள்', 'டோக்கன்'],
+        guides: {
+          landing: 'ஆயுஷ்மான் பாரத் டிஜிட்டல் ஹெல்த் கியோஸ்க்கிற்கு வரவேற்கிறோம். தொடங்க ஸ்டார்ட் பட்டனை அழுத்தவும்.',
+          language: 'தயவுசெய்து உங்கள் விருப்பமான மொழியைத் தேர்ந்தெடுக்கவும்.',
+          consent: 'DPDP சட்டம் 2023-ன் கீழ் உங்கள் மருத்துவ விவரங்கள் பாதுகாப்பாக வைக்கப்படும்.',
+          auth: 'தயவுசெய்து உங்கள் 12-இலக்க ஆதார் எண் அல்லது ஆபா ஐடியை உள்ளிடவும்.',
+          dept: 'தயவுசெய்து உங்கள் மருத்துவ ஓபிடி பிரிவைத் தேர்ந்தெடுக்கவும்.',
+          interview: 'வணக்கம் ரமேஷ் அவர்களே! இன்று உங்களுக்கு என்ன முக்கிய உடல்நலப் பிரச்சனை உள்ளது?',
+          ocr: 'உங்கள் பழைய மருந்து சீட்டு அல்லது பரிசோதனை அறிக்கையை ஸ்கேனரில் வைக்கவும்.',
+          ticket: 'உங்கள் டோக்கன் ரசீது தயார். ரசீதைப் பெற்றுக்கொண்டு மருத்துவ அறைக்குச் செல்லவும்.'
+        },
         consent: {
           tag: 'டிஜிட்டல் தனிநபர் தரவு பாதுகாப்பு (DPDP) சட்டம் 2023',
           title: 'நோயாளி தரவு தனியுரிமை மற்றும் ஒப்புதல் படிவம்',
@@ -1680,7 +1794,34 @@
             { text: '🦴 மூட்டு வலி மற்றும் வீக்கம் (வாத நோய்)', code: 'Sandhigata Vata', prakriti: 'Vata' },
             { text: '🫁 இருமல் மற்றும் மூச்சுத்திணறல் (சுவாச நோய்)', code: 'Kasa / Shwasa', prakriti: 'Kapha' },
             { text: '⚡ கடுமையான இடுப்பு மற்றும் முதுகு வலி', code: 'Katisula', prakriti: 'Vata' }
-          ]
+          ],
+          followups: [
+            {
+              botText: 'ஆயுஷ் தசவித பரீக்ஷா: உங்கள் பசி (அக்னி) மற்றும் செரிமான நிலை எப்படி உள்ளது?',
+              botAudio: 'உங்கள் பசி மற்றும் செரிமான நிலை எப்படி உள்ளது?',
+              options: [
+                { text: '🔥 தீக்ஷ்ணாக்னி: அதிக பசி, நெஞ்செரிச்சல் மற்றும் சூடு', code: 'Tikshnagni', prakriti: 'Pitta' },
+                { text: '💨 விஷமாக்னி: ஒழுங்கற்ற பசி, வாயு மற்றும் மலச்சிக்கல்', code: 'Vishamagni', prakriti: 'Vata' },
+                { text: '🐢 மந்தாக்னி: செரிமானம் மந்தம், உணவு உண்ட பின் கனமான உணர்வு', code: 'Mandagni', prakriti: 'Kapha' }
+              ]
+            },
+            {
+              botText: 'உங்களுக்கு கடுமையான நெஞ்சு வலி, மூச்சுத் திணறல் அல்லது இடது கை வலி உள்ளதா?',
+              botAudio: 'உங்களுக்கு நெஞ்சு வலி அல்லது மூச்சுத்திணறல் உள்ளதா?',
+              options: [
+                { text: 'இல்லை, வெறும் நெஞ்செரிச்சல் மற்றும் வாயு மட்டுமே (சாதாரண)', code: 'Normal-Triage', prakriti: 'Safe' },
+                { text: '🚨 ஆம்! கடுமையான நெஞ்சு அழுத்தம் மற்றும் மூச்சுத்திணறல்! (அவசரம்)', code: 'Emergency-ChestPain', prakriti: 'Emergency' }
+              ]
+            }
+          ],
+          done: {
+            text: 'நன்றி ரமேஷ் அவர்களே! உங்கள் மருத்துவ வழக்கு அறிக்கை தயார். பழைய மருந்து சீட்டுகளை ஸ்கேன் செய்யவும்.',
+            audio: 'நன்றி ரமேஷ் அவர்களே! உங்கள் மருத்துவ அறிக்கை தயார். பழைய சீட்டுகளை ஸ்கேன் செய்யவும்.'
+          },
+          redFlag: {
+            text: '<span class="text-red-700 font-bold">⚠️ அவசர கால எச்சரிக்கை (EMERGENCY OVERRIDE):</span><br>உங்கள் அறிகுறிகள் அவசர பிரிவைச் சேர்ந்தவை. உடனடியாக அவசர சிகிச்சைப் பிரிவுக்கு அனுப்பப்படுகிறீர்கள்.',
+            audio: 'கவனிக்கவும். உங்கள் அறிகுறிகளின்படி நீங்கள் உடனடியாக அவசர சிகிச்சைப் பிரிவுக்கு அனுப்பப்படுகிறீர்கள்.'
+          }
         },
         ocr: {
           badge: 'படி 6 / 7 · ஆவண ஸ்கேனிங்',
@@ -1712,8 +1853,19 @@
       mr: {
         locale: 'mr-IN',
         name: 'मराठी (Marathi)',
+        speakerBtn: '🔊 ऐका (Marathi)',
         welcomeAudio: 'नमस्कार! बाईटफोर्सच्या मेडिकिओस्कमध्ये आपले स्वागत आहे. कृपया संमती द्या.',
         steps: ['भाषा', 'संमती', 'आभा नोंदणी', 'विभाग', 'मुलाखत', 'कागदपत्रे', 'टोकन पावती'],
+        guides: {
+          landing: 'आयुष्मान भारत डिजिटल हेल्थ किओस्कमध्ये आपले स्वागत आहे. सुरू करण्यासाठी स्टार्ट बटण दाबा.',
+          language: 'कृपया आपली भाषा निवडा. आपण स्क्रीनवर स्पर्श करू शकता.',
+          consent: 'DPDP कायदा २०२३ अंतर्गत तुमची माहिती सुरक्षित ठेवली जाईल.',
+          auth: 'कृपया आपला १२-अंकी आधार क्रमांक किंवा आभा आयडी प्रविष्ट करा.',
+          dept: 'कृपया आपला क्लिनिकल ओपीडी विभाग निवडा.',
+          interview: 'नमस्कार रमेशजी! आज तुम्हाला काय मुख्य त्रास किंवा समस्या जाणवत आहे?',
+          ocr: 'कृपया आपली जुनी डॉक्टरांची पावती किंवा लॅब रिपोर्ट स्कॅनरवर ठेवा.',
+          ticket: 'आपली ओपीडी टोकन पावती तयार आहे. पावती घेऊन डॉक्टर कक्षाबाहेर प्रतीक्षा करा.'
+        },
         consent: {
           tag: 'डिजिटल वैयक्तिक डेटा संरक्षण (DPDP) कायदा २०२३',
           title: 'रुग्ण डेटा गोपनीयता आणि संमती पत्र',
@@ -1784,7 +1936,34 @@
             { text: '🦴 सांधेदुखी आणि सूज (संधिगत वात)', code: 'Sandhigata Vata', prakriti: 'Vata' },
             { text: '🫁 खोकला आणि दम लागणे (श्वास विकार)', code: 'Kasa / Shwasa', prakriti: 'Kapha' },
             { text: '⚡ कंबरदुखी आणि पाठीत कळा (कटीशूल)', code: 'Katisula', prakriti: 'Vata' }
-          ]
+          ],
+          followups: [
+            {
+              botText: 'आयुष दशविध परीक्षा: आपली भूक (अग्नी) आणि पोट साफ होण्याची स्थिती कशी आहे?',
+              botAudio: 'आपली भूक आणि पचनाची स्थिती कशी आहे?',
+              options: [
+                { text: '🔥 तीक्ष्णाग्नी: जास्त भूक लागणे आणि पोटात जळजळ होणे', code: 'Tikshnagni', prakriti: 'Pitta' },
+                { text: '💨 विषमाग्नी: अनियमित भूक, गॅस आणि बद्धकोष्ठता', code: 'Vishamagni', prakriti: 'Vata' },
+                { text: '🐢 मंदाग्नी: मंद पचन, जेवणानंतर जड वाटणे', code: 'Mandagni', prakriti: 'Kapha' }
+              ]
+            },
+            {
+              botText: 'आपल्याला छातीत तीव्र वेदना, श्वास घेण्यास त्रास किंवा डाव्या हातात वेदना जाणवते का?',
+              botAudio: 'आपल्याला छातीत दुखणे किंवा श्वासाचा त्रास आहे का?',
+              options: [
+                { text: 'नाही, फक्त पोटात जळजळ आणि गॅसचा त्रास आहे (सामान्य)', code: 'Normal-Triage', prakriti: 'Safe' },
+                { text: '🚨 हो! छातीत तीव्र वेदना आणि श्वास कोंडतोय! (आपत्कालीन)', code: 'Emergency-ChestPain', prakriti: 'Emergency' }
+              ]
+            }
+          ],
+          done: {
+            text: 'धन्यवाद रमेशजी! आपला क्लिनिकल केस मसुदा तयार झाला आहे. कृपया जुन्या वैद्यकीय पावत्या स्कॅन करा.',
+            audio: 'धन्यवाद रमेशजी! आपला केस मसुदा तयार आहे. कृपया जुन्या पावत्या स्कॅन करा.'
+          },
+          redFlag: {
+            text: '<span class="text-red-700 font-bold">⚠️ आपत्कालीन इशारा (EMERGENCY OVERRIDE):</span><br>आपली लक्षणे तातडीच्या श्रेणीत मोडतात. डॉक्टर आणि अपघात विभागाला त्वरित कळवले आहे.',
+            audio: 'कृपया लक्ष द्या. आपल्या लक्षणांनुसार आपल्याला त्वरित आपत्कालीन कक्षात पाठवले जात आहे.'
+          }
         },
         ocr: {
           badge: 'टप्पा ६ / ७ · कागदपत्र बुद्धिमत्ता',
@@ -1816,8 +1995,19 @@
       te: {
         locale: 'te-IN',
         name: 'తెలుగు (Telugu)',
+        speakerBtn: '🔊 వినండి (Telugu)',
         welcomeAudio: 'నమస్కారం! బైట్‌ఫోర్స్ మెడికియోస్క్‌కు స్వాగతం. దయచేసి డిజిటల్ సమ్మతి ఇవ్వండి.',
         steps: ['భాష', 'సమ్మతి', 'ఆభా నమోదు', 'విభాగం', 'ఇంటర్వ్యూ', 'పత్రాలు', 'టోకెన్ రసీదు'],
+        guides: {
+          landing: 'ఆయుష్మాన్ భారత్ డిజిటల్ హెల్త్ కియోస్క్‌కు స్వాగతం. ప్రారంభించడానికి స్టార్ట్ బటన్ నొక్కండి.',
+          language: 'దయచేసి మీ భాషను ఎంచుకోండి. మీరు మాట్లాడవచ్చు లేదా తాకవచ్చు.',
+          consent: 'DPDP చట్టం 2023 ప్రకారం మీ వైద్య వివరాలు సురక్షితంగా ఉంటాయి.',
+          auth: 'దయచేసి మీ 12-అంకెల ఆధార్ సంఖ్య లేదా ఆభా ఐడీని నమోదు చేయండి.',
+          dept: 'దయచేసి మీ క్లినికల్ ఓపీడీ విభాగాన్ని ఎంచుకోండి.',
+          interview: 'నమస్కారం రమేష్ గారు! ఈరోజు మీకు ఉన్న ప్రధాన అనారోగ్యం ఏమిటి?',
+          ocr: 'దయచేసి మీ పాత ప్రిస్క్రిప్షన్ లేదా ల్యాబ్ రిపోర్టును స్కానర్‌లో ఉంచండి.',
+          ticket: 'మీ ఓపీడీ టోకెన్ రసీదు సిద్ధమైంది. రసీదు తీసుకొని వేచి ఉండండి.'
+        },
         consent: {
           tag: 'డిజిటల్ పర్సనల్ డేటా ప్రొటెక్షన్ (DPDP) చట్టం 2023',
           title: 'రోగి డేటా గోప్యత మరియు సమ్మతి పత్రం',
@@ -1888,7 +2078,34 @@
             { text: '🦴 కీళ్ల నొప్పులు & వాపు (సంధిగత వాతం)', code: 'Sandhigata Vata', prakriti: 'Vata' },
             { text: '🫁 దగ్గు & ఆయాసం (శ్వాసకోశ సమస్యలు)', code: 'Kasa / Shwasa', prakriti: 'Kapha' },
             { text: '⚡ నడుము నొప్పి & వెన్నునొప్పి (కటీశూల)', code: 'Katisula', prakriti: 'Vata' }
-          ]
+          ],
+          followups: [
+            {
+              botText: 'ఆయుష్ దశవిధ పరీక్ష: మీ ఆకలి (అగ్ని) మరియు జీర్ణక్రియ (కోష్ట) పరిస్థితి ఎలా ఉంది?',
+              botAudio: 'మీ ఆకలి మరియు జీర్ణక్రియ పరిస్థితి ఎలా ఉంది?',
+              options: [
+                { text: '🔥 తీక్ష్ణాగ్ని: ఎక్కువ ఆకలి, కడుపులో మంట మరియు అసిడిటీ', code: 'Tikshnagni', prakriti: 'Pitta' },
+                { text: '💨 విషమాగ్ని: క్రమరహిత ఆకలి, గ్యాస్ మరియు మలబద్ధకం', code: 'Vishamagni', prakriti: 'Vata' },
+                { text: '🐢 మందాగ్ని: మందకొడి జీర్ణం, ఆహారం తర్వాత కడుపు బరువు', code: 'Mandagni', prakriti: 'Kapha' }
+              ]
+            },
+            {
+              botText: 'మీకు తీవ్రమైన ఛాతీ నొప్పి, శ్వాస తీసుకోవడంలో ఇబ్బంది లేదా ఎడమ చేయి లాగడం ఉందా?',
+              botAudio: 'మీకు ఛాతీ నొప్పి లేదా శ్వాస ఆడకపోవడం ఉందా?',
+              options: [
+                { text: 'లేదు, కేవలం కడుపులో మంట మరియు గ్యాస్ మాత్రమే (సాధారణ)', code: 'Normal-Triage', prakriti: 'Safe' },
+                { text: '🚨 అవును! ఛాతీలో తీవ్రమైన నొప్పి మరియు ఆయాసం! (ఎమర్జెన్సీ)', code: 'Emergency-ChestPain', prakriti: 'Emergency' }
+              ]
+            }
+          ],
+          done: {
+            text: 'ధన్యవాదాలు రమేష్ గారు! మీ క్లినికల్ కేస్ రిపోర్ట్ సిద్ధమైంది. దయచేసి పాత ప్రిస్క్రిప్షన్లను స్కాన్ చేయండి.',
+            audio: 'ధన్యవాదాలు రమేష్ గారు! మీ క్లినికల్ రిపోర్ట్ సిద్ధమైంది. పాత పత్రాలను స్కాన్ చేయండి.'
+          },
+          redFlag: {
+            text: '<span class="text-red-700 font-bold">⚠️ ఎమర్జెన్సీ హెచ్చరిక (EMERGENCY OVERRIDE):</span><br>మీ లక్షణాలు అత్యవసర వర్గంలోకి వస్తాయి. మిమ్మల్ని వెంటనే ఎమర్జెన్సీ వార్డుకు తరలిస్తున్నాము.',
+            audio: 'దయచేసి గమనించండి. మీ లక్షణాల ప్రకారం మిమ్మల్ని వెంటనే ఎమర్జెన్సీ వార్డుకు తరలిస్తున్నాము.'
+          }
         },
         ocr: {
           badge: 'దశ 6 / 7 · డాక్యుమెంట్ ఇంటెలిజెన్స్',
@@ -1920,8 +2137,19 @@
       gu: {
         locale: 'gu-IN',
         name: 'ગુજરાતી (Gujarati)',
+        speakerBtn: '🔊 સાંભળો (Gujarati)',
         welcomeAudio: 'નમસ્તે! બાઇટફોર્સ મેડિકિઓસ્કમાં આપનું સ્વાગત છે. કૃપા કરીને ડિજિટલ સંમતિ આપો.',
         steps: ['ભાષા', 'સંમતિ', 'આભા ઓળખ', 'વિભાગ', 'ઇન્ટરવ્યુ', 'દસ્તાવેજ', 'ટોકન સ્લિપ'],
+        guides: {
+          landing: 'આયુષ્માન ભારત ડિજિટલ હેલ્થ કિઓસ્કમાં સ્વાગત છે. શરૂ કરવા માટે સ્ટાર્ટ બટન દબાવો.',
+          language: 'કૃપા કરીને તમારી પસંદગીની ભાષા પસંદ કરો.',
+          consent: 'DPDP એક્ટ ૨૦૨૩ હેઠળ તમારી માહિતી સુરક્ષિત રહેશે.',
+          auth: 'કૃપા કરીને તમારો ૧૨-અંકનો આધાર નંબર અથવા આભા આઈડી દાખલ કરો.',
+          dept: 'કૃપા કરીને તમારો ક્લિનિકલ ઓપીડી વિભાગ પસંદ કરો.',
+          interview: 'નમસ્તે રમેશભાઈ! આજે તમને શું મુખ્ય તકલીફ કે સમસ્યા થઈ રહી છે?',
+          ocr: 'કૃપા કરીને તમારી જૂની ડૉક્ટરની ચિઠ્ઠી અથવા લેબ રિપોર્ટ સ્કેનર પર મૂકો.',
+          ticket: 'તમારી ઓપીડી ટોકન સ્લિપ તૈયાર છે. સ્લિપ લો અને ડૉક્ટર રૂમ બહાર રાહ જુઓ.'
+        },
         consent: {
           tag: 'ડિજિટલ પર્સનલ ડેટા પ્રોટેક્શન (DPDP) એક્ટ 2023',
           title: 'દર્દી ડેટા ગોપનીયતા અને સંમતિ પત્ર',
@@ -1992,7 +2220,34 @@
             { text: '🦴 સાંધાનો દુખાવો અને સોજો (સંધિગત વાત)', code: 'Sandhigata Vata', prakriti: 'Vata' },
             { text: '🫁 ખાંસી અને શ્વાસ લેવામાં તકલીફ (શ્વાસ રોગ)', code: 'Kasa / Shwasa', prakriti: 'Kapha' },
             { text: '⚡ કમરનો દુખાવો અને જકડન (કટીશૂલ)', code: 'Katisula', prakriti: 'Vata' }
-          ]
+          ],
+          followups: [
+            {
+              botText: 'આયુષ દશવિધ પરીક્ષા: તમારી ભૂખ (અગ્નિ) અને પેટ સાફ થવાની (કોષ્ઠ) સ્થિતિ કેવી છે?',
+              botAudio: 'તમારી ભૂખ અને પાચનની સ્થિતિ કેવી છે?',
+              options: [
+                { text: '🔥 તીક્ષ્ણાગ્નિ: વધારે ભૂખ લાગવી અને પેટમાં બળતરા થવી', code: 'Tikshnagni', prakriti: 'Pitta' },
+                { text: '💨 વિષમાગ્નિ: અનિયમિત ભૂખ, ગેસ અને કબજિયાત', code: 'Vishamagni', prakriti: 'Vata' },
+                { text: '🐢 મંદાગ્નિ: ધીમું પાચન, જમ્યા પછી ભારેપણું લાગવું', code: 'Mandagni', prakriti: 'Kapha' }
+              ]
+            },
+            {
+              botText: 'શું તમને છાતીમાં તીવ્ર દુખાવો, શ્વાસ લેવામાં તકલીફ કે ડાબા હાથમાં દુખાવો થાય છે?',
+              botAudio: 'શું તમને છાતીમાં દુખાવો કે શ્વાસ ચડવાની સમસ્યા છે?',
+              options: [
+                { text: 'ના, માત્ર પેટમાં સામાન્ય બળતરા અને એસિડિટી છે (સામાન્ય)', code: 'Normal-Triage', prakriti: 'Safe' },
+                { text: '🚨 હા! છાતીમાં અસહ્ય દબાણ અને શ્વાસ રૂંધાય છે! (ઇમરજન્સી)', code: 'Emergency-ChestPain', prakriti: 'Emergency' }
+              ]
+            }
+          ],
+          done: {
+            text: 'આભાર રમેશભાઈ! તમારો ક્લિનિકલ કેસ ડ્રાફ્ટ તૈયાર છે. કૃપા કરીને જૂની પ્રિસ્ક્રિપ્શન સ્કેન કરો.',
+            audio: 'આભાર રમેશભાઈ! તમારો ક્લિનિકલ કેસ તૈયાર છે. કૃપા કરીને જૂના દસ્તાવેજો સ્કેન કરો.'
+          },
+          redFlag: {
+            text: '<span class="text-red-700 font-bold">⚠️ કટોકટી ચેતવણી (EMERGENCY OVERRIDE):</span><br>તમારા લક્ષણો ગંભીર કેટેગરીમાં આવે છે. તમને તાત્કાલિક ઇમરજન્સી વોર્ડમાં મોકલવામાં આવી રહ્યા છે.',
+            audio: 'કૃપા કરીને ધ્યાન આપો. તમારા લક્ષણો અનુસાર તમને તાત્કાલિક ઇમરજન્સી વોર્ડમાં મોકલવામાં આવી રહ્યા છે.'
+          }
         },
         ocr: {
           badge: 'પગલું 6 / 7 · દસ્તાવેજ સ્કેનિંગ',
@@ -2024,8 +2279,19 @@
       kn: {
         locale: 'kn-IN',
         name: 'ಕನ್ನಡ (Kannada)',
+        speakerBtn: '🔊 ಕೇಳಿ (Kannada)',
         welcomeAudio: 'ನಮಸ್ಕಾರ! ಬೈಟ್‌ಫೋರ್ಸ್ ಮೆಡಿಕಿಯೋಸ್ಕ್‌ಗೆ ಸ್ವಾಗತ. ಮುಂದುವರಿಯಲು ಡಿಜಿಟಲ್ ಸಮ್ಮತಿ ನೀಡಿ.',
         steps: ['ಭಾಷೆ', 'ಸಮ್ಮತಿ', 'ಆಭಾ ನೋಂದಣಿ', 'ವಿಭಾಗ', 'ಸಂವಾದ', 'ದಾಖಲೆಗಳು', 'ಟೋಕನ್'],
+        guides: {
+          landing: 'ಆಯುಷ್ಮಾನ್ ಭಾರತ್ ಡಿಜಿಟಲ್ ಹೆಲ್ತ್ ಕಿಯೋಸ್ಕ್‌ಗೆ ಸ್ವಾಗತ. ಪ್ರಾರಂಭಿಸಲು ಸ್ಟಾರ್ಟ್ ಬಟನ್ ಒತ್ತಿ.',
+          language: 'ದಯವಿಟ್ಟು ನಿಮ್ಮ ಆದ್ಯತೆಯ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.',
+          consent: 'DPDP ಕಾಯ್ದೆ 2023 ರ ಅಡಿಯಲ್ಲಿ ನಿಮ್ಮ ಮಾಹಿತಿ ಸುರಕ್ಷಿತವಾಗಿರಲಿದೆ.',
+          auth: 'ದಯವಿಟ್ಟು ನಿಮ್ಮ 12-ಅಂಕಿಯ ಆಧಾರ್ ಸಂಖ್ಯೆ ಅಥವಾ ಆಭಾ ಐಡಿ ನಮೂದಿಸಿ.',
+          dept: 'ದಯವಿಟ್ಟು ನಿಮ್ಮ ಕ್ಲಿನಿಕಲ್ ಓಪಿಡಿ ವಿಭಾಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ.',
+          interview: 'ನಮಸ್ಕಾರ ರಮೇಶ್ ಅವರೇ! ಇಂದು ನಿಮಗೆ ಯಾವ ಮುಖ್ಯ ಆರೋಗ್ಯ ಸಮಸ್ಯೆ ಇದೆ?',
+          ocr: 'ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹಳೆಯ ಔಷಧ ಚೀಟಿ ಅಥವಾ ಲ್ಯಾಬ್ ವರದಿಯನ್ನು ಸ್ಕ್ಯಾನರ್‌ನಲ್ಲಿ ಇರಿಸಿ.',
+          ticket: 'ನಿಮ್ಮ ಓಪಿಡಿ ಟೋಕನ್ ರಶೀದಿ ಸಿದ್ಧವಾಗಿದೆ. ರಶೀದಿಯನ್ನು ಪಡೆದು ವೈದ್ಯರ ಕೊಠಡಿ ಬಳಿ ನಿರೀಕ್ಷಿಸಿ.'
+        },
         consent: {
           tag: 'ಡಿಜಿಟಲ್ ವೈಯಕ್ತಿಕ ಡೇಟಾ ರಕ್ಷಣೆ (DPDP) ಕಾಯ್ದೆ 2023',
           title: 'ರೋಗಿಯ ಡೇಟಾ ಗೌಪ್ಯತೆ ಮತ್ತು ಸಮ್ಮತಿ ಪತ್ರ',
@@ -2096,7 +2362,34 @@
             { text: '🦴 ಕೀಲು ನೋವು ಮತ್ತು ಊತ (ಸಂಧಿಗತ ವಾತ)', code: 'Sandhigata Vata', prakriti: 'Vata' },
             { text: '🫁 ದೀರ್ಘಕಾಲದ ಕೆಮ್ಮು ಮತ್ತು ಉಸಿರಾಟದ ತೊಂದರೆ', code: 'Kasa / Shwasa', prakriti: 'Kapha' },
             { text: '⚡ ತೀವ್ರ ಬೆನ್ನು ಮತ್ತು ಸೊಂಟದ ನೋವು (ಕಟೀಶೂಲ)', code: 'Katisula', prakriti: 'Vata' }
-          ]
+          ],
+          followups: [
+            {
+              botText: 'ಆಯುಷ್ ದಶವಿಧ ಪರೀಕ್ಷೆ: ನಿಮ್ಮ ಹಸಿವು (ಅಗ್ನಿ) ಮತ್ತು ಮಲವಿಸರ್ಜನೆಯ (ಕೋಷ್ಠ) ಸ್ಥಿತಿ ಹೇಗಿದೆ?',
+              botAudio: 'ನಿಮ್ಮ ಹಸಿವು ಮತ್ತು ಜೀರ್ಣಕ್ರಿಯೆಯ ಸ್ಥಿತಿ ಹೇಗಿದೆ?',
+              options: [
+                { text: '🔥 ತೀಕ್ಷ್ಣಾಗ್ನಿ: ಅತಿಯಾದ ಹಸಿವು ಮತ್ತು ಹೊಟ್ಟೆಯಲ್ಲಿ ಉರಿ', code: 'Tikshnagni', prakriti: 'Pitta' },
+                { text: '💨 ವಿಷಮಾಗ್ನಿ: ಅನಿಯಮಿತ ಹಸಿವು, ಗ್ಯಾಸ್ ಮತ್ತು ಮಲಬದ್ಧತೆ', code: 'Vishamagni', prakriti: 'Vata' },
+                { text: '🐢 ಮಂದಾಗ್ನಿ: ನಿಧಾನ ಜೀರ್ಣಕ್ರಿಯೆ, ಊಟದ ನಂತರ ಹೊಟ್ಟೆ ಭಾರ', code: 'Mandagni', prakriti: 'Kapha' }
+              ]
+            },
+            {
+              botText: 'ನಿಮಗೆ ಎದೆಯಲ್ಲಿ ತೀವ್ರ ನೋವು, ಉಸಿರಾಟದ ತೊಂದರೆ ಅಥವಾ ಎಡಗೈ ನೋವು ಇದೆಯೇ?',
+              botAudio: 'ನಿಮಗೆ ಎದೆ ನೋವು ಅಥವಾ ಉಸಿರಾಟದ ಸಮಸ್ಯೆ ಇದೆಯೇ?',
+              options: [
+                { text: 'ಇಲ್ಲ, ಕೇವಲ ಹೊಟ್ಟೆಯಲ್ಲಿ ಉರಿ ಮತ್ತು ಅಸಿಡಿಟಿ ಮಾತ್ರ (ಸಾಮಾನ್ಯ)', code: 'Normal-Triage', prakriti: 'Safe' },
+                { text: '🚨 ಹೌದು! ಎದೆಯಲ್ಲಿ ತೀವ್ರ ಒತ್ತಡ ಮತ್ತು ಉಸಿರಾಟದ ತೊಂದರೆ! (ತುರ್ತು)', code: 'Emergency-ChestPain', prakriti: 'Emergency' }
+              ]
+            }
+          ],
+          done: {
+            text: 'ಧನ್ಯವಾದಗಳು ರಮೇಶ್ ಅವರೇ! ನಿಮ್ಮ ಕ್ಲಿನಿಕಲ್ ಕೇಸ್ ವರದಿ ಸಿದ್ಧವಾಗಿದೆ. ದಯವಿಟ್ಟು ಹಳೆಯ ದಾಖಲೆಗಳನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ.',
+            audio: 'ಧನ್ಯವಾದಗಳು ರಮೇಶ್ ಅವರೇ! ನಿಮ್ಮ ಕ್ಲಿನಿಕಲ್ ವರದಿ ಸಿದ್ಧವಾಗಿದೆ. ಹಳೆಯ ಚೀಟಿಗಳನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ.'
+          },
+          redFlag: {
+            text: '<span class="text-red-700 font-bold">⚠️ ತುರ್ತು ಎಚ್ಚರಿಕೆ (EMERGENCY OVERRIDE):</span><br>ನಿಮ್ಮ ರೋಗಲಕ್ಷಣಗಳು ತುರ್ತು ವಿಭಾಗಕ್ಕೆ ಸೇರಿವೆ. ನಿಮ್ಮನ್ನು ತಕ್ಷಣ ತುರ್ತು ವಿಭಾಗಕ್ಕೆ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ.',
+            audio: 'ದಯವಿಟ್ಟು ಗಮನಿಸಿ. ನಿಮ್ಮ ರೋಗಲಕ್ಷಣಗಳ ಪ್ರಕಾರ ನಿಮ್ಮನ್ನು ತಕ್ಷಣ ತುರ್ತು ವಿಭಾಗಕ್ಕೆ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ.'
+          }
         },
         ocr: {
           badge: 'ಹಂತ 6 / 7 · ದಾಖಲೆ ಸ್ಕ್ಯಾನಿಂಗ್',
@@ -2134,6 +2427,8 @@
       langName: 'हिन्दी (Hindi)',
       langLocale: 'hi-IN',
       currentView: 'view-landing',
+      geminiApiKey: '',
+      geminiModels: ['gemini-3.7-flash', 'gemini-3.1-flash-lite', 'gemini-3.1-flash-lite-preview', 'gemini-3-flash-preview'],
       patient: {
         name: 'Ramesh Kumar Verma',
         age: 52,
@@ -2146,8 +2441,12 @@
       department: 'Kayachikitsa (Ayurveda)',
       doctor: 'Dr. Arvind Sharma (AIIA)',
       isOffline: false,
-      interviewStep: 0,
+      interviewQuestionCount: 0,
+      interviewHistory: [],
+      isInterviewLoading: false,
+      isInterviewCompleted: false,
       redFlagActive: false,
+      triageAssessment: null,
       lastBotText: '',
       dashavidha: {
         prakriti: 'Pitta-Vata',
@@ -2169,6 +2468,193 @@
       }
     };
 
+    // VOICE CACHING & MULTILINGUAL SPEECH SYNTHESIS
+    let cachedVoices = [];
+    function loadVoices() {
+      if ('speechSynthesis' in window) {
+        cachedVoices = window.speechSynthesis.getVoices() || [];
+      }
+    }
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function findBestVoiceForLocale(targetLang) {
+      if (!cachedVoices || !cachedVoices.length) loadVoices();
+      if (!cachedVoices || !cachedVoices.length) return null;
+
+      const normTarget = (targetLang || AppState.langLocale || 'hi-IN').toLowerCase().replace('_', '-');
+      const baseLang = normTarget.split('-')[0];
+
+      // 1. Exact locale match e.g. 'ta-in', 'te-in', 'mr-in', 'bn-in', 'gu-in', 'kn-in', 'hi-in', 'en-in'
+      let matched = cachedVoices.find(v => v.lang.toLowerCase().replace('_', '-') === normTarget);
+      if (matched) return matched;
+
+      // 2. Base language prefix match
+      matched = cachedVoices.find(v => {
+        const vLang = v.lang.toLowerCase().replace('_', '-');
+        return vLang.startsWith(baseLang + '-') || vLang === baseLang;
+      });
+      if (matched) return matched;
+
+      // 3. Keyword matching in voice name
+      const langKeywords = {
+        'hi': ['hindi', 'hi_in', 'heera', 'kalpana', 'hemant', 'india'],
+        'en': ['indian', 'en-in', 'ravi', 'george', 'english', 'zira', 'david'],
+        'bn': ['bengali', 'bangla', 'bn_in', 'bn_bd'],
+        'ta': ['tamil', 'ta_in', 'valluvar'],
+        'mr': ['marathi', 'mr_in', 'aarohi'],
+        'te': ['telugu', 'te_in', 'chitra', 'mohan'],
+        'gu': ['gujarati', 'gu_in', 'dhwani', 'niranjan'],
+        'kn': ['kannada', 'kn_in', 'sapna', 'gagan']
+      };
+      const keys = langKeywords[baseLang] || [baseLang];
+      matched = cachedVoices.find(v => {
+        const str = (v.name + ' ' + v.lang).toLowerCase();
+        return keys.some(k => str.includes(k));
+      });
+      if (matched) return matched;
+
+      // 4. Any Indian voice
+      matched = cachedVoices.find(v => (v.name + ' ' + v.lang).toLowerCase().includes('india') || v.lang.toLowerCase().includes('-in'));
+      return matched || cachedVoices[0] || null;
+    }
+
+        // MULTI-ENGINE INDIC VOICE SYNTHESIS (FAST, CANCELLABLE, NON-REPEATING)
+    let currentAudioPlayer = null;
+    let activeSpeechSessionId = 0;
+    let isSpeakingAudio = false;
+
+    function stopAllAudio() {
+      activeSpeechSessionId++;
+      isSpeakingAudio = false;
+
+      if (currentAudioPlayer) {
+        currentAudioPlayer.onended = null;
+        currentAudioPlayer.onerror = null;
+        try {
+          currentAudioPlayer.pause();
+          currentAudioPlayer.currentTime = 0;
+          currentAudioPlayer.src = '';
+        } catch (e) {}
+        currentAudioPlayer = null;
+      }
+
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+
+      resetSpeakerUI();
+    }
+
+    function resetSpeakerUI() {
+      const speakerBtn = document.getElementById('global-speaker-btn');
+      const speakerText = document.getElementById('speaker-btn-text');
+      if (speakerText) {
+        speakerText.innerText = (i18n[AppState.selectedLang] || i18n.en).speakerBtn;
+      }
+      if (speakerBtn) {
+        speakerBtn.classList.remove('ring-2', 'ring-orange-400', 'bg-orange-100');
+      }
+    }
+
+    function playTTSPrompt(text, locale) {
+      if (!text) return;
+
+      const targetLocale = locale || AppState.langLocale || 'hi-IN';
+      const baseLang = targetLocale.split('-')[0].toLowerCase();
+      const cleanText = text.replace(/<[^>]*>?/gm, ' ').replace(/\s+/g, ' ').trim();
+      if (!cleanText) return;
+
+      // Stop any previous speech immediately
+      stopAllAudio();
+
+      const thisSession = ++activeSpeechSessionId;
+      isSpeakingAudio = true;
+
+      // Visual indicator on global speaker button
+      const speakerBtn = document.getElementById('global-speaker-btn');
+      const speakerText = document.getElementById('speaker-btn-text');
+      const langTitle = AppState.langName ? AppState.langName.split(' ')[0] : baseLang.toUpperCase();
+
+      if (speakerText) {
+        speakerText.innerText = '🔊 Speaking (' + langTitle + ')...';
+      }
+      if (speakerBtn) {
+        speakerBtn.classList.add('ring-2', 'ring-orange-400', 'bg-orange-100');
+      }
+
+      // 1. Fast Primary Engine: Browser Native Web Speech API
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel(); // Clear queue completely
+
+          const utter = new SpeechSynthesisUtterance(cleanText);
+          utter.lang = targetLocale;
+          utter.rate = 1.0;
+          utter.pitch = 1.0;
+
+          const matchedVoice = findBestVoiceForLocale(targetLocale);
+          if (matchedVoice) {
+            utter.voice = matchedVoice;
+          }
+
+          utter.onend = () => {
+            if (thisSession === activeSpeechSessionId) {
+              isSpeakingAudio = false;
+              resetSpeakerUI();
+            }
+          };
+
+          utter.onerror = () => {
+            if (thisSession === activeSpeechSessionId) {
+              isSpeakingAudio = false;
+              resetSpeakerUI();
+            }
+          };
+
+          window.speechSynthesis.speak(utter);
+          return;
+        } catch (e) {
+          console.warn('WebSpeech unavailable, trying audio fallback:', e);
+        }
+      }
+
+      // 2. Secondary Engine: Single Audio Stream Proxy
+      const encodedText = encodeURIComponent(cleanText.slice(0, 200));
+      const ttsUrl = `/api/tts?lang=${baseLang}&text=${encodedText}`;
+      const audio = new Audio(ttsUrl);
+      currentAudioPlayer = audio;
+
+      const finishHandler = () => {
+        if (thisSession === activeSpeechSessionId) {
+          currentAudioPlayer = null;
+          isSpeakingAudio = false;
+          resetSpeakerUI();
+        }
+      };
+
+      audio.onended = finishHandler;
+      audio.onerror = finishHandler;
+
+      audio.play().catch(() => {
+        finishHandler();
+      });
+    }
+
+    // LANGUAGE SCREEN AUDIO GUIDANCE
+    function playLanguageScreenGuide() {
+      if (isSpeakingAudio) {
+        stopAllAudio();
+        return;
+      }
+      const t = i18n[AppState.selectedLang] || i18n.hi;
+      playTTSPrompt(t.guides.language, AppState.langLocale);
+    }
+
     // APPLY DYNAMIC MULTILINGUAL TRANSLATION TO ENTIRE DOM
     function applyLanguage(langCode) {
       const t = i18n[langCode] || i18n.en;
@@ -2176,8 +2662,18 @@
       AppState.langName = t.name;
       AppState.langLocale = t.locale;
 
-      // Update Top Status Pill
-      document.getElementById('current-lang-pill').innerText = 'Language: ' + t.name;
+      // Update Top Status Pill & Speaker Button
+      if (document.getElementById('current-lang-pill')) {
+        document.getElementById('current-lang-pill').innerText = 'Language: ' + t.name;
+      }
+      if (document.getElementById('speaker-btn-text')) {
+        document.getElementById('speaker-btn-text').innerText = t.speakerBtn;
+      }
+
+      // Sync speech recognition language if available
+      if (recognition) {
+        recognition.lang = t.locale;
+      }
 
       // Update Step Indicators
       for (let i = 0; i < 7; i++) {
@@ -2253,7 +2749,11 @@
       if (document.getElementById('interview-text-input')) document.getElementById('interview-text-input').placeholder = t.interview.inputPlaceholder;
       if (document.getElementById('interview-next-btn')) document.getElementById('interview-next-btn').innerText = t.interview.nextBtn;
       if (document.getElementById('test-red-flag-btn-text')) document.getElementById('test-red-flag-btn-text').innerText = t.interview.testRedFlag;
-      updateQuickButtons(t.interview.options);
+      
+      // Update quick buttons based on initial symptom options if conversation has not progressed
+      if (!AppState.interviewHistory || AppState.interviewHistory.length === 0) {
+        updateQuickButtons(t.interview.options);
+      }
 
       // 5. OCR Screen Translations
       if (document.getElementById('ocr-step-badge')) document.getElementById('ocr-step-badge').innerText = t.ocr.badge;
@@ -2284,6 +2784,7 @@
 
     // SPA NAVIGATION FUNCTION
     function navigate(targetViewId, stepNumber = 0) {
+      stopAllAudio();
       AppState.currentView = targetViewId;
       const sections = document.querySelectorAll('.view-section');
       sections.forEach(sec => sec.classList.remove('active'));
@@ -2298,14 +2799,6 @@
 
       if (!isLanding && stepNumber > 0) {
         updateStepIndicators(stepNumber);
-      }
-
-      // Automatically speak screen guide in selected language when entering view
-      if (targetViewId === 'view-interview') {
-        setTimeout(() => {
-          const t = i18n[AppState.selectedLang] || i18n.en;
-          playTTSPrompt(t.interview.welcomeAudio, AppState.langLocale);
-        }, 400);
       }
     }
 
@@ -2332,9 +2825,14 @@
       }
     }
 
-    // LANGUAGE SELECTION & INSTANT SPEECH FEEDBACK
+    // LANGUAGE SELECTION & INSTANT SPEECH FEEDBACK IN CHOSEN LANGUAGE
     function selectLanguage(code, name, locale) {
+      stopAllAudio();
+      AppState.selectedLang = code;
+      AppState.langName = name;
+      AppState.langLocale = locale;
       applyLanguage(code);
+
       const t = i18n[code] || i18n.en;
       
       // Speak audio feedback in the exact chosen language immediately!
@@ -2345,6 +2843,10 @@
 
     // CONSENT AUDIO IN SELECTED LANGUAGE
     function playConsentAudio() {
+      if (isSpeakingAudio) {
+        stopAllAudio();
+        return;
+      }
       const t = i18n[AppState.selectedLang] || i18n.en;
       playTTSPrompt(t.consent.audioSpeech, AppState.langLocale);
     }
@@ -2440,62 +2942,426 @@
       navigate('view-interview', 5);
     }
 
-    // CONVERSATIONAL INTERVIEW
-    const interviewFollowups = [
-      {
-        botTextHi: "आयुष दशविध परीक्षा: आपकी भूख (Agni) और पेट साफ होने (Koshtha) की स्थिति क्या है?",
-        botAudioHi: "आपकी भूख और पेट साफ होने की स्थिति क्या है?",
-        options: [
-          { text: "तीक्ष्णाग्नि: तेज भूख लगती है, गर्म तासीर से पेट में दाह होती है", code: "Tikshnagni", prakriti: "Pitta" },
-          { text: "विषमाग्नि: कभी भूख लगती है, कभी बिल्कुल नहीं (गैस/कब्ज)", code: "Vishamagni", prakriti: "Vata" },
-          { text: "मन्दाग्नि: भारीपन, खाना पचने में बहुत देर लगना", code: "Mandagni", prakriti: "Kapha" }
-        ]
-      },
-      {
-        botTextHi: "क्या आपको सीने में तेज दर्द, सांस फूलने या बाएं हाथ में भारीपन जैसी कोई और तकलीफ है?",
-        botAudioHi: "क्या आपको सीने में तेज दर्द या सांस फूलने की समस्या है?",
-        options: [
-          { text: "नहीं, सिर्फ पेट के ऊपरी हिस्से में जलन और गैस है (No chest pain)", code: "Normal-Triage", prakriti: "Safe" },
-          { text: "🚨 हां! सीने में भारी दबाव और सांस फूल रही है! (Trigger Red Flag)", code: "Emergency-ChestPain", prakriti: "Emergency" }
-        ]
-      }
-    ];
+    // =========================================================================
+    // GEMINI 3.7 ADAPTIVE CLINICAL INTERVIEW & AI TRIAGE ENGINE
+    // =========================================================================
+    const GEMINI_SYSTEM_PROMPT = `You are the AI Clinical Intake & Triage Engine for MediKiosk (Ayushman Bharat Digital Health Mission / ABDM).
+Your goal is to conduct a fast, empathetic, and highly focused medical anamnesis interview with an OPD hospital patient.
 
-    function handlePatientReply(userText, diagLabel, prakriti) {
+Instructions:
+1. Speak in the requested patient language (e.g. Hindi, English, Bengali, Tamil, Marathi, Telugu, Gujarati, Kannada). Use natural conversational script (Devanagari for Hindi, etc.).
+2. Ask only ONE focused follow-up question per turn.
+3. Keep the interview very brief: maximum 2 to 3 questions total before completing.
+4. For each question, generate 3 to 4 tailored, realistic quick-tap option buttons in the patient's language based on what they said.
+   - Example (Fever): '1-2 दिन से हल्का बुखार', '3-5 दिन से ठंड/कंपकंपी के साथ', '1 हफ्ते से तेज बुखार व खांसी', 'उल्टी और बदन दर्द के साथ'.
+   - Example (Joint Pain): 'सुबह उठने पर ज्यादा जकड़न होती है', 'चलने-फिरने पर घुटनों में दर्द बढ़ता है', 'सूजन और लाली भी है'.
+   - Example (Acidity): 'खाना खाने के तुरंत बाद सीने में जलन', 'सुबह खाली पेट खट्टी डकार', 'गले तक जलन व भारीपन'.
+5. Emergency Red-Flag Detection:
+   - If patient symptoms suggest an acute emergency (e.g. severe crushing chest pain, radiating left arm pain, acute severe breathlessness/dyspnea, hemoptysis, sudden paralysis, severe head trauma, altered consciousness), immediately set is_completed=true, triage_result.status='RED_FLAG', and severity='Critical'.
+6. When question_count >= 2, or when sufficient clinical history is obtained, set is_completed=true:
+   - Provide a warm concluding message in question and speech_text explaining that the clinical case draft is ready for the doctor.
+   - Fill triage_result completely with status ('NORMAL' or 'RED_FLAG'), severity ('Mild', 'Moderate', 'Severe', 'Critical'), clinical reason, chief_complaint, suspected_condition, namaste_code, icd11_code, socrates, and dashavidha.
+
+Return STRICTLY valid JSON:
+{
+  "question": "Question text in patient language (or completion message if is_completed is true)",
+  "speech_text": "Short conversational spoken text for TTS in patient language",
+  "options": [
+    {"text": "Option 1 in patient language", "code": "Code1", "prakriti": "Prakriti1"}
+  ],
+  "is_completed": false,
+  "triage_result": {
+    "status": "NORMAL" or "RED_FLAG",
+    "severity": "Mild" or "Moderate" or "Severe" or "Critical",
+    "reason": "Clear explanation of triage decision",
+    "chief_complaint": "Extracted chief complaint",
+    "suspected_condition": "Probable medical diagnosis / term",
+    "namaste_code": "e.g. AYU-DIS-0142",
+    "icd11_code": "e.g. TM2-GA-04.1 or MD90.0",
+    "socrates": {
+      "site": "...",
+      "onset": "...",
+      "character": "...",
+      "severity": "..."
+    },
+    "dashavidha": {
+      "prakriti": "...",
+      "vikriti": "...",
+      "aharaShakti": "..."
+    }
+  }
+}
+`;
+
+    function showTypingIndicator() {
+      const container = document.getElementById('chat-messages-container');
+      if (!container || document.getElementById('ai-typing-indicator')) return;
+      const ind = document.createElement('div');
+      ind.id = 'ai-typing-indicator';
+      ind.className = "flex items-start gap-3 animate-pulse";
+      ind.innerHTML = `
+        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-bold">AI</div>
+        <div class="rounded-2xl rounded-tl-none bg-slate-100 px-4 py-3 text-slate-600 flex items-center gap-2">
+          <span class="text-xs font-semibold text-primary-700">Gemini 3.7 analyzing symptoms...</span>
+          <div class="flex gap-1">
+            <span class="h-2 w-2 rounded-full bg-primary-600 animate-bounce"></span>
+            <span class="h-2 w-2 rounded-full bg-primary-600 animate-bounce" style="animation-delay: 0.15s"></span>
+            <span class="h-2 w-2 rounded-full bg-primary-600 animate-bounce" style="animation-delay: 0.3s"></span>
+          </div>
+        </div>
+      `;
+      container.appendChild(ind);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function hideTypingIndicator() {
+      const ind = document.getElementById('ai-typing-indicator');
+      if (ind) ind.remove();
+    }
+
+    function getOfflineRuleFallback(patientText) {
+      const t = i18n[AppState.selectedLang] || i18n.en;
+      const lower = (patientText || '').toLowerCase();
+      const isFever = lower.includes('बुखार') || lower.includes('fever') || lower.includes('ज्वर') || lower.includes('ताप');
+      const isEmergency = lower.includes('chest') || lower.includes('सीने') || lower.includes('सांस') || lower.includes('breath');
+
+      if (isEmergency) {
+        return {
+          question: t.interview.redFlag.text,
+          speech_text: t.interview.redFlag.audio,
+          options: [],
+          is_completed: true,
+          triage_result: {
+            status: "RED_FLAG",
+            severity: "Critical",
+            reason: "Acute cardiorespiratory symptoms reported.",
+            chief_complaint: patientText,
+            suspected_condition: "Acute Coronary / Respiratory Emergency",
+            namaste_code: "AYU-DIS-0999",
+            icd11_code: "BA41.1",
+            socrates: { site: "Chest", onset: "Acute", character: "Severe", severity: "Critical" },
+            dashavidha: { prakriti: "Vata-Pitta", vikriti: "Hridroga", aharaShakti: "Avara" }
+          }
+        };
+      }
+
+      if (isFever) {
+        if (AppState.interviewQuestionCount === 0) {
+          return {
+            question: AppState.selectedLang === 'hi' ? "आपको बुखार कितने दिनों से है और क्या इसके साथ ठंड या कंपकंपी है?" : "Since how many days do you have fever, and is it accompanied by chills?",
+            speech_text: AppState.selectedLang === 'hi' ? "बुखार कितने दिनों से है और क्या इसके साथ ठंड है?" : "How many days have you had fever?",
+            options: [
+              { text: AppState.selectedLang === 'hi' ? '1-2 दिन से हल्का बुखार' : '1-2 days, mild fever', code: '1_2_days' },
+              { text: AppState.selectedLang === 'hi' ? '3-5 दिन से ठंड/कंपकंपी के साथ' : '3-5 days with chills', code: '3_5_days_chills' },
+              { text: AppState.selectedLang === 'hi' ? '1 हफ्ते से तेज बुखार व खांसी' : 'Over 1 week with cough', code: '1_week_cough' }
+            ],
+            is_completed: false
+          };
+        } else {
+          return {
+            question: t.interview.done.text,
+            speech_text: t.interview.done.audio,
+            options: [],
+            is_completed: true,
+            triage_result: {
+              status: "NORMAL",
+              severity: "Mild",
+              reason: "Acute febrile illness without red flags. Standard OPD medical evaluation advised.",
+              chief_complaint: "Fever and body ache (Jvara)",
+              suspected_condition: "Acute Viral Pyrexia (Pitta-Vata Jvara)",
+              namaste_code: "AYU-DIS-0105",
+              icd11_code: "MG45 (Pyrexia)",
+              socrates: { site: "Generalized", onset: "Recent (1-3 days)", character: "Febrile with chills", severity: "4/10" },
+              dashavidha: { prakriti: "Pitta-Vata", vikriti: "Pitta Jvara", aharaShakti: "Mandagni" }
+            }
+          };
+        }
+      }
+
+      // Default fallback
+      if (AppState.interviewQuestionCount < 2) {
+        const f = t.interview.followups[AppState.interviewQuestionCount] || t.interview.followups[0];
+        return {
+          question: f.botText,
+          speech_text: f.botAudio,
+          options: f.options,
+          is_completed: false
+        };
+      }
+
+      return {
+        question: t.interview.done.text,
+        speech_text: t.interview.done.audio,
+        options: [],
+        is_completed: true,
+        triage_result: {
+          status: "NORMAL",
+          severity: "Mild",
+          reason: "Standard outpatient evaluation recommended.",
+          chief_complaint: patientText || "General OPD Anamnesis",
+          suspected_condition: "Amlapitta / Dyspepsia",
+          namaste_code: "AYU-DIS-0142",
+          icd11_code: "TM2-GA-04.1",
+          socrates: { site: "Epigastric", onset: "Subacute", character: "Mild/Moderate", severity: "5/10" },
+          dashavidha: { prakriti: "Pitta-Vata", vikriti: "Pitta Pradhana", aharaShakti: "Tikshnagni" }
+        }
+      };
+    }
+
+    async function callGeminiInterviewAPI(patientText) {
+      const payload = {
+        lang: AppState.selectedLang || 'hi',
+        department: AppState.department || 'Kayachikitsa (Ayurveda)',
+        patient: AppState.patient,
+        history: AppState.interviewHistory || [],
+        text: patientText,
+        questionCount: AppState.interviewQuestionCount || 0
+      };
+
+      // 1. Try local server proxy /api/interview
+      try {
+        const resp = await fetch('/api/interview', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (resp.ok) {
+          const data = await resp.json();
+          if (data && (data.question || data.triage_result)) {
+            return data;
+          }
+        }
+      } catch (e) {
+        console.warn('Local interview proxy unavailable, trying direct Gemini API...', e);
+      }
+
+      // 2. Direct Gemini API call with model cascade (only if a key is explicitly set on client)
+      if (AppState.geminiApiKey) {
+        const userContext = `Language: ${AppState.selectedLang || 'hi'}
+Clinical Department: ${AppState.department || 'Kayachikitsa (Ayurveda)'}
+Patient Profile: ${AppState.patient.name} (${AppState.patient.age}/${AppState.patient.gender})
+Question Count So Far: ${AppState.interviewQuestionCount || 0}
+Conversation History So Far: ${JSON.stringify(AppState.interviewHistory || [])}
+Patient's Latest Reply: ${patientText}
+`;
+
+        const geminiPayload = {
+          system_instruction: { parts: [{ text: GEMINI_SYSTEM_PROMPT }] },
+          contents: [{ role: 'user', parts: [{ text: userContext }] }],
+          generationConfig: {
+            response_mime_type: 'application/json',
+            temperature: 0.3
+          }
+        };
+
+        for (const m of AppState.geminiModels) {
+          try {
+            const gUrl = `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${AppState.geminiApiKey}`;
+            const gResp = await fetch(gUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(geminiPayload)
+            });
+            if (gResp.ok) {
+              const gData = await gResp.json();
+              const rawText = gData.candidates[0].content.parts[0].text;
+              const parsed = JSON.parse(rawText);
+              parsed._model_used = m;
+              return parsed;
+            }
+          } catch (err) {
+            console.warn(`Direct Gemini model ${m} failed:`, err);
+          }
+        }
+      }
+
+      // 3. Resilient fallback
+      return getOfflineRuleFallback(patientText);
+    }
+
+    function applyDynamicTriageToEMR(triage) {
+      if (!triage) return;
+
+      // 1. Update Chief Complaint in Doctor View
+      const ccInput = document.getElementById('edit-chief-complaint');
+      if (ccInput && triage.chief_complaint) {
+        ccInput.value = triage.chief_complaint + (triage.suspected_condition ? ` (${triage.suspected_condition})` : '');
+      }
+
+      // 2. Update SOCRATES breakdown
+      if (triage.socrates) {
+        if (document.getElementById('emr-socrates-site') && triage.socrates.site) {
+          document.getElementById('emr-socrates-site').innerText = triage.socrates.site;
+        }
+        if (document.getElementById('emr-socrates-onset') && triage.socrates.onset) {
+          document.getElementById('emr-socrates-onset').innerText = triage.socrates.onset;
+        }
+        if (document.getElementById('emr-socrates-character') && triage.socrates.character) {
+          document.getElementById('emr-socrates-character').innerText = triage.socrates.character;
+        }
+        if (document.getElementById('emr-socrates-severity') && triage.socrates.severity) {
+          document.getElementById('emr-socrates-severity').innerText = triage.socrates.severity;
+        }
+      }
+
+      // 3. Update Dashavidha
+      if (triage.dashavidha) {
+        if (document.getElementById('emr-dash-prakriti') && triage.dashavidha.prakriti) {
+          document.getElementById('emr-dash-prakriti').innerText = triage.dashavidha.prakriti;
+        }
+        if (document.getElementById('emr-dash-vikriti') && triage.dashavidha.vikriti) {
+          document.getElementById('emr-dash-vikriti').innerText = triage.dashavidha.vikriti;
+        }
+        if (document.getElementById('emr-dash-agni') && triage.dashavidha.aharaShakti) {
+          document.getElementById('emr-dash-agni').innerText = triage.dashavidha.aharaShakti;
+        }
+      }
+
+      // 4. Update NAMASTE & ICD-11
+      if (triage.namaste_code && document.getElementById('emr-namaste-code')) {
+        document.getElementById('emr-namaste-code').innerText = 'Code: ' + triage.namaste_code;
+      }
+      if (triage.suspected_condition && document.getElementById('emr-namaste-term')) {
+        document.getElementById('emr-namaste-term').innerText = triage.suspected_condition;
+      }
+      if (triage.icd11_code && document.getElementById('emr-icd11-code')) {
+        document.getElementById('emr-icd11-code').innerText = 'Code: ' + triage.icd11_code;
+      }
+      if (triage.suspected_condition && document.getElementById('emr-icd11-term')) {
+        document.getElementById('emr-icd11-term').innerText = triage.suspected_condition;
+      }
+
+      // 5. Update Ticket Triage Display
+      const ticketTriage = document.getElementById('ticket-triage');
+      if (ticketTriage) {
+        if (triage.status === 'RED_FLAG') {
+          ticketTriage.innerText = '🚨 PRIORITY RED: Emergency Casualty';
+          ticketTriage.className = 'font-bold text-red-600';
+        } else {
+          ticketTriage.innerText = `Standard OPD (${triage.severity || 'Normal'} — AI Assessed)`;
+          ticketTriage.className = 'font-bold text-emerald-700';
+        }
+      }
+    }
+
+    function renderCompletedInterviewUI(triage) {
+      AppState.isInterviewCompleted = true;
+      const container = document.getElementById('quick-tap-buttons');
+      if (!container) return;
+
+      const isRed = (triage && triage.status === 'RED_FLAG');
+      if (isRed) {
+        container.innerHTML = `
+          <div class="w-full p-4 bg-red-50 border-2 border-red-500 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="flex h-3 w-3 rounded-full bg-red-600 animate-ping"></span>
+                <span class="text-xs font-black text-red-900 uppercase">🚨 AI Triage Decision: EMERGENCY RED-FLAG</span>
+              </div>
+              <p class="text-[11px] text-red-700 mt-1">${triage && triage.reason ? triage.reason : 'Acute emergency detected. Hospital casualty desk alerted.'}</p>
+            </div>
+            <button onclick="navigate('view-kiosk-ticket', 7)" class="kiosk-btn w-full sm:w-auto px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-bold shadow-md">
+              Emergency Token Slip →
+            </button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="w-full p-4 bg-emerald-50 border-2 border-emerald-400 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-600 text-white font-bold text-xs">✓</span>
+                <span class="text-xs font-black text-emerald-900 uppercase">AI Triage: Normal Condition (Standard OPD)</span>
+              </div>
+              <p class="text-[11px] text-emerald-700 mt-1">Intake draft compiled by Gemini 3.7. Ready for physician consultation.</p>
+            </div>
+            <button onclick="navigate('view-ocr-scanner', 6)" class="kiosk-btn w-full sm:w-auto px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-md flex items-center justify-center gap-1.5">
+              <span>Scan Prior Docs →</span>
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    // CONVERSATIONAL MULTILINGUAL INTERVIEW (GEMINI 3.7 POWERED)
+    async function handlePatientReply(userText, diagLabel, prakriti) {
+      if (!userText || AppState.isInterviewLoading) return;
+
       appendChatMessage('user', userText);
 
-      // Emergency Red-Flag detection
-      if (userText.includes('सांस फूल') || userText.includes('सीने में') || userText.includes('Emergency') || userText.includes('🚨') || userText.includes('Chest Pain')) {
-        triggerEmergencyRedFlag();
+      // Instant deterministic keyword check for severe chest pain / respiratory distress
+      const redFlagKeywords = [
+        'सांस फूल', 'सीने में', 'Emergency', '🚨', 'Chest Pain', 'breathless', 'severe chest', 
+        'শ্বাসকষ্ট', 'বুকে', 'நெஞ்சு வலி', 'மூச்சுத் திணறல்', 'छातीत', 'धाप', 'ശ്വാസം', 
+        'ఛాతీ', 'ఆయాసం', 'છાતી', 'શ્વાસ', 'ಎದೆ ನೋವು', 'ಉಸಿರಾಟ'
+      ];
+      if (redFlagKeywords.some(k => userText.includes(k))) {
+        triggerEmergencyRedFlag('Patient reported severe acute cardiorespiratory symptoms (Instant Safety Rule #EF-04).');
         return;
       }
 
-      if (AppState.interviewStep < interviewFollowups.length) {
-        const q = interviewFollowups[AppState.interviewStep];
-        setTimeout(() => {
-          appendChatMessage('bot', q.botTextHi);
-          updateQuickButtons(q.options);
-          AppState.lastBotText = q.botAudioHi;
-          playTTSPrompt(q.botAudioHi, AppState.langLocale);
-        }, 500);
-        AppState.interviewStep++;
-      } else {
-        setTimeout(() => {
-          const doneMsg = "धन्यवाद रमेश जी! आपका क्लिनिकल केस तैयार हो गया है। कृपया अपनी पुरानी पर्चियां स्कैन करें।";
-          appendChatMessage('bot', doneMsg);
-          AppState.lastBotText = doneMsg;
-          playTTSPrompt("धन्यवाद! कृपया अपनी पुरानी पर्चियां स्कैन करें।", AppState.langLocale);
-        }, 500);
+      // Show animated typing indicator
+      showTypingIndicator();
+      AppState.isInterviewLoading = true;
+
+      try {
+        const res = await callGeminiInterviewAPI(userText);
+        hideTypingIndicator();
+        AppState.isInterviewLoading = false;
+
+        AppState.interviewQuestionCount = (AppState.interviewQuestionCount || 0) + 1;
+        AppState.interviewHistory.push({ role: 'patient', text: userText });
+        if (res.question) {
+          AppState.interviewHistory.push({ role: 'ai', text: res.question });
+        }
+
+        // Apply Triage Result if present
+        if (res.triage_result) {
+          AppState.triageAssessment = res.triage_result;
+          applyDynamicTriageToEMR(res.triage_result);
+        }
+
+        if (res.triage_result && res.triage_result.status === 'RED_FLAG') {
+          triggerEmergencyRedFlag(res.triage_result.reason);
+          if (res.question) {
+            appendChatMessage('bot', res.question);
+            AppState.lastBotText = res.speech_text || res.question;
+            playTTSPrompt(AppState.lastBotText, AppState.langLocale);
+          }
+          return;
+        }
+
+        // Append Bot Question
+        appendChatMessage('bot', res.question);
+        AppState.lastBotText = res.speech_text || res.question;
+        playTTSPrompt(AppState.lastBotText, AppState.langLocale);
+
+        if (res.is_completed) {
+          renderCompletedInterviewUI(res.triage_result);
+        } else if (res.options && res.options.length) {
+          updateQuickButtons(res.options);
+        }
+      } catch (err) {
+        console.error('Interview Error:', err);
+        hideTypingIndicator();
+        AppState.isInterviewLoading = false;
+        const fallback = getOfflineRuleFallback(userText);
+        appendChatMessage('bot', fallback.question);
+        if (fallback.is_completed) {
+          renderCompletedInterviewUI(fallback.triage_result);
+        } else {
+          updateQuickButtons(fallback.options);
+        }
       }
     }
 
     function updateQuickButtons(options) {
       const container = document.getElementById('quick-tap-buttons');
-      if (!container) return;
+      if (!container || !options) return;
       container.innerHTML = '';
       options.forEach(opt => {
         const btn = document.createElement('button');
-        btn.className = "kiosk-btn rounded-xl bg-white border border-slate-300 px-3.5 py-2 text-xs font-bold text-slate-800 shadow-sm hover:border-primary-600 hover:bg-blue-50";
+        btn.className = "kiosk-btn rounded-xl bg-white border border-slate-300 px-3.5 py-2 text-xs font-bold text-slate-800 shadow-sm hover:border-primary-600 hover:bg-blue-50 transition transform active:scale-95";
         btn.innerText = opt.text;
         btn.onclick = () => handlePatientReply(opt.text, opt.code, opt.prakriti);
         container.appendChild(btn);
@@ -2520,7 +3386,10 @@
           <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-600 text-white text-xs font-bold">AI</div>
           <div class="rounded-2xl rounded-tl-none bg-slate-100 p-4 max-w-[85%]">
             <div class="flex items-center justify-between gap-4 mb-1">
-              <span class="text-[11px] font-bold text-primary-700">MediKiosk Clinical Agent (ByteForce ASR)</span>
+              <span class="text-[11px] font-bold text-primary-700">MediKiosk Clinical Agent (Gemini 3.7 AI)</span>
+              <button onclick="speakLastBotMessage()" class="text-slate-400 hover:text-primary-600" title="Click to hear speech">
+                <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </button>
             </div>
             <p class="text-sm text-slate-800 font-medium leading-relaxed">${htmlContent}</p>
           </div>
@@ -2532,51 +3401,50 @@
 
     function sendTypedReply() {
       const input = document.getElementById('interview-text-input');
-      if (input.value.trim()) {
+      if (input && input.value.trim()) {
         handlePatientReply(input.value.trim(), 'Typed-Reply', 'Custom');
         input.value = '';
       }
     }
 
     function speakLastBotMessage() {
+      if (isSpeakingAudio) {
+        stopAllAudio();
+        return;
+      }
       if (AppState.lastBotText) {
         playTTSPrompt(AppState.lastBotText, AppState.langLocale);
       }
     }
 
     function speakCurrentViewGuide() {
+      if (isSpeakingAudio) {
+        stopAllAudio();
+        return;
+      }
+
       const t = i18n[AppState.selectedLang] || i18n.en;
-      if (AppState.currentView === 'view-language') {
-        playTTSPrompt(t.welcomeAudio, AppState.langLocale);
+      let promptText = t.welcomeAudio;
+
+      if (AppState.currentView === 'view-landing' && t.guides.landing) {
+        promptText = t.guides.landing;
+      } else if (AppState.currentView === 'view-language' && t.guides.language) {
+        promptText = t.guides.language;
       } else if (AppState.currentView === 'view-consent') {
-        playTTSPrompt(t.consent.audioSpeech, AppState.langLocale);
+        promptText = t.consent.audioSpeech;
+      } else if (AppState.currentView === 'view-identification' && t.guides.auth) {
+        promptText = t.guides.auth;
+      } else if (AppState.currentView === 'view-department' && t.guides.dept) {
+        promptText = t.guides.dept;
       } else if (AppState.currentView === 'view-interview') {
-        speakLastBotMessage();
-      } else {
-        playTTSPrompt(t.welcomeAudio, AppState.langLocale);
-      }
-    }
-
-    // MULTILINGUAL SPEECH SYNTHESIS ENGINE (TTS)
-    function playTTSPrompt(text, locale) {
-      if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      
-      const cleanText = text.replace(/<[^>]*>?/gm, '');
-      const utter = new SpeechSynthesisUtterance(cleanText);
-      const targetLang = locale || AppState.langLocale || 'hi-IN';
-      utter.lang = targetLang;
-      utter.rate = 0.92;
-      utter.pitch = 1.0;
-
-      // Match voice for regional accent if available
-      const voices = window.speechSynthesis.getVoices();
-      const matchedVoice = voices.find(v => v.lang.toLowerCase().startsWith(targetLang.slice(0, 2).toLowerCase()));
-      if (matchedVoice) {
-        utter.voice = matchedVoice;
+        promptText = AppState.lastBotText || t.interview.welcomeAudio;
+      } else if (AppState.currentView === 'view-ocr-scanner' && t.guides.ocr) {
+        promptText = t.guides.ocr;
+      } else if (AppState.currentView === 'view-kiosk-ticket' && t.guides.ticket) {
+        promptText = t.guides.ticket;
       }
 
-      window.speechSynthesis.speak(utter);
+      playTTSPrompt(promptText, AppState.langLocale);
     }
 
     // MULTILINGUAL SPEECH RECOGNITION (ASR)
@@ -2602,6 +3470,7 @@
     function toggleVoiceRecording(forcedState) {
       isRecording = (forcedState !== undefined) ? forcedState : !isRecording;
       const micBtn = document.getElementById('mic-btn');
+      if (!micBtn) return;
       
       if (isRecording) {
         micBtn.className = "kiosk-btn flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-red-600 text-white shadow-xl animate-pulse";
@@ -2617,83 +3486,267 @@
       }
     }
 
-    // DETERMINISTIC RED FLAG ENGINE
-    function triggerEmergencyRedFlag() {
+    // DETERMINISTIC RED FLAG ENGINE IN ACTIVE LANGUAGE
+    function triggerEmergencyRedFlag(customReason) {
       AppState.redFlagActive = true;
       document.getElementById('red-flag-banner').classList.remove('hidden');
       document.getElementById('header-emergency-pill').classList.remove('hidden');
       document.getElementById('header-emergency-pill').classList.add('inline-flex');
       
-      appendChatMessage('bot', `
-        <span class="text-red-700 font-bold">⚠️ आपातकालीन संकेत ट्रिगर (EMERGENCY OVERRIDE):</span><br>
-        आपके लक्षण आपातकालीन श्रेणी (Priority Red) में आते हैं। डॉक्टर डेस्क और इमरजेंसी रूम को तत्काल सूचित कर दिया गया है।<br>
-        <span class="text-xs text-red-600 font-semibold">Immediate routing to Emergency Casualty Room 1.</span>
-      `);
+      if (customReason && document.getElementById('red-flag-body')) {
+        document.getElementById('red-flag-body').innerHTML = `<strong>Triage Alert:</strong> ${customReason}<br><span class="text-[11px] font-semibold text-red-700">Immediate routing to Emergency Casualty Room 1. Hospital casualty team alerted.</span>`;
+      }
+
+      const ticketTriage = document.getElementById('ticket-triage');
+      if (ticketTriage) {
+        ticketTriage.innerText = '🚨 PRIORITY RED: Emergency Casualty';
+        ticketTriage.className = 'font-bold text-red-600';
+      }
+
+      const t = i18n[AppState.selectedLang] || i18n.en;
+      appendChatMessage('bot', t.interview.redFlag.text);
+      AppState.lastBotText = t.interview.redFlag.audio;
       
-      playTTSPrompt("कृपया ध्यान दें। आपके लक्षणों के अनुसार आपको तुरंत इमरजेंसी वार्ड भेजा जा रहा है।", AppState.langLocale);
+      playTTSPrompt(t.interview.redFlag.audio, AppState.langLocale);
+
+      const container = document.getElementById('quick-tap-buttons');
+      if (container) {
+        container.innerHTML = `
+          <div class="w-full p-3 bg-red-100 border border-red-300 rounded-xl flex items-center justify-between">
+            <span class="text-xs font-bold text-red-900">🚨 EMERGENCY OVERRIDE ACTIVE</span>
+            <button onclick="navigate('view-kiosk-ticket', 7)" class="kiosk-btn px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-bold shadow">
+              Emergency Token Slip →
+            </button>
+          </div>
+        `;
+      }
     }
 
     function triggerEmergencyRedFlagDemo() {
-      triggerEmergencyRedFlag();
+      triggerEmergencyRedFlag('Severe Central Chest Pain + Dyspnea radiating to Left Arm (Demo Trigger).');
     }
 
-    // DOCUMENT SCANNER & OCR SIMULATION
-    function loadSampleDoc(type) {
-      const placeholder = document.getElementById('doc-placeholder-icon');
-      const preview = document.getElementById('doc-preview-content');
-      const laser = document.getElementById('scan-laser');
-      const badge = document.getElementById('doc-type-badge');
+    // =========================================================================
+    // MEDICAL DOCUMENT UPLOAD & MULTI-ENGINE OPEN-SOURCE OCR ENGINE
+    // =========================================================================
+    function handleOCRFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
 
-      placeholder.classList.add('hidden');
-      laser.classList.remove('hidden');
-
-      setTimeout(() => {
-        laser.classList.add('hidden');
-        preview.classList.remove('hidden');
-
-        if (type === 'prescription') {
-          badge.innerText = "Handwritten Prescription (Vision-LLM)";
-          preview.innerHTML = `
-            <strong>Dr. M. K. Gupta, MD (Med)</strong><br>
-            Pt: Ramesh Kumar, 52/M<br>
-            Rx:<br>
-            1. Tab. Pantocid 40mg - 1 OD (Empty Stomach)<br>
-            2. Syp. Shankha Vati / Mahashankh - 2 tsp TDS<br>
-            3. Tab. Paracetamol 650mg - SOS<br>
-            <em>[Digitized with Confidence Index: 89.2%]</em>
-          `;
-        } else if (type === 'lab-report') {
-          badge.innerText = "Printed Lab Report (PaddleOCR)";
-          preview.innerHTML = `
-            <strong>LAL PATHLABS — BIOCHEMISTRY REPORT</strong><br>
-            HbA1c: <strong>8.4% (HIGH)</strong> [Ref: 4.0 - 5.6%]<br>
-            Fasting Blood Glucose: <strong>162 mg/dL (HIGH)</strong><br>
-            Serum Creatinine: 1.1 mg/dL (Normal)<br>
-            <em>[OCR Confidence: 99.4%]</em>
-          `;
-        } else {
-          badge.innerText = "AYUSH Discharge Summary";
-          preview.innerHTML = `
-            <strong>All India Institute of Ayurveda (AIIA)</strong><br>
-            Diagnosis: <strong>Amlapitta (Pitta Pradhana)</strong><br>
-            Advise: Avipattikar Churna 3g BD with Madhu<br>
-            Panchakarma: Virechana Planned<br>
-            <em>[OCR Confidence: 96.8%]</em>
-          `;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const base64Data = e.target.result;
+        const previewImg = document.getElementById('ocr-captured-preview');
+        const placeholder = document.getElementById('doc-placeholder-icon');
+        
+        if (placeholder) placeholder.classList.add('hidden');
+        if (previewImg) {
+          previewImg.src = base64Data;
+          previewImg.classList.remove('hidden');
         }
-      }, 700);
+
+        processOCRImage(base64Data, file.name);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function processOCRImage(base64Data, hint) {
+      const laser = document.getElementById('scan-laser');
+      const preview = document.getElementById('doc-preview-content');
+      const badge = document.getElementById('doc-type-badge');
+      const engineBadge = document.getElementById('ocr-active-engine-badge');
+      const list = document.getElementById('extracted-entities-list');
+
+      laser.classList.remove('hidden');
+      badge.innerText = "⚡ OCR Processing...";
+      if (engineBadge) engineBadge.innerText = "PaddleOCR + TrOCR Ensemble";
+
+      // Show temporary processing skeleton
+      if (list) {
+        list.innerHTML = `
+          <div class="rounded-xl border border-primary-200 bg-blue-50/60 p-4 text-center animate-pulse">
+            <div class="flex items-center justify-center gap-2 mb-2">
+              <span class="flex h-3 w-3 rounded-full bg-primary-600 animate-ping"></span>
+              <span class="text-xs font-bold text-primary-800">Processing with Open-Source Vision Engine...</span>
+            </div>
+            <p class="text-[11px] text-slate-500">Detecting layout, reading doctor handwriting (TrOCR), and parsing lab values (PaddleOCR).</p>
+          </div>
+        `;
+      }
+
+      try {
+        const resp = await fetch('/api/ocr', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            image_data: base64Data,
+            doc_hint: hint || "Scanned Prescription"
+          })
+        });
+
+        let ocrResult;
+        if (resp.ok) {
+          ocrResult = await resp.json();
+        } else {
+          ocrResult = getOfflineOCRResult(hint);
+        }
+
+        laser.classList.add('hidden');
+        renderExtractedOCREntities(ocrResult);
+        applyOCREntitiesToEMR(ocrResult);
+      } catch (err) {
+        console.warn('OCR processing request failed, using local model simulation:', err);
+        laser.classList.add('hidden');
+        const ocrResult = getOfflineOCRResult(hint);
+        renderExtractedOCREntities(ocrResult);
+        applyOCREntitiesToEMR(ocrResult);
+      }
+    }
+
+    function renderExtractedOCREntities(ocr) {
+      const badge = document.getElementById('doc-type-badge');
+      const engineBadge = document.getElementById('ocr-active-engine-badge');
+      const overallBadge = document.getElementById('ocr-overall-conf-badge');
+      const preview = document.getElementById('doc-preview-content');
+      const list = document.getElementById('extracted-entities-list');
+
+      if (badge && ocr.doc_type) badge.innerText = ocr.doc_type;
+      if (engineBadge && ocr.engine_used) engineBadge.innerText = ocr.engine_used;
+      if (overallBadge) {
+        overallBadge.innerText = `Confidence: ${ocr.overall_confidence || 96}% (${ocr.engine_used || 'Hybrid OCR'})`;
+      }
+
+      if (preview && ocr.extracted_text) {
+        preview.classList.remove('hidden');
+        preview.innerHTML = `<div class="text-[10px] font-bold uppercase text-slate-400 mb-1">Digitized Text Preview:</div><pre class="whitespace-pre-wrap font-mono text-[11px] text-slate-200">${ocr.extracted_text}</pre>`;
+      }
+
+      if (!list) return;
+      list.innerHTML = '';
+
+      if (ocr.entities && ocr.entities.length > 0) {
+        ocr.entities.forEach((ent, idx) => {
+          const card = document.createElement('div');
+          
+          if (ent.status === 'abnormal') {
+            card.className = "rounded-xl border border-red-300 bg-red-50/50 p-3 shadow-sm";
+            card.innerHTML = `
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-red-900">${ent.name}</span>
+                <span class="rounded bg-red-600 px-2 py-0.5 text-[10px] font-bold text-white uppercase">${ent.badge || 'Abnormal'}</span>
+              </div>
+              <div class="text-[11px] text-red-700 mt-1">${ent.details || ent.note || 'Abnormal biomarker flagged'}</div>
+            `;
+          } else if (ent.needs_correction || ent.status === 'low' || (ent.confidence && ent.confidence < 80)) {
+            card.id = `low-conf-card-${idx}`;
+            card.className = "rounded-xl border-2 border-amber-400 bg-amber-50/80 p-3 shadow-sm";
+            card.innerHTML = `
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-900">${ent.name}</span>
+                <span class="rounded bg-amber-200 px-2 py-0.5 text-[10px] font-bold text-amber-900">${ent.badge || (ent.confidence + '% Low Conf ⚠️')}</span>
+              </div>
+              <div class="text-[11px] text-amber-900 mt-1 font-semibold">${ent.note || 'Handwriting ambiguous. Please verify dosage.'}</div>
+              <button onclick="correctLowConfidenceItem(${idx}, '${ent.corrected_suggestion || ent.name}')" class="mt-2 text-xs font-bold text-primary-700 bg-white border border-primary-300 rounded-lg px-2.5 py-1 hover:bg-primary-50 shadow-sm flex items-center gap-1">
+                👆 Tap to Confirm / Verify (${ent.corrected_suggestion || 'Correct Dosage'})
+              </button>
+            `;
+          } else {
+            card.className = "rounded-xl border border-emerald-200 bg-emerald-50/40 p-3 shadow-sm";
+            card.innerHTML = `
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-900">${ent.name}</span>
+                <span class="rounded bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">${ent.badge || (ent.confidence + '% High Conf')}</span>
+              </div>
+              <div class="text-[11px] text-slate-500 mt-1">${ent.details || ent.note || 'Extracted with high confidence'}</div>
+            `;
+          }
+          list.appendChild(card);
+        });
+      } else {
+        list.innerHTML = `
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center text-xs text-slate-500">
+            Document processed. Ready for physician EMR review.
+          </div>
+        `;
+      }
+    }
+
+    function correctLowConfidenceItem(idx, correctText) {
+      const card = document.getElementById(`low-conf-card-${idx}`) || document.getElementById('low-conf-card');
+      if (card) {
+        card.className = "rounded-xl border border-emerald-300 bg-emerald-50/50 p-3 shadow-sm";
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-900">${correctText} (Confirmed by Patient)</span>
+            <span class="rounded bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">100% Verified ✓</span>
+          </div>
+          <div class="text-[11px] text-slate-500 mt-1">Touchscreen human-in-the-loop verification recorded in FHIR audit log.</div>
+        `;
+      }
     }
 
     function correctLowConfidenceEntity() {
-      const card = document.getElementById('low-conf-card');
-      card.className = "rounded-xl border border-emerald-300 bg-emerald-50/50 p-3";
-      card.innerHTML = `
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-slate-900">Tab. Mahashankha Vati 250mg (Confirmed by Patient)</span>
-          <span class="rounded bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">100% User Verified ✓</span>
-        </div>
-        <div class="text-[11px] text-slate-500 mt-1">Ayurvedic Digestive & Antacid Preparation · Corrected via Touch UI</div>
-      `;
+      correctLowConfidenceItem(0, 'Tab. Mahashankha Vati 250mg');
+    }
+
+    function applyOCREntitiesToEMR(ocr) {
+      AppState.ocrData = ocr;
+    }
+
+    function getOfflineOCRResult(hint) {
+      const h = (hint || '').toLowerCase();
+      if (h.includes('lab') || h.includes('blood')) {
+        return {
+          doc_type: "Printed Laboratory Report (PaddleOCR)",
+          engine_used: "PaddleOCR v4 + PP-Structurev2",
+          overall_confidence: 99.1,
+          extracted_text: "LAL PATHLABS — BIOCHEMISTRY REPORT\nHbA1c: 8.4% (HIGH) [Ref: 4.0 - 5.6%]\nFasting Blood Glucose: 162 mg/dL (HIGH)\nSerum Creatinine: 1.1 mg/dL",
+          entities: [
+            { name: "HbA1c: 8.4% (Elevated)", details: "Out of Range · Ref: 4.0 - 5.6%", status: "abnormal", badge: "Out-of-Range (High)", confidence: 99 },
+            { name: "Fasting Blood Glucose: 162 mg/dL", details: "High · Ref: 70 - 100 mg/dL", status: "abnormal", badge: "High Conf", confidence: 98 },
+            { name: "Serum Creatinine: 1.1 mg/dL", details: "Normal range parameter", status: "high", badge: "99% High Conf", confidence: 99 }
+          ]
+        };
+      } else if (h.includes('ayush') || h.includes('ayurved')) {
+        return {
+          doc_type: "AYUSH Discharge Summary",
+          engine_used: "PaddleOCR v4 + NAMASTE Parser",
+          overall_confidence: 96.8,
+          extracted_text: "All India Institute of Ayurveda (AIIA)\nDiagnosis: Amlapitta (Pitta Pradhana)\nAdvise: Avipattikar Churna 3g BD with Madhu\nPanchakarma: Virechana Planned",
+          entities: [
+            { name: "Avipattikar Churna 3g (BD with Madhu)", details: "Indication: Amlapitta / Hyperacidity", status: "high", badge: "97% High Conf", confidence: 97 },
+            { name: "Panchakarma: Virechana Karma Planned", details: "Shodhana therapy regimen scheduled", status: "high", badge: "96% High Conf", confidence: 96 }
+          ]
+        };
+      } else {
+        return {
+          doc_type: "Handwritten OPD Prescription",
+          engine_used: "TrOCR Handwritten (Microsoft) + PaddleOCR v4",
+          overall_confidence: 89.2,
+          extracted_text: "Dr. M. K. Gupta, MD (Med)\nPt: Ramesh Kumar, 52/M\nRx:\n1. Tab. Pantocid 40mg - 1 OD (Empty Stomach)\n2. Syp. Shankha Vati / Mahashankh - 2 tsp TDS\n3. Tab. Paracetamol 650mg - SOS",
+          entities: [
+            { name: "Tab. Pantocid 40mg (OD before breakfast)", details: "Class: Proton Pump Inhibitor · Indication: Hyperacidity / GERD", status: "high", badge: "97% High Conf", confidence: 97 },
+            { name: "Syp. Shankh Bhasma / Mahashankh Vati 250mg", details: "2 tsp TDS after meals", status: "low", badge: "62% Low Conf ⚠️", note: "⚠️ Handwriting ambiguous between Shankha Vati vs Mahashankha Vati.", needs_correction: true, corrected_suggestion: "Tab. Mahashankha Vati 250mg" },
+            { name: "HbA1c: 8.4% (Lab Reference in Margin)", details: "Out-of-Range (High) · Flagged for Consulting Physician", status: "abnormal", badge: "Out-of-Range (High)", confidence: 98 }
+          ]
+        };
+      }
+    }
+
+    // DOCUMENT SCANNER PRESET LOADER
+    function loadSampleDoc(type) {
+      const placeholder = document.getElementById('doc-placeholder-icon');
+      const previewImg = document.getElementById('ocr-captured-preview');
+      if (placeholder) placeholder.classList.add('hidden');
+      if (previewImg) previewImg.classList.add('hidden');
+
+      if (type === 'prescription') {
+        processOCRImage(null, "Handwritten OPD Prescription");
+      } else if (type === 'lab-report') {
+        processOCRImage(null, "Blood Chemistry / Lipid Lab Report");
+      } else {
+        processOCRImage(null, "AYUSH Discharge Summary");
+      }
     }
 
     function generateSummaryAndProceed() {

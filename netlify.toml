@@ -1,0 +1,9 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  publish = "dist"
+  command = "mkdir -p dist && cp kiosk.html dist/index.html && cp kiosk.html tailwind.css bg.png ocr_architecture_diagram.png dist/"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

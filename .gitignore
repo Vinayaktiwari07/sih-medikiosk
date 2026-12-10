@@ -1,24 +1,19 @@
-# Logs
-logs
+# Build, local, and Netlify state
+dist/
+.netlify/
+.env
+.env.*
+node_modules/
+__pycache__/
+*.pyc
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+
+# Workspace / unrelated artifacts in D:\sih-medikiosk
+.npm-cache/
+.temp/
+anywear-react/
+finalonionproject/
+food_delivery_backlog_jira.csv
+populate_food_delivery_backlog.py
+ocr_screenshot.png
