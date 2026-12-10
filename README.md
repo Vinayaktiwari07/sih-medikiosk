@@ -2,6 +2,22 @@
 
 **Developed by Team ByteForce** for **Smart India Hackathon 2026 (Problem Statement `SIH26047` — Patient Case-Taking Software)** targeting **ABDM / NHA**, the **Ministry of Ayush**, and **All India Institute of Ayurveda (AIIA)** OPDs.
 
+## Live Demo & Links
+
+- **Live Deployed App (Netlify):** [https://sih-medikiosk-byteforce.netlify.app/](https://sih-medikiosk-byteforce.netlify.app/)
+- **GitHub Repository:** [https://github.com/krishan9059/sih-medikiosk](https://github.com/krishan9059/sih-medikiosk)
+- **Evaluator Presentation:** [`MediKiosk_Evaluator_Presentation.pptx`](./MediKiosk_Evaluator_Presentation.pptx)
+
+---
+
+## Architecture Diagrams
+
+### End-to-End System Architecture
+![MediKiosk System Architecture](./system_architecture_diagram.png)
+
+### Hybrid Medical Document OCR Architecture
+![Hybrid Medical Document OCR Architecture](./ocr_architecture_diagram.png)
+
 ---
 
 ## Overview
